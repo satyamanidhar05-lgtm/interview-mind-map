@@ -125,17 +125,12 @@ A National Geographic feature, a contest I came back to win, and a week alone on
 6. How is a week of travel useful to me in a sales or marketing job?
 7. If you love this so much, why not do it full time?
 
-## Teams and the Iris Club
+## The Iris Club
 
 Toy: friends
-Shows: Moving a group without authority
+Shows: Building Altera’s brand through real student life
 
-I’m one of 6 founding members of the Iris Club at Altera, with two first places judged by a NITI Aayog Director.
-
-### Getting the group moving early
-- Situation: In group projects, shared work kept slipping towards the deadline.
-- Task: I wanted us to finish the group parts early.
-- Action: I asked the team to do the shared work while everyone was on campus and leave individual work for later.
+I’m one of 6 founding members of the Iris Club, our content club at Altera.
 
 ### Starting the Iris Club
 - Situation: I was one of 6 founding members chosen to build Altera’s brand through real student life.
@@ -144,6 +139,3 @@ I’m one of 6 founding members of the Iris Club at Altera, with two first place
 ### Tough follow-ups
 1. What did you do that the other five founding members didn’t?
 2. Who is the club’s content for, and how do you know it works?
-3. Why did your group win? What did the second-best group do better?
-4. Tell me one thing about Swedish culture that would change how you sell there.
-5. Someone in your team isn’t working. What exactly do you say?
