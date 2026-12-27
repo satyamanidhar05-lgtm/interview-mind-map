@@ -10,20 +10,19 @@
 --c0:light-dark(#d02c62,#ff8fb3);--c1:light-dark(#0b7c7c,#5fd0cb);--c2:light-dark(#a65c00,#ffc04d);--c3:light-dark(#6447bd,#b9a4ff);--c4:light-dark(#2368a8,#85c1ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
+html{scroll-padding:80px 0;scrollbar-gutter:stable}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Familjen Grotesk",Figtree,sans-serif;line-height:1.1;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-header{background:var(--sea);color:#fff;padding:12px max(16px,2.5vw)}
+header{background:var(--sea);color:#fff;padding:12px max(16px,2.5vw);position:sticky;top:0;z-index:6}
 header>div{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
 h1{font-size:26px}
-header p{margin:2px 0 0;color:#d3e8ea;font-size:14px}
+#tools{position:fixed;inset:auto 0 0;z-index:4;background:var(--card);border-top:1.5px solid var(--line);padding:9px max(16px,2.5vw);display:flex;align-items:center;justify-content:space-between;gap:6px 24px}#keep{margin:0;color:var(--soft);font-size:14px}
+body.jr #tools,body.bk #tools{display:none}#mmain,#qmain{padding-bottom:120px}
 .bar{display:flex;flex-wrap:wrap;gap:8px}
 .btn{min-height:44px;padding:0 15px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
-header .btn{background:transparent;border-color:#7fb0b7;color:#fff}
-header .btn.main{background:#fff;color:#0c4a56;border-color:#fff}
 .btn.hot{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#1d0d07)}
 .btn:disabled{opacity:.45;cursor:default}
 main{padding:20px max(16px,2vw) 60px}
@@ -56,7 +55,7 @@ main{padding:20px max(16px,2vw) 60px}
 #stops{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;padding:0 10px}
 #stops button{border:0;border-radius:22px;min-height:44px;padding:0 16px;background:#fffffff0;color:#10262b;font-weight:600;font-size:15px}
 #stops [aria-current]{background:#0c4a56;color:#fff}
-body.jr header{position:sticky;top:0;z-index:4}body.jr #keep,body.jr .bar,body.bk #keep,body.bk .bar{display:none}body.jr #stage{top:var(--hh,76px)}
+#stage{top:var(--hh,76px)}
 @media(max-width:480px){#stops{gap:4px;padding:0 6px}#stops button{padding:0 9px;font-size:13px}.nav button{padding:0 13px}}
 .tip{margin:0 0 8px;color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
 .tip i,.leaf i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hot)}
@@ -92,7 +91,7 @@ body.jr header{position:sticky;top:0;z-index:4}body.jr #keep,body.jr .bar,body.b
 .stack .sb{max-width:none;font-size:15.5px;min-height:44px}
 .stack .leaf{max-width:none;text-align:start;font-size:15.5px;min-height:44px;padding:8px 13px}
 .empty{color:var(--soft);font-size:14px;margin:0}
-#panel{position:fixed;inset:0 0 0 auto;width:min(500px,100%);background:var(--card);border-inline-start:1.5px solid var(--line);z-index:5;overflow:auto;overscroll-behavior:contain;box-shadow:0 0 40px #0003}
+#panel{position:fixed;inset:var(--hh,72px) 0 0 auto;width:min(500px,100%);background:var(--card);border-inline-start:1.5px solid var(--line);z-index:5;overflow:auto;overscroll-behavior:contain;box-shadow:0 0 40px #0003}
 #panel[hidden],dialog:not([open]){display:none}
 .ph{position:sticky;top:0;background:var(--sea);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;z-index:1;font-weight:600}
 .ph button{background:none;border:1.5px solid #7fb0b7;color:#fff;border-radius:22px;min-height:44px;padding:0 16px;font-weight:600}
@@ -117,9 +116,10 @@ dialog{border:0;border-radius:18px;padding:20px;width:min(680px,calc(100vw - 32p
 dialog::backdrop{background:#0009}
 dialog textarea{width:100%;height:45vh;margin:12px 0;padding:12px;font-size:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical}
 dialog p{margin:6px 0 0;color:var(--soft)}
-#toast{position:fixed;inset:auto 16px 20px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:22px;padding:11px 18px;font-weight:600;z-index:9;pointer-events:none;opacity:0}
+#toast{position:fixed;inset:auto 16px 84px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:22px;padding:11px 18px;font-weight:600;z-index:9;pointer-events:none;opacity:0}
 #toast.show{opacity:1}
-@media(min-width:1180px){body.po main,body.po header>div{margin-right:500px}}
+@media(min-width:1180px){body.po main,body.po #tools{margin-right:500px}}
+@media(max-width:760px){#tools{display:block;padding:7px 16px 9px}#keep{font-size:13px;margin-bottom:6px}#tools .bar{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:3px 16px}#tools .btn{flex:none}#toast{bottom:112px}#mmain,#qmain{padding-bottom:150px}}
 @media(max-width:640px){header{padding:12px 16px}.btn{padding:0 13px}}
 /* blocks page */
 #bmain{max-width:1280px;margin:auto;padding-top:clamp(26px,5vh,56px)}
@@ -150,9 +150,9 @@ dialog p{margin:6px 0 0;color:var(--soft)}
 @media(max-width:480px){.nav{width:100%}.nav button{flex:1 1 auto;padding:0 6px!important;font-size:15px}header nav{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div><div><h1>Interview mind map</h1><p id="keep">Edits stay in this page only until you close or reload it. Export to keep them.</p></div>
+<header><div><h1>Interview mind map</h1>
 <nav class="nav" aria-label="Pages"><button data-page="journey">Journey</button><button data-page="map">Map</button><button data-page="blocks">Blocks</button><button data-page="questions">Questions</button></nav>
-<div class="bar"><button class="btn" id="addq">Add question</button><button class="btn" id="adds">Add story</button><button class="btn" id="addm">Add feedback</button><button class="btn" id="undo" disabled>Undo</button><button class="btn" id="exp">Export</button></div></div></header>
+</div></header>
 <div id="strip" aria-hidden="true"><p id="sp"></p></div>
 <div id="journey" hidden><div id="stage"><div id="cap" aria-live="polite"></div><nav id="stops" aria-label="Stops on the journey"></nav></div></div>
 <main id="mmain"><div class="tip"><span>Click a filled box to open or close it, and a label to read the full answer. <i></i> means a detail is still missing.</span><button class="btn" id="all"></button></div>
@@ -160,6 +160,7 @@ dialog p{margin:6px 0 0;color:var(--soft)}
 <main id="qmain" hidden><div id="qz"><nav id="ql" aria-label="All questions"></nav><section id="qc" aria-live="off"></section></div></main>
 <main id="bmain" hidden><h2 id="bh"></h2><p id="bp"></p><div id="bg"></div></main>
 <dialog id="bd" aria-labelledby="bdt"></dialog>
+<footer id="tools"><p id="keep">Edits are lost when you close or reload this page. Export to keep them.</p><div class="bar"><button class="btn" id="addq">Add question</button><button class="btn" id="adds">Add story</button><button class="btn" id="addm">Add feedback</button><button class="btn" id="undo" disabled>Undo</button><button class="btn" id="exp">Export</button></div></footer>
 <aside id="panel" hidden aria-label="Node details"></aside>
 <dialog id="dlg"><h2>Export the whole map</h2><p>Markdown text with every question, story, link and feedback point.</p><textarea id="out" readonly aria-label="Exported map"></textarea><div class="row"><button class="btn hot" id="cp">Copy all</button><button class="btn" id="dl" hidden>Download file</button><button class="btn" id="reset" hidden>Reset to the original</button><button class="btn" id="cl">Close</button></div></dialog>
 <div id="toast" role="status"></div>
@@ -1296,7 +1297,7 @@ function show(p){stop();page=p;const q=p==='questions';if(q&&sel){sel=null;panel
  const j=p==='journey',k=p==='blocks';if((j||k)&&sel){sel=null;panel()}
  document.body.classList.toggle('jr',j);document.body.classList.toggle('bk',k);$('mmain').hidden=q||j||k;$('bmain').hidden=!k;$('qmain').hidden=!q;$('journey').hidden=!j;$('strip').hidden=j||k;$(j?'stage':'strip').prepend($('world'));scrollTo(0,0);for(const i of['addq','adds','addm'])$(i).hidden=q;
  document.querySelectorAll('[data-page]').forEach(b=>b.dataset.page===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- q?drawQ():j||k?0:draw();$('journey').hidden||setHead();paint()}
+ q?drawQ():j||k?0:draw();setHead();paint()}
 // The illustrated journey: one 6000x700 drawing (Tuni, camera, wins, internship, Delhi), used wide as a strip and close up on the Journey page.
 const W=6000,G=560;
 const R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
@@ -1501,7 +1502,7 @@ const ro=new ResizeObserver(()=>fitMap());ro.observe(document.querySelector('mai
 document.fonts?.ready.then(()=>fitMap());
 if(!reduce)$('toast').style.transition='opacity .2s';
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({D,hist:hist.slice(-10),sel,prac,cur}));
-if(SAVE){$('keep').textContent='Your edits are saved in this browser, on this device only. Export to copy them elsewhere.';$('reset').hidden=false;
+if(SAVE){$('keep').textContent='Edits are saved in this browser only. Export to copy them elsewhere.';$('reset').hidden=false;
  $('reset').onclick=()=>{push(snap());D=JSON.parse(SEED);sel=null;oldSeed=null;panel();draw();if(page==='questions')drawQ();$('dlg').close();toast('Back to the original. Undo brings your edits back.')};
  try{const v=JSON.parse(localStorage.getItem(KEY));if(v?.shown)shown=new Set(v.shown);prac=v?.prac||{};cur=v?.cur||null;if(v?.D?.questions){D=v.D;if(v.seed!==hash){oldSeed=v.seed;toast('There is a newer version of this map. Reset under Export loads it.')}}}catch{}
  addEventListener('pagehide',flush)}
@@ -1564,13 +1565,13 @@ const FLIP={duration:760,easing:'cubic-bezier(.45,.05,.2,1)',fill:'both'};
 function openB(i){const b=B.b[i],btn=document.querySelector(`[data-blk="${i}"]`);if(!b||!btn||openAt!==null)return;openAt=i;
  bd.style.cssText=bcol(i);
  bd.innerHTML=`<div class="flip"><div class="front blk" aria-hidden="true">${blockFace(b)}</div><div class="back"><div class="bt">${toy(b.toy)}<div><h2 id="bdt" tabindex="-1">${esc(b.t)}</h2><p>${esc(b.shows)}</p></div><button class="btn" id="bx">Close</button></div><div class="bb" tabindex="0" role="region" aria-labelledby="bdt">${b.p.map(p=>`<p class="lead">${esc(p)}</p>`).join('')}${b.s.map(sect).join('')}</div></div></div>`;
- const h=document.documentElement;h.style.scrollbarGutter=innerWidth>h.clientWidth?'stable':'';h.style.overflow='hidden';
+ document.documentElement.style.overflow='hidden';
  bd.showModal();$('bdt').focus({preventScroll:true});const f=bd.querySelector('.flip');
  if(reduce){f.classList.add('done');return}
  btn.style.visibility='hidden';bd.animate([{backgroundColor:'#0000'},{backgroundColor:'#0009'}],{duration:500,fill:'both'});
  flying=f.animate(flipFrames(btn),FLIP);flying.onfinish=()=>{f.classList.add('done');flying.cancel();flying=null}}
 function shutB(){if(openAt===null)return;const i=openAt,btn=document.querySelector(`[data-blk="${i}"]`),f=bd.querySelector('.flip');
- const end=()=>{openAt=null;flying=null;if(btn)btn.style.visibility='';bd.getAnimations().forEach(a=>a.cancel());if(bd.open)bd.close();document.documentElement.style.overflow=document.documentElement.style.scrollbarGutter='';bd.innerHTML='';btn?.focus({preventScroll:true})};
+ const end=()=>{openAt=null;flying=null;if(btn)btn.style.visibility='';bd.getAnimations().forEach(a=>a.cancel());if(bd.open)bd.close();document.documentElement.style.overflow='';bd.innerHTML='';btn?.focus({preventScroll:true})};
  if(reduce||!btn||page!=='blocks')return end();
  if(flying){flying.onfinish=end;return flying.reverse()}
  f.classList.remove('done');bd.animate([{backgroundColor:'#0009'},{backgroundColor:'#0000'}],{duration:600,fill:'both'});
