@@ -56,7 +56,7 @@ main{padding:20px max(16px,2vw) 60px}
 #stops{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;padding:0 10px}
 #stops button{border:0;border-radius:22px;min-height:44px;padding:0 16px;background:#fffffff0;color:#10262b;font-weight:600;font-size:15px}
 #stops [aria-current]{background:#0c4a56;color:#fff}
-body.jr header{position:sticky;top:0;z-index:4}body.jr #keep,body.jr .bar{display:none}body.jr #stage{top:var(--hh,76px)}
+body.jr header{position:sticky;top:0;z-index:4}body.jr #keep,body.jr .bar,body.bk #keep,body.bk .bar{display:none}body.jr #stage{top:var(--hh,76px)}
 @media(max-width:480px){#stops{gap:4px;padding:0 6px}#stops button{padding:0 9px;font-size:13px}.nav button{padding:0 13px}}
 .tip{margin:0 0 8px;color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
 .tip i,.leaf i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hot)}
@@ -121,19 +121,49 @@ dialog p{margin:6px 0 0;color:var(--soft)}
 #toast.show{opacity:1}
 @media(min-width:1180px){body.po main,body.po header>div{margin-right:500px}}
 @media(max-width:640px){header{padding:12px 16px}.btn{padding:0 13px}}
+/* blocks page */
+#bmain{max-width:1280px;margin:auto;padding-top:clamp(26px,5vh,56px)}
+#bh{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.01em}#bp{margin:8px 0 0;font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:60ch}
+#bg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(26px,5vh,54px)}
+.blk{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;text-align:start;color:var(--on)}
+.blk .toy{width:min(82%,170px);margin-bottom:-9px;position:relative;z-index:1;transform-origin:50% 95%}
+.blk .face{flex:1;width:100%;background:var(--k);border-radius:18px;padding:26px 18px 24px;display:flex;flex-direction:column;gap:10px;min-height:176px;box-shadow:inset 0 -9px 0 #0000002b}
+.blk strong{font:700 clamp(20px,1.75vw,25px)/1.1 "Familjen Grotesk",Figtree,sans-serif;text-wrap:balance}.blk .face span{font-size:15.5px;line-height:1.35}
+#bg .blk{transition:transform .25s}#bg .toy{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+@media(hover:hover){#bg .blk:hover{transform:translateY(-5px)}#bg .blk:hover .toy{transform:rotate(-6deg) scale(1.05)}}
+#bg .blk:focus-visible{outline-offset:6px;border-radius:18px}
+#bd{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;background:#0009;color:var(--ink);overflow:hidden;perspective:2400px}#bd::backdrop{background:none}
+.flip{position:absolute;inset:0;margin:auto;width:min(880px,calc(100% - 24px));height:min(840px,calc(100% - 32px));transform-style:preserve-3d}
+.flip>*{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .front{left:0;top:0;transform-origin:0 0}
+.flip .back{inset:0;transform:rotateY(180deg);background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.flip.done .front{display:none}.flip.done .back{transform:none}
+.bt{background:var(--k);color:var(--on);display:flex;align-items:center;gap:16px;padding:12px 20px 0;flex:none}.bt .toy{width:clamp(72px,12vw,112px);flex:none;margin-bottom:-4px}.bt>div{flex:1;padding-bottom:12px}
+.bt h2{font-size:clamp(23px,3.4vw,36px);text-wrap:balance;outline:0}#bd .bt p{color:inherit;margin:5px 0 0;font-size:16px;line-height:1.35}.bt .btn{align-self:flex-start;flex:none;background:var(--card);color:var(--ink);border-color:transparent}
+.bb{overflow:auto;overscroll-behavior:contain;padding:22px clamp(18px,4vw,40px) 40px;outline-offset:-4px}
+#bd .bb p{margin:0;color:inherit;max-width:66ch}#bd .bb .lead{font-size:18px;margin-bottom:8px}
+.bb section{margin-top:30px}.bb h3{font-size:23px;margin-bottom:12px}
+.st{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 14px;padding:5px 0}.st b{color:var(--k)}
+.bb .qs{background:var(--wash);border-radius:16px;padding:20px 22px}.bb ol{margin:0;padding-inline-start:24px;display:grid;gap:9px}.bb li::marker{color:var(--k);font-weight:700}
+@media(max-width:1000px){#bg{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:30px}#bg .blk{grid-column:span 2}#bg .blk:nth-child(5n+4){grid-column:2/span 2}}
+@media(max-width:620px){#bg .blk,#bg .blk:nth-child(5n+4){grid-column:span 3}#bg .blk:last-child:nth-child(odd){grid-column:2/span 4}.blk .face{padding:20px 14px 22px;min-height:150px}.blk .face span{font-size:15px}.st{grid-template-columns:1fr;gap:0;padding:7px 0}.bt{padding:10px 14px 0;gap:10px}}
+@media(max-width:480px){.nav{width:100%}.nav button{flex:1 1 auto;padding:0 6px!important;font-size:15px}header nav{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><div><div><h1>Interview mind map</h1><p id="keep">Edits stay in this page only until you close or reload it. Export to keep them.</p></div>
-<nav class="nav" aria-label="Pages"><button data-page="journey">Journey</button><button data-page="map">Map</button><button data-page="questions">Questions</button></nav>
+<nav class="nav" aria-label="Pages"><button data-page="journey">Journey</button><button data-page="map">Map</button><button data-page="blocks">Blocks</button><button data-page="questions">Questions</button></nav>
 <div class="bar"><button class="btn" id="addq">Add question</button><button class="btn" id="adds">Add story</button><button class="btn" id="addm">Add feedback</button><button class="btn" id="undo" disabled>Undo</button><button class="btn" id="exp">Export</button></div></div></header>
 <div id="strip" aria-hidden="true"><p id="sp"></p></div>
 <div id="journey" hidden><div id="stage"><div id="cap" aria-live="polite"></div><nav id="stops" aria-label="Stops on the journey"></nav></div></div>
 <main id="mmain"><div class="tip"><span>Click a filled box to open or close it, and a label to read the full answer. <i></i> means a detail is still missing.</span><button class="btn" id="all"></button></div>
 <div id="fit"><div id="map"><svg id="wires" aria-hidden="true"></svg><section class="side" id="left" aria-label="Stories and feedback"></section><button id="me">Me</button><section class="side" id="right" aria-label="Questions"></section></div></div></main>
 <main id="qmain" hidden><div id="qz"><nav id="ql" aria-label="All questions"></nav><section id="qc" aria-live="off"></section></div></main>
+<main id="bmain" hidden><h2 id="bh"></h2><p id="bp"></p><div id="bg"></div></main>
+<dialog id="bd" aria-labelledby="bdt"></dialog>
 <aside id="panel" hidden aria-label="Node details"></aside>
 <dialog id="dlg"><h2>Export the whole map</h2><p>Markdown text with every question, story, link and feedback point.</p><textarea id="out" readonly aria-label="Exported map"></textarea><div class="row"><button class="btn hot" id="cp">Copy all</button><button class="btn" id="dl" hidden>Download file</button><button class="btn" id="reset" hidden>Reset to the original</button><button class="btn" id="cl">Close</button></div></dialog>
 <div id="toast" role="status"></div>
+<script id="blk" type="application/json">"# Behavioural prep\n\nFive blocks to steer an interview towards.\n\n## Customer success\n\nToy: telephone\nShows: Handling customers, volume and pressure\n\nOne year full time at Analytics Vidhya, July 2023 to July 2024. 1,500+ users onboarded, 1,200+ queries resolved, and 1,500+ mentorship sessions managed.\n\n### The sessions that ran over\n- Situation: I managed records for 1,500+ mentorship sessions and checked recordings for quality.\n- Task: I had to make sure the sessions met our standard.\n- Action: I noticed that sessions kept running past their time limit. I shared the pattern with my team lead first. Then I emailed the manager with proof and data, so it wasn’t just my opinion.\n- Result: The company brought in AI to monitor and summarise sessions.\n\n### An introvert in customer success\n- Situation: Many international learners had gone inactive.\n- Task: I had to bring them back and resolve their queries across time zones.\n- Action: I didn’t jump straight to the point. I noticed how each person responded, asked about their situation, and kept checking on their progress. They knew I’d be there if something came up.\n- Result: Customer engagement improved by 30%.\n\n### Alone on the night shift\n- Situation: I was alone on a night shift when a customer who couldn’t access their course called for a refund.\n- Task: I had to help them with nobody there to approve anything.\n- Action: I wasn’t supposed to assign mentoring directly. I took the initiative, coordinated the timings and got a session held.\n- Result: The customer thanked me.\n\n### The five-minute delay\n- Situation: My onboarding calls were back to back, and one stretched.\n- Task: I had to give a customer who had paid one lakh rupees a good first experience.\n- Action: I joined five minutes late and started without saying sorry. He pointed it out and dropped off. I assumed I could get back to him later.\n- Result: He escalated to my manager and asked for a refund.\n\n### Full-time work and a degree together\n- Situation: I worked full time during my BBA.\n- Task: I had to keep up with work, assessments and exams.\n- Action: I used time blocking to give each its own slot.\n- Result: I finished the year and my BBA, with a 7.93 CGPA.\n\n### Tough follow-ups\n1. How was the 30% measured? From what, to what, over how long, and how much of it was you?\n2. Why do people pay one lakh rupees for a course and then stop using it?\n3. What does one refund cost the company, compared with keeping the customer?\n4. You broke a rule on the night shift. What if ten interns did that?\n5. Why does it matter if a session runs over? Isn’t extra time good for the learner?\n6. If AI can monitor the sessions, what is left for a customer success person to do?\n7. If users doubled and the team didn’t grow, what would you change first?\n\n## PVR INOX live project\n\nToy: popcorn\nShows: Learning from failure and working on a real business\n\nMy live project at Altera, which began in December 2026. I’m helping PVR INOX build their merchandise business.\n\n### Third time to PVR\n- Situation: I cleared the required exams twice and still didn’t get a project.\n- Task: I had to work out what I was doing wrong before the third attempt.\n- Action: The first time, I had used AI assistance to make my presentation. The second time, I put in many ideas to stand out. For the third, I was home for the holidays and short on time. I still did it all myself, and I prioritised one idea that fitted the situation.\n- Result: I got the PVR INOX live project.\n\n### Tough follow-ups\n1. People go to a cinema for the film. Why would they buy a T-shirt there?\n2. Has PVR INOX sold merchandise before? What happened, and what is different now?\n3. Would you sell licensed film merchandise or PVR INOX’s own designs? Why?\n4. Who carries the loss if a film flops and the stock doesn’t sell?\n5. Why would a customer buy from you and not from an online store?\n6. Which cinemas would you pilot in, and what number would make you stop?\n7. What was wrong with using AI for your first presentation? Don’t you use it now?\n\n## Creator work and Vivo\n\nToy: phone\nShows: Building an audience and working with brands\n\n15K+ followers, 1M+ average monthly reach, and work with Vivo, Nothing Mobile, The Hosteller and Trip My Soul.\n\n### The creator brands listened to\n- Situation: I started building a personal photography brand on Instagram in July 2023, alongside work and studies.\n- Action: I tracked impressions, shareability and click-through rates, and changed my content based on them. In the Vivo X Elite Club, I tested the X100 and X200 Pro. I passed audience questions and feedback to the product leads.\n- Result: I reached 15K+ followers and 1M+ average monthly reach.\n\n### Tough follow-ups\n1. What did a brand get for working with you? Sales, reach or only nice photos?\n2. How did you price a post? How did you reach that number?\n3. 15K followers is small. Why would Vivo choose you over someone with 500K?\n4. Which post did best, and why? Which one failed?\n5. What did you change because of the data? Give me one example.\n6. What is wrong with the X200 Pro camera?\n7. Would you tell your followers if a brand’s product was bad?\n\n## Photography and solo travel\n\nToy: camera\nShows: Keeping going, and connecting with strangers\n\nA National Geographic feature, a contest I came back to win, and a week alone on the road.\n\n### National Geographic and my parents\n- Situation: I come from a tier-three city, and my parents thought photography was a waste of money.\n- Task: I had to show them I was serious.\n- Action: I proved my skills before asking for a camera. When I missed a shot, I relearned, practised and tried again.\n- Result: In 2021 National Geographic featured one of my photos on social media, chosen from 114,000+ entries. I was the first from my district.\n\n### Lost the contest, came back and won\n- Situation: I waited a whole night for one photo, got scolded by my dad, and lost.\n- Task: I had to decide whether to try again.\n- Action: I cried, then entered again the next year.\n- Result: I won.\n\n### Seven days alone in Tamil Nadu\n- Situation: Before Altera, I had only travelled solo inside Andhra Pradesh.\n- Task: I challenged myself to a week alone in a state where I didn’t know the language.\n- Action: I went from place to place along the coast, connecting with locals and learning their stories.\n- Result: I covered several places in seven days.\n\n### Tough follow-ups\n1. What makes a photo good? Show me with one of yours.\n2. Phone cameras and AI can make great images now. Is photography still a skill?\n3. Whose work do you follow, and what have you learned from them?\n4. When did you last go out and shoot? What did you get?\n5. Do you ask people before photographing them?\n6. How is a week of travel useful to me in a sales or marketing job?\n7. If you love this so much, why not do it full time?\n\n## Teams and the Iris Club\n\nToy: friends\nShows: Moving a group without authority\n\nI’m one of 6 founding members of the Iris Club at Altera, with two first places judged by a NITI Aayog Director.\n\n### Getting the group moving early\n- Situation: In group projects, shared work kept slipping towards the deadline.\n- Task: I wanted us to finish the group parts early.\n- Action: I asked the team to do the shared work while everyone was on campus and leave individual work for later.\n\n### Starting the Iris Club\n- Situation: I was one of 6 founding members chosen to build Altera’s brand through real student life.\n- Task: We work on digital storytelling and social media content.\n\n### Tough follow-ups\n1. What did you do that the other five founding members didn’t?\n2. Who is the club’s content for, and how do you know it works?\n3. Why did your group win? What did the second-best group do better?\n4. Tell me one thing about Swedish culture that would change how you sell there.\n5. Someone in your team isn’t working. What exactly do you say?\n"</script>
 <script id="seed" type="application/json">{
  "branches": [
   {
@@ -1239,7 +1269,7 @@ const fit=()=>{if(CSS.supports('field-sizing','content'))return;document.querySe
 const open=i=>{sel=i;shown.add(keyOf(get(i)));draw();panel(true);$('panel').querySelector('[data-close]')?.focus({preventScroll:true})};
 const close=()=>{const i=sel;sel=null;panel();draw();document.querySelector(`#map [data-open="${i}"]`)?.focus({preventScroll:true})};
 
-const BASE=location.pathname.replace(/(index\.html)?$/,'').replace(/\/(map|questions)\/$/,'/');
+const BASE=location.pathname.replace(/(index\.html)?$/,'').replace(/\/(map|questions|blocks)\/$/,'/');
 let prac={},cur=null,see='',page='journey',t0=0,tick;
 const order=()=>D.themes.flatMap((_,i)=>D.questions.filter(q=>q.th===i));
 const clock=()=>{const s=Math.floor((Date.now()-t0)/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
@@ -1263,10 +1293,10 @@ function drawQ(){const a=order();if(!a.length){$('ql').innerHTML='';$('qc').inne
 const go=i=>{stop();cur=i;see='';drawQ();save();scrollTo(0,0);$('qt')?.focus({preventScroll:true})};
 const step=d=>{const a=order(),n=a[a.findIndex(q=>q.id===cur)+d];if(n)go(n.id)};
 function show(p){stop();page=p;const q=p==='questions';if(q&&sel){sel=null;panel()}
- const j=p==='journey';if(j&&sel){sel=null;panel()}
- document.body.classList.toggle('jr',j);$('mmain').hidden=q||j;$('qmain').hidden=!q;$('journey').hidden=!j;$('strip').hidden=j;$(j?'stage':'strip').prepend($('world'));scrollTo(0,0);for(const i of['addq','adds','addm'])$(i).hidden=q;
+ const j=p==='journey',k=p==='blocks';if((j||k)&&sel){sel=null;panel()}
+ document.body.classList.toggle('jr',j);document.body.classList.toggle('bk',k);$('mmain').hidden=q||j||k;$('bmain').hidden=!k;$('qmain').hidden=!q;$('journey').hidden=!j;$('strip').hidden=j||k;$(j?'stage':'strip').prepend($('world'));scrollTo(0,0);for(const i of['addq','adds','addm'])$(i).hidden=q;
  document.querySelectorAll('[data-page]').forEach(b=>b.dataset.page===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- q?drawQ():j?0:draw();$('journey').hidden||setHead();paint()}
+ q?drawQ():j||k?0:draw();$('journey').hidden||setHead();paint()}
 // The illustrated journey: one 6000x700 drawing (Tuni, camera, wins, internship, Delhi), used wide as a strip and close up on the Journey page.
 const W=6000,G=560;
 const R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
@@ -1475,10 +1505,86 @@ if(SAVE){$('keep').textContent='Your edits are saved in this browser, on this de
  $('reset').onclick=()=>{push(snap());D=JSON.parse(SEED);sel=null;oldSeed=null;panel();draw();if(page==='questions')drawQ();$('dlg').close();toast('Back to the original. Undo brings your edits back.')};
  try{const v=JSON.parse(localStorage.getItem(KEY));if(v?.shown)shown=new Set(v.shown);prac=v?.prac||{};cur=v?.cur||null;if(v?.D?.questions){D=v.D;if(v.seed!==hash){oldSeed=v.seed;toast('There is a newer version of this map. Reset under Export loads it.')}}}catch{}
  addEventListener('pagehide',flush)}
-const pageOf=()=>location.hash==='#questions'||/\/questions\/?$/.test(location.pathname)?'questions':location.hash==='#map'||/\/map\/?$/.test(location.pathname)?'map':'journey';
+const pageOf=()=>location.hash==='#questions'||/\/questions\/?$/.test(location.pathname)?'questions':location.hash==='#map'||/\/map\/?$/.test(location.pathname)?'map':/\/blocks\/?$/.test(location.pathname)?'blocks':'journey';
 const goPage=p=>{if(SAVE&&p!==page)history.pushState(null,'',BASE+(p==='journey'?'':p+'/'));show(p)};
 const start=d=>{if(d?.D?.questions){D=d.D;hist=d.hist||[];sel=d.sel;prac=d.prac||{};cur=d.cur;$('undo').disabled=!hist.length}draw();panel();const p0=pageOf();if(SAVE&&location.hash)history.replaceState(null,'',BASE+(p0==='journey'?'':p0+'/'));show(p0)};
-for(const e of['hashchange','popstate'])addEventListener(e,()=>{const p=pageOf();if(p!==page)show(p)});
+for(const e of['hashchange','popstate'])addEventListener(e,()=>{const p=pageOf(),b=history.state?.b;if(b===undefined||p!=='blocks')shutB();if(p!==page)show(p);if(p==='blocks'&&b!==undefined)openB(b)});
+// toy drawings for the Blocks page, picked by the "Toy:" line in blocks.md
+const toy=(()=>{
+ const eye=(x,y,r=3.4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#2b2230"/><circle cx="${x+r*.35}" cy="${y-r*.4}" r="${r*.36}" fill="#fff"/>`;
+ const face=(x,y,g=9,s=1)=>eye(x-g,y,3.4*s)+eye(x+g,y,3.4*s)+`<path d="M${x-4*s} ${y+4*s}q${4*s} ${5*s} ${8*s} 0" fill="none" stroke="#2b2230" stroke-width="${2.2*s}" stroke-linecap="round"/><ellipse cx="${x-g-6*s}" cy="${y+5*s}" rx="${3.6*s}" ry="${2.3*s}" fill="#ff7d8c" opacity=".6"/><ellipse cx="${x+g+6*s}" cy="${y+5*s}" rx="${3.6*s}" ry="${2.3*s}" fill="#ff7d8c" opacity=".6"/>`;
+ const wheel=x=>`<circle cx="${x}" cy="105" r="11" fill="#2f6fb5"/><circle cx="${x}" cy="105" r="11" fill="none" stroke="#1f5590" stroke-width="2.5"/><circle cx="${x}" cy="105" r="4.5" fill="#ffd45e"/>`;
+ const foot=(x,c)=>`<ellipse cx="${x}" cy="111" rx="10" ry="5.5" fill="${c}"/>`;
+ const T={
+ telephone:`<path d="M96 92q16 2 16-10" fill="none" stroke="#8a5a3a" stroke-width="2.6" stroke-linecap="round"/><circle cx="112" cy="79" r="5" fill="#f2694b"/>
+  <path d="M34 50h52q6 0 8 7l8 36q2 10-8 10H26q-10 0-8-10l8-36q2-7 8-7z" fill="#ffc83d"/><path d="M19 90l-1 3q-2 10 8 10h68q10 0 8-10l-1-3q-2 6-9 6H28q-7 0-9-6z" fill="#eaa51d"/>
+  <path d="M42 50v-9M78 50v-9" stroke="#eaa51d" stroke-width="8" stroke-linecap="round"/>
+  <path d="M22 26q38-14 76 0 8 3 7 12-1 8-9 8H85q-6 0-7-6-18-5-36 0-1 6-7 6H24q-8 0-9-8-1-9 7-12z" fill="#f2694b"/><path d="M26 29q34-11 66-1" fill="none" stroke="#ffa58e" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="60" cy="74" r="21" fill="#fffaf0"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4+.39;return `<circle cx="${(60+16.6*Math.cos(a)).toFixed(1)}" cy="${(74+16.6*Math.sin(a)).toFixed(1)}" r="2.3" fill="${['#f2694b','#2f6fb5','#3aa98a','#8a63d2'][i%4]}"/>`}).join('')}${face(60,72,5.5,.72)}${wheel(34)}${wheel(86)}`,
+ popcorn:`${foot(46,'#7a2233')}${foot(74,'#7a2233')}
+  ${[[34,42,11],[48,32,13],[65,28,13],[80,36,12],[88,46,9],[58,42,14],[73,44,12],[42,48,10]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%2?'#fff3cf':'#ffe6a3'}"/><path d="M${x-r*.5} ${y+r*.1}q${r*.4} ${-r*.7} ${r} ${-r*.3}" fill="none" stroke="#e9b84c" stroke-width="2" stroke-linecap="round"/>`).join('')}
+  <path d="M26 50h68l-9 54q-1 6-7 6H42q-6 0-7-6z" fill="#fffaf2"/><path d="M26 50h13l5 60h-2q-6 0-7-6zM53 50h14l-2 60H55zM81 50h13l-9 54q-1 6-7 6h-2z" fill="#e2445a"/><rect x="22" y="46" width="76" height="9" rx="4.5" fill="#c6304a"/>
+  <ellipse cx="60" cy="80" rx="23" ry="15" fill="#fffaf2"/>${face(60,77,9)}`,
+ phone:`${foot(48,'#4c3a94')}${foot(72,'#4c3a94')}<path d="M34 72q-14 2-16-12M86 70q12-2 15-16" fill="none" stroke="#7b61d1" stroke-width="7" stroke-linecap="round"/>
+  <rect x="31" y="14" width="58" height="94" rx="15" fill="#7b61d1"/><path d="M89 40v53q0 15-15 15H46q-10 0-14-8 5 2 10 2h28q13 0 14-13z" fill="#5f47b4"/><rect x="38" y="22" width="44" height="72" rx="9" fill="#d9f3ff"/><path d="M38 72q12-12 22-3 9-9 22 0v16q0 9-9 9H47q-9 0-9-9z" fill="#7fd3b8"/><circle cx="71" cy="33" r="5" fill="#ffd45e"/>${face(60,54,9)}
+  <g transform="rotate(12 102 36)"><path d="M91 22h20q6 0 6 6v12q0 6-6 6h-7l-5 6-2-6h-6q-6 0-6-6V28q0-6 6-6z" fill="#ffd45e"/><path d="M101 42q-9-6-9-11 0-4 4-4 3 0 5 3 2-3 5-3 4 0 4 4 0 5-9 11z" fill="#f0506e"/></g>`,
+ camera:`<path d="M47 96v11M73 96v11" stroke="#8a5a3a" stroke-width="7"/>${foot(45,'#8a4a2c')}${foot(75,'#8a4a2c')}<path d="M24 50q-13 24 0 44" fill="none" stroke="#c98548" stroke-width="5" stroke-linecap="round"/>
+  <path d="M42 30h30q4 0 5 4l3 10H34l3-10q1-4 5-4z" fill="#1f8a86"/><rect x="28" y="33" width="13" height="10" rx="4" fill="#f2694b"/><rect x="18" y="40" width="84" height="60" rx="16" fill="#35b5ac"/><path d="M18 78h84v6q0 16-16 16H34q-16 0-16-16z" fill="#f7e3bd"/>
+  <circle cx="60" cy="73" r="23" fill="#fffaf2"/><circle cx="60" cy="73" r="18" fill="#28475e"/><circle cx="60" cy="73" r="12" fill="#3f7ea5"/><path d="M52 69q2-6 8-7" fill="none" stroke="#d5f1ff" stroke-width="3.4" stroke-linecap="round"/><path d="M54 77q6 5 12 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="33" cy="56" r="7" fill="#fff"/><circle cx="87" cy="56" r="7" fill="#fff"/>${eye(34,57,3.8)}${eye(86,57,3.8)}<ellipse cx="29" cy="69" rx="4" ry="2.5" fill="#ff7d8c" opacity=".75"/><ellipse cx="91" cy="69" rx="4" ry="2.5" fill="#ff7d8c" opacity=".75"/>
+  <path d="M84 24l28-14-9 26-7-9z" fill="#ff9d5c"/><path d="M96 27l16-17-9 26z" fill="#dd6f35"/><path d="M78 30q-5 2-8-3" fill="none" stroke="#b9a988" stroke-width="2.2" stroke-dasharray="3 4" stroke-linecap="round"/>`,
+ friends:(()=>{const p=(x,y,s,c,d,h)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-17 0q-3-38 17-38t17 38q0 5-5 5h-24q-5 0-5-5z" fill="${c}"/><path d="M17 0q0 5-5 5h-24q-5 0-5-5l0-4h34z" fill="${d}"/><circle cy="-46" r="17" fill="#f3c79a"/><path d="M-17-47q0-18 17-18t17 18q-7 0-11-8-9 8-23 8z" fill="${h}"/>${face(0,-43,6.5,.75)}</g>`;
+  return p(28,103,.92,'#f2694b','#cf4a2e','#3a2a2a')+p(93,103,.92,'#3aa98a','#27866b','#6b4128')+p(60,106,1.12,'#ffc83d','#e3a11b','#2b2230')+`<path d="M60 104V80" stroke="#3b8a4e" stroke-width="3.4" stroke-linecap="round"/><path d="M60 96q-9 0-11-9 9 0 11 9z" fill="#4fae63"/><path d="M60 82q-11 1-12-8 7-1 12 8zM60 82q11 1 12-8-7-1-12 8z" fill="#6f55cf"/><path d="M60 83q-8-9 0-18 8 9 0 18z" fill="#9b82ee"/><circle cx="60" cy="79" r="2.4" fill="#ffd45e"/>`})(),
+ bear:`${foot(42,'#a8683c')}${foot(78,'#a8683c')}<circle cx="35" cy="26" r="12" fill="#c98548"/><circle cx="85" cy="26" r="12" fill="#c98548"/><circle cx="35" cy="26" r="6" fill="#f3c79a"/><circle cx="85" cy="26" r="6" fill="#f3c79a"/><ellipse cx="60" cy="90" rx="29" ry="24" fill="#c98548"/><ellipse cx="60" cy="93" rx="17" ry="16" fill="#f3d9b4"/><circle cx="60" cy="45" r="31" fill="#d8965a"/><ellipse cx="60" cy="55" rx="14" ry="10" fill="#f3d9b4"/><ellipse cx="60" cy="50" rx="4" ry="3" fill="#2b2230"/>${eye(46,43)}${eye(74,43)}<path d="M55 57q5 4 10 0" fill="none" stroke="#2b2230" stroke-width="2.2" stroke-linecap="round"/>`};
+ return n=>`<svg class="toy" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="114" rx="44" ry="4.5" fill="#000" opacity=".2"/>${T[n]||T.bear}</svg>`})();
+// the Blocks page: blocks.md -> toy blocks that flip open
+const readBlocks=t=>{const o={t:'',p:'',b:[]};let b,s;
+ for(const l of t.replace(/\r/g,'').split('\n').map(x=>x.trim())){let m;if(!l)continue;
+  if(m=l.match(/^###\s+(.+)/)){if(b)b.s.push(s={t:m[1],r:[]})}
+  else if(m=l.match(/^##\s+(.+)/)){o.b.push(b={t:m[1],toy:'',shows:'',p:[],s:[]});s=null}
+  else if(m=l.match(/^#\s+(.+)/))o.t=m[1];
+  else if(!b)o.p+=(o.p?' ':'')+l;
+  else if(!s&&(m=l.match(/^toy:\s*(.+)/i)))b.toy=m[1].toLowerCase();
+  else if(!s&&(m=l.match(/^shows:\s*(.+)/i)))b.shows=m[1];
+  else if(!s)b.p.push(l);
+  else if(m=l.match(/^\d+[.)]\s+(.+)/))s.r.push(['#',m[1]]);
+  else if(m=l.match(/^[-*]\s+(?:\**([A-Z][\w ]{1,18}?)\**:\**\s+)?(.+)/))s.r.push([m[1]||'-',m[2]]);
+  else s.r.push(['',l])}
+ return o};
+let B=readBlocks(JSON.parse($('blk').textContent)),openAt=null,flying=null;
+const bd=$('bd'),bcol=i=>`--k:var(--c${i%5})`,blockFace=b=>`${toy(b.toy)}<span class="face"><strong>${esc(b.t)}</strong><span>${esc(b.shows)}</span></span>`;
+function drawB(){$('bh').textContent=B.t;$('bp').textContent=B.p;$('bg').innerHTML=B.b.map((b,i)=>`<button class="blk" data-blk="${i}" style="${bcol(i)}" aria-haspopup="dialog">${blockFace(b)}</button>`).join('')}
+const sect=s=>{const kinds=new Set(s.r.map(r=>r[0]==='#'?'ol':r[0]==='-'?'ul':r[0]?'dl':'p'));
+ const body=kinds.size===1&&kinds.has('ol')?`<ol>${s.r.map(r=>`<li>${esc(r[1])}</li>`).join('')}</ol>`:s.r.map(([k,v])=>k&&k!=='-'&&k!=='#'?`<div class="st"><b>${esc(k)}</b><p>${esc(v)}</p></div>`:`<p>${esc(v)}</p>`).join('');
+ return `<section class="${kinds.has('ol')?'qs':''}"><h3>${esc(s.t)}</h3>${body}</section>`};
+const flipFrames=btn=>{const f=bd.querySelector('.flip'),r=btn.getBoundingClientRect(),W=f.offsetWidth,H=f.offsetHeight,x=f.offsetLeft,y=f.offsetTop,c=f.querySelector('.front');
+ Object.assign(c.style,{width:r.width+'px',height:r.height+'px',transform:`scale(${W/r.width},${H/r.height})`});
+ return [{transform:`translate(${r.left+r.width/2-x-W/2}px,${r.top+r.height/2-y-H/2}px) scale(${r.width/W},${r.height/H}) rotateY(0deg)`},{transform:'translate(0px,0px) scale(1,1) rotateY(180deg)'}]};
+const FLIP={duration:760,easing:'cubic-bezier(.45,.05,.2,1)',fill:'both'};
+function openB(i){const b=B.b[i],btn=document.querySelector(`[data-blk="${i}"]`);if(!b||!btn||openAt!==null)return;openAt=i;
+ bd.style.cssText=bcol(i);
+ bd.innerHTML=`<div class="flip"><div class="front blk" aria-hidden="true">${blockFace(b)}</div><div class="back"><div class="bt">${toy(b.toy)}<div><h2 id="bdt" tabindex="-1">${esc(b.t)}</h2><p>${esc(b.shows)}</p></div><button class="btn" id="bx">Close</button></div><div class="bb" tabindex="0" role="region" aria-labelledby="bdt">${b.p.map(p=>`<p class="lead">${esc(p)}</p>`).join('')}${b.s.map(sect).join('')}</div></div></div>`;
+ const h=document.documentElement;h.style.scrollbarGutter=innerWidth>h.clientWidth?'stable':'';h.style.overflow='hidden';
+ bd.showModal();$('bdt').focus({preventScroll:true});const f=bd.querySelector('.flip');
+ if(reduce){f.classList.add('done');return}
+ btn.style.visibility='hidden';bd.animate([{backgroundColor:'#0000'},{backgroundColor:'#0009'}],{duration:500,fill:'both'});
+ flying=f.animate(flipFrames(btn),FLIP);flying.onfinish=()=>{f.classList.add('done');flying.cancel();flying=null}}
+function shutB(){if(openAt===null)return;const i=openAt,btn=document.querySelector(`[data-blk="${i}"]`),f=bd.querySelector('.flip');
+ const end=()=>{openAt=null;flying=null;if(btn)btn.style.visibility='';bd.getAnimations().forEach(a=>a.cancel());if(bd.open)bd.close();document.documentElement.style.overflow=document.documentElement.style.scrollbarGutter='';bd.innerHTML='';btn?.focus({preventScroll:true})};
+ if(reduce||!btn||page!=='blocks')return end();
+ if(flying){flying.onfinish=end;return flying.reverse()}
+ f.classList.remove('done');bd.animate([{backgroundColor:'#0009'},{backgroundColor:'#0000'}],{duration:600,fill:'both'});
+ flying=f.animate(flipFrames(btn).reverse(),{...FLIP,duration:620});flying.onfinish=end}
+// the browser's back button closes an open block, and the address stays clean
+const askShut=()=>SAVE&&history.state?.b!==undefined?history.back():shutB();
+$('bg').addEventListener('click',e=>{const b=e.target.closest('[data-blk]');if(!b||openAt!==null)return;const i=+b.dataset.blk;if(SAVE)history.pushState({b:i},'');openB(i)});
+bd.addEventListener('click',e=>{if(e.target===bd||e.target.closest('#bx'))askShut()});
+bd.addEventListener('cancel',e=>{e.preventDefault();askShut()});
+bd.addEventListener('close',()=>{if(openAt!==null)shutB()});
+drawB();
+// blocks.md on the website is the live copy, so editing that one file updates the page
+if(SAVE){if(history.state?.b!==undefined)history.replaceState(null,'');fetch(BASE+'blocks.md',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=readBlocks(t);if(n.b.length&&openAt===null){B=n;drawB()}}).catch(()=>{})}
+
 hot?.ready?hot.ready(start):start(hot?.data);
 window.claude?.use?.('downloads').then(dl=>{if(!dl)return;$('dl').hidden=false;$('dl').onclick=async()=>{try{await dl.save({filename:'interview-mind-map.md',data:$('out').value})}catch{toast('The file wasn’t saved. Use Copy all instead.')}}}).catch(()=>{});
 }</script></body></html>

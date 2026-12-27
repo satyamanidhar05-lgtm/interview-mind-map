@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview mind map</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d22);--ink:light-dark(#10262b,#e9f2f2);--soft:light-dark(#4b6268,#a5bcc0);--line:light-dark(#c9d6d8,#2c464d);--card:light-dark(#fff,#12292f);--sea:light-dark(#0c4a56,#0f3f49);--trunk:light-dark(#0c4a56,#3d8794);--wash:light-dark(#e6f1f1,#102a31);--hot:light-dark(#c93a1b,#ff8a66);
+--on:light-dark(#fff,#0b1d22);
+--c0:light-dark(#d02c62,#ff8fb3);--c1:light-dark(#0b7c7c,#5fd0cb);--c2:light-dark(#a65c00,#ffc04d);--c3:light-dark(#6447bd,#b9a4ff);--c4:light-dark(#2368a8,#85c1ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",Figtree,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+header{background:var(--sea);color:#fff;padding:12px max(16px,2.5vw)}
+header>div{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+h1{font-size:26px}
+header p{margin:2px 0 0;color:#d3e8ea;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 15px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+header .btn{background:transparent;border-color:#7fb0b7;color:#fff}
+header .btn.main{background:#fff;color:#0c4a56;border-color:#fff}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#1d0d07)}
+.btn:disabled{opacity:.45;cursor:default}
+main{padding:20px max(16px,2vw) 60px}
+#qz{max-width:1120px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;align-items:start}
+#qz[hidden],main[hidden],[hidden]{display:none!important}
+#ql h3{font:600 14px/1.3 Figtree,sans-serif;color:var(--k);margin:14px 0 4px}#ql h3:first-child{margin-top:0}
+#ql button{display:flex;gap:8px;width:100%;border:0;background:none;text-align:start;padding:7px 10px;border-radius:7px;font-size:15px;line-height:1.3;min-height:36px;align-items:center}
+#ql button[aria-current]{background:var(--k);color:var(--on);font-weight:600}
+#ql button::after{content:attr(data-ok);margin-inline-start:auto;font-weight:700}
+#qc{display:grid;gap:16px}#qc h2{font-size:clamp(26px,3.4vw,38px);text-wrap:balance}
+#qc .th{color:var(--k);font-weight:700;margin:0}
+#qc textarea{width:100%;min-height:190px;padding:14px;border:1.6px solid var(--k);border-radius:10px;background:var(--card);font-size:17px;line-height:1.55;resize:vertical}
+#qc .btn.go{background:var(--k);border-color:var(--k);color:var(--on)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;color:var(--soft);font-size:15px}
+.show{background:var(--wash);border-radius:10px;padding:16px 18px}.show p,.show ul{margin:0 0 10px;max-width:68ch}.show>:last-child{margin-bottom:0}.show ul{padding-inline-start:20px}
+#jump{display:none}
+@media(max-width:820px){#qz{grid-template-columns:minmax(0,1fr);gap:16px}#ql{display:none}#jump{display:block;width:100%;min-height:46px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}}
+.nav{display:flex;background:#0003;border-radius:22px;padding:3px}.nav button{border:0;background:none;color:#fff;min-height:42px;padding:0 18px;border-radius:20px;font-weight:600}.nav [aria-current]{background:#fff;color:#0c4a56}
+#strip{height:clamp(100px,10.5vw,150px);overflow:hidden;position:relative;background:#8fd3ee}
+#world{display:block;width:100%;height:100%}
+#strip p{position:absolute;left:max(16px,2.5vw);top:10px;margin:0;font-weight:600;font-size:14px;color:#10262b;background:#ffffffeb;border-radius:20px;padding:4px 12px}#strip p:empty{display:none}
+#journey{height:520vh;position:relative}
+#stage{position:sticky;top:0;height:calc(100vh - var(--hh,76px));height:calc(100dvh - var(--hh,76px));min-height:420px;overflow:hidden;background:#8fd3ee}
+#cap{position:absolute;left:max(20px,5vw);top:clamp(18px,4.5vh,52px);width:min(900px,calc(100% - 40px));color:#0d2329;transition:color .4s}
+#cap.night{color:#fff}
+#cap h2{font-size:clamp(34px,4.2vw,56px);letter-spacing:-.01em;text-wrap:balance}
+#cap p{text-wrap:pretty;font-size:clamp(17px,1.6vw,21px);line-height:1.45;margin:10px 0 0;font-weight:500;max-width:36em}
+#cap .name{font:700 clamp(42px,5.4vw,78px)/1 "Familjen Grotesk",Figtree,sans-serif;letter-spacing:-.02em;margin:0 0 14px;max-width:none;text-wrap:balance}#cap .name+h2{font-size:clamp(25px,2.6vw,34px)}#cap .name~p:last-child{margin-top:6px}
+#cap .row{margin-top:16px}#cap .btn{background:#fff;color:#10262b;border-color:#fff}
+#stops{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;padding:0 10px}
+#stops button{border:0;border-radius:22px;min-height:44px;padding:0 16px;background:#fffffff0;color:#10262b;font-weight:600;font-size:15px}
+#stops [aria-current]{background:#0c4a56;color:#fff}
+body.jr header{position:sticky;top:0;z-index:4}body.jr #keep,body.jr .bar,body.bk #keep,body.bk .bar{display:none}body.jr #stage{top:var(--hh,76px)}
+@media(max-width:480px){#stops{gap:4px;padding:0 6px}#stops button{padding:0 9px;font-size:13px}.nav button{padding:0 13px}}
+.tip{margin:0 0 8px;color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.tip i,.leaf i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hot)}
+#fit{position:relative}
+#map{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:max-content;min-width:100%;transform-origin:0 0;padding:16px 4px}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#wires path{fill:none}
+#wires.top{z-index:2}
+#me{width:124px;height:124px;border-radius:50%;border:0;background:var(--sea);color:#fff;font:700 28px "Familjen Grotesk",sans-serif;margin:0 74px;position:relative}
+.side{display:grid;gap:34px;position:relative}
+.br,.sub{display:flex;align-items:center;position:relative}
+.br{gap:34px}.sub{gap:26px}
+#left .br,#left .sub{flex-direction:row-reverse}
+.subs{display:grid;gap:14px}.leaves{display:grid;gap:7px}
+#left .subs,#left .leaves{justify-items:end}#right .subs,#right .leaves{justify-items:start}
+.hex,.sb,.leaf{border:0;font-weight:600;text-align:center;line-height:1.25;position:relative;transition:opacity .15s}
+.hex{background:var(--k);color:var(--on);font:700 18px/1.2 "Familjen Grotesk",sans-serif;padding:13px 26px;max-width:190px;clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,13px 100%,0 50%)}
+.sb{background:var(--k);color:var(--on);font-size:14.5px;padding:8px 12px;border-radius:7px;max-width:168px;min-height:38px}
+.sb span{opacity:.85;font-weight:500;margin-inline-start:7px}
+.leaf{background:var(--bg);border:1.6px solid var(--k);border-radius:7px;font-size:14px;padding:6px 11px;max-width:230px;min-height:34px;overflow-wrap:break-word}
+.leaf:hover{background:color-mix(in srgb,var(--k) 14%,var(--bg))}
+.leaf i{margin-inline-start:7px;vertical-align:1px}
+.leaf.on{background:var(--k);color:var(--on)}
+.dim{opacity:.28}
+.stack #map{display:flex;flex-direction:column;align-items:stretch;width:auto;padding:0}.stack #me{align-self:center;order:-2}.stack #right{order:-1}
+.stack #me{display:block;width:92px;height:92px;font-size:23px;margin:0 auto 22px}
+.stack .side{gap:22px}.stack #right{margin-bottom:22px}
+.stack .br,.stack .sub,.stack #left .br,.stack #left .sub{display:block}
+.stack .hex{max-width:none;min-height:48px;padding-inline:28px}
+.stack .subs{margin:12px 0 0 34px;gap:12px}
+.stack .leaves{margin:9px 0 0 28px;gap:8px}
+.stack .subs,.stack .leaves,.stack #left .subs,.stack #left .leaves{justify-items:start}
+.stack .sb{max-width:none;font-size:15.5px;min-height:44px}
+.stack .leaf{max-width:none;text-align:start;font-size:15.5px;min-height:44px;padding:8px 13px}
+.empty{color:var(--soft);font-size:14px;margin:0}
+#panel{position:fixed;inset:0 0 0 auto;width:min(500px,100%);background:var(--card);border-inline-start:1.5px solid var(--line);z-index:5;overflow:auto;overscroll-behavior:contain;box-shadow:0 0 40px #0003}
+#panel[hidden],dialog:not([open]){display:none}
+.ph{position:sticky;top:0;background:var(--sea);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;z-index:1;font-weight:600}
+.ph button{background:none;border:1.5px solid #7fb0b7;color:#fff;border-radius:22px;min-height:44px;padding:0 16px;font-weight:600}
+.pb{padding:16px;display:grid;gap:16px}
+.f{display:grid;gap:5px}
+.f>label,.lab{font-weight:700;font-size:15px}
+.f span{font-weight:400;color:var(--soft);font-size:14px}
+.f textarea,.f input,.f select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;line-height:1.5}
+.f textarea{resize:vertical;field-sizing:content;min-height:48px}
+.f .title{font:700 21px/1.2 "Familjen Grotesk",sans-serif}
+.f.big textarea{background:var(--wash);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.gap{background:light-dark(#fdebe5,#3a1c14);border-radius:10px;padding:10px 12px;font-size:15px;margin:0}
+.lk{display:grid;gap:6px}
+.lk button{border:1.5px solid var(--line);background:none;border-radius:10px;padding:9px 12px;text-align:start;min-height:44px;font-weight:600;font-size:15px}
+.lk button::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--k,var(--soft));margin-inline-end:8px}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.ck input{width:20px;height:20px;flex:none;accent-color:var(--hot)}
+dialog{border:0;border-radius:18px;padding:20px;width:min(680px,calc(100vw - 32px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0009}
+dialog textarea{width:100%;height:45vh;margin:12px 0;padding:12px;font-size:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical}
+dialog p{margin:6px 0 0;color:var(--soft)}
+#toast{position:fixed;inset:auto 16px 20px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:22px;padding:11px 18px;font-weight:600;z-index:9;pointer-events:none;opacity:0}
+#toast.show{opacity:1}
+@media(min-width:1180px){body.po main,body.po header>div{margin-right:500px}}
+@media(max-width:640px){header{padding:12px 16px}.btn{padding:0 13px}}
+/* blocks page */
+#bmain{max-width:1280px;margin:auto;padding-top:clamp(26px,5vh,56px)}
+#bh{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.01em}#bp{margin:8px 0 0;font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:60ch}
+#bg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(26px,5vh,54px)}
+.blk{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;text-align:start;color:var(--on)}
+.blk .toy{width:min(82%,170px);margin-bottom:-9px;position:relative;z-index:1;transform-origin:50% 95%}
+.blk .face{flex:1;width:100%;background:var(--k);border-radius:18px;padding:26px 18px 24px;display:flex;flex-direction:column;gap:10px;min-height:176px;box-shadow:inset 0 -9px 0 #0000002b}
+.blk strong{font:700 clamp(20px,1.75vw,25px)/1.1 "Familjen Grotesk",Figtree,sans-serif;text-wrap:balance}.blk .face span{font-size:15.5px;line-height:1.35}
+#bg .blk{transition:transform .25s}#bg .toy{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+@media(hover:hover){#bg .blk:hover{transform:translateY(-5px)}#bg .blk:hover .toy{transform:rotate(-6deg) scale(1.05)}}
+#bg .blk:focus-visible{outline-offset:6px;border-radius:18px}
+#bd{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;background:#0009;color:var(--ink);overflow:hidden;perspective:2400px}#bd::backdrop{background:none}
+.flip{position:absolute;inset:0;margin:auto;width:min(880px,calc(100% - 24px));height:min(840px,calc(100% - 32px));transform-style:preserve-3d}
+.flip>*{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .front{left:0;top:0;transform-origin:0 0}
+.flip .back{inset:0;transform:rotateY(180deg);background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.flip.done .front{display:none}.flip.done .back{transform:none}
+.bt{background:var(--k);color:var(--on);display:flex;align-items:center;gap:16px;padding:12px 20px 0;flex:none}.bt .toy{width:clamp(72px,12vw,112px);flex:none;margin-bottom:-4px}.bt>div{flex:1;padding-bottom:12px}
+.bt h2{font-size:clamp(23px,3.4vw,36px);text-wrap:balance;outline:0}#bd .bt p{color:inherit;margin:5px 0 0;font-size:16px;line-height:1.35}.bt .btn{align-self:flex-start;flex:none;background:var(--card);color:var(--ink);border-color:transparent}
+.bb{overflow:auto;overscroll-behavior:contain;padding:22px clamp(18px,4vw,40px) 40px;outline-offset:-4px}
+#bd .bb p{margin:0;color:inherit;max-width:66ch}#bd .bb .lead{font-size:18px;margin-bottom:8px}
+.bb section{margin-top:30px}.bb h3{font-size:23px;margin-bottom:12px}
+.st{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 14px;padding:5px 0}.st b{color:var(--k)}
+.bb .qs{background:var(--wash);border-radius:16px;padding:20px 22px}.bb ol{margin:0;padding-inline-start:24px;display:grid;gap:9px}.bb li::marker{color:var(--k);font-weight:700}
+@media(max-width:1000px){#bg{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:30px}#bg .blk{grid-column:span 2}#bg .blk:nth-child(5n+4){grid-column:2/span 2}}
+@media(max-width:620px){#bg .blk,#bg .blk:nth-child(5n+4){grid-column:span 3}#bg .blk:last-child:nth-child(odd){grid-column:2/span 4}.blk .face{padding:20px 14px 22px;min-height:150px}.blk .face span{font-size:15px}.st{grid-template-columns:1fr;gap:0;padding:7px 0}.bt{padding:10px 14px 0;gap:10px}}
+@media(max-width:480px){.nav{width:100%}.nav button{flex:1 1 auto;padding:0 6px!important;font-size:15px}header nav{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div><div><h1>Interview mind map</h1><p id="keep">Edits stay in this page only until you close or reload it. Export to keep them.</p></div>
+<nav class="nav" aria-label="Pages"><button data-page="journey">Journey</button><button data-page="map">Map</button><button data-page="blocks">Blocks</button><button data-page="questions">Questions</button></nav>
+<div class="bar"><button class="btn" id="addq">Add question</button><button class="btn" id="adds">Add story</button><button class="btn" id="addm">Add feedback</button><button class="btn" id="undo" disabled>Undo</button><button class="btn" id="exp">Export</button></div></div></header>
+<div id="strip" aria-hidden="true"><p id="sp"></p></div>
+<div id="journey" hidden><div id="stage"><div id="cap" aria-live="polite"></div><nav id="stops" aria-label="Stops on the journey"></nav></div></div>
+<main id="mmain"><div class="tip"><span>Click a filled box to open or close it, and a label to read the full answer. <i></i> means a detail is still missing.</span><button class="btn" id="all"></button></div>
+<div id="fit"><div id="map"><svg id="wires" aria-hidden="true"></svg><section class="side" id="left" aria-label="Stories and feedback"></section><button id="me">Me</button><section class="side" id="right" aria-label="Questions"></section></div></div></main>
+<main id="qmain" hidden><div id="qz"><nav id="ql" aria-label="All questions"></nav><section id="qc" aria-live="off"></section></div></main>
+<main id="bmain" hidden><h2 id="bh"></h2><p id="bp"></p><div id="bg"></div></main>
+<dialog id="bd" aria-labelledby="bdt"></dialog>
+<aside id="panel" hidden aria-label="Node details"></aside>
+<dialog id="dlg"><h2>Export the whole map</h2><p>Markdown text with every question, story, link and feedback point.</p><textarea id="out" readonly aria-label="Exported map"></textarea><div class="row"><button class="btn hot" id="cp">Copy all</button><button class="btn" id="dl" hidden>Download file</button><button class="btn" id="reset" hidden>Reset to the original</button><button class="btn" id="cl">Close</button></div></dialog>
+<div id="toast" role="status"></div>
+<script id="blk" type="application/json">"# Behavioural prep\n\nFive blocks to steer an interview towards.\n\n## Customer success\n\nToy: telephone\nShows: Handling customers, volume and pressure\n\nOne year full time at Analytics Vidhya, July 2023 to July 2024. 1,500+ users onboarded, 1,200+ queries resolved, and 1,500+ mentorship sessions managed.\n\n### The sessions that ran over\n- Situation: I managed records for 1,500+ mentorship sessions and checked recordings for quality.\n- Task: I had to make sure the sessions met our standard.\n- Action: I noticed that sessions kept running past their time limit. I shared the pattern with my team lead first. Then I emailed the manager with proof and data, so it wasn’t just my opinion.\n- Result: The company brought in AI to monitor and summarise sessions.\n\n### An introvert in customer success\n- Situation: Many international learners had gone inactive.\n- Task: I had to bring them back and resolve their queries across time zones.\n- Action: I didn’t jump straight to the point. I noticed how each person responded, asked about their situation, and kept checking on their progress. They knew I’d be there if something came up.\n- Result: Customer engagement improved by 30%.\n\n### Alone on the night shift\n- Situation: I was alone on a night shift when a customer who couldn’t access their course called for a refund.\n- Task: I had to help them with nobody there to approve anything.\n- Action: I wasn’t supposed to assign mentoring directly. I took the initiative, coordinated the timings and got a session held.\n- Result: The customer thanked me.\n\n### The five-minute delay\n- Situation: My onboarding calls were back to back, and one stretched.\n- Task: I had to give a customer who had paid one lakh rupees a good first experience.\n- Action: I joined five minutes late and started without saying sorry. He pointed it out and dropped off. I assumed I could get back to him later.\n- Result: He escalated to my manager and asked for a refund.\n\n### Full-time work and a degree together\n- Situation: I worked full time during my BBA.\n- Task: I had to keep up with work, assessments and exams.\n- Action: I used time blocking to give each its own slot.\n- Result: I finished the year and my BBA, with a 7.93 CGPA.\n\n### Tough follow-ups\n1. How was the 30% measured? From what, to what, over how long, and how much of it was you?\n2. Why do people pay one lakh rupees for a course and then stop using it?\n3. What does one refund cost the company, compared with keeping the customer?\n4. You broke a rule on the night shift. What if ten interns did that?\n5. Why does it matter if a session runs over? Isn’t extra time good for the learner?\n6. If AI can monitor the sessions, what is left for a customer success person to do?\n7. If users doubled and the team didn’t grow, what would you change first?\n\n## PVR INOX live project\n\nToy: popcorn\nShows: Learning from failure and working on a real business\n\nMy live project at Altera, which began in December 2026. I’m helping PVR INOX build their merchandise business.\n\n### Third time to PVR\n- Situation: I cleared the required exams twice and still didn’t get a project.\n- Task: I had to work out what I was doing wrong before the third attempt.\n- Action: The first time, I had used AI assistance to make my presentation. The second time, I put in many ideas to stand out. For the third, I was home for the holidays and short on time. I still did it all myself, and I prioritised one idea that fitted the situation.\n- Result: I got the PVR INOX live project.\n\n### Tough follow-ups\n1. People go to a cinema for the film. Why would they buy a T-shirt there?\n2. Has PVR INOX sold merchandise before? What happened, and what is different now?\n3. Would you sell licensed film merchandise or PVR INOX’s own designs? Why?\n4. Who carries the loss if a film flops and the stock doesn’t sell?\n5. Why would a customer buy from you and not from an online store?\n6. Which cinemas would you pilot in, and what number would make you stop?\n7. What was wrong with using AI for your first presentation? Don’t you use it now?\n\n## Creator work and Vivo\n\nToy: phone\nShows: Building an audience and working with brands\n\n15K+ followers, 1M+ average monthly reach, and work with Vivo, Nothing Mobile, The Hosteller and Trip My Soul.\n\n### The creator brands listened to\n- Situation: I started building a personal photography brand on Instagram in July 2023, alongside work and studies.\n- Action: I tracked impressions, shareability and click-through rates, and changed my content based on them. In the Vivo X Elite Club, I tested the X100 and X200 Pro. I passed audience questions and feedback to the product leads.\n- Result: I reached 15K+ followers and 1M+ average monthly reach.\n\n### Tough follow-ups\n1. What did a brand get for working with you? Sales, reach or only nice photos?\n2. How did you price a post? How did you reach that number?\n3. 15K followers is small. Why would Vivo choose you over someone with 500K?\n4. Which post did best, and why? Which one failed?\n5. What did you change because of the data? Give me one example.\n6. What is wrong with the X200 Pro camera?\n7. Would you tell your followers if a brand’s product was bad?\n\n## Photography and solo travel\n\nToy: camera\nShows: Keeping going, and connecting with strangers\n\nA National Geographic feature, a contest I came back to win, and a week alone on the road.\n\n### National Geographic and my parents\n- Situation: I come from a tier-three city, and my parents thought photography was a waste of money.\n- Task: I had to show them I was serious.\n- Action: I proved my skills before asking for a camera. When I missed a shot, I relearned, practised and tried again.\n- Result: In 2021 National Geographic featured one of my photos on social media, chosen from 114,000+ entries. I was the first from my district.\n\n### Lost the contest, came back and won\n- Situation: I waited a whole night for one photo, got scolded by my dad, and lost.\n- Task: I had to decide whether to try again.\n- Action: I cried, then entered again the next year.\n- Result: I won.\n\n### Seven days alone in Tamil Nadu\n- Situation: Before Altera, I had only travelled solo inside Andhra Pradesh.\n- Task: I challenged myself to a week alone in a state where I didn’t know the language.\n- Action: I went from place to place along the coast, connecting with locals and learning their stories.\n- Result: I covered several places in seven days.\n\n### Tough follow-ups\n1. What makes a photo good? Show me with one of yours.\n2. Phone cameras and AI can make great images now. Is photography still a skill?\n3. Whose work do you follow, and what have you learned from them?\n4. When did you last go out and shoot? What did you get?\n5. Do you ask people before photographing them?\n6. How is a week of travel useful to me in a sales or marketing job?\n7. If you love this so much, why not do it full time?\n\n## Teams and the Iris Club\n\nToy: friends\nShows: Moving a group without authority\n\nI’m one of 6 founding members of the Iris Club at Altera, with two first places judged by a NITI Aayog Director.\n\n### Getting the group moving early\n- Situation: In group projects, shared work kept slipping towards the deadline.\n- Task: I wanted us to finish the group parts early.\n- Action: I asked the team to do the shared work while everyone was on campus and leave individual work for later.\n\n### Starting the Iris Club\n- Situation: I was one of 6 founding members chosen to build Altera’s brand through real student life.\n- Task: We work on digital storytelling and social media content.\n\n### Tough follow-ups\n1. What did you do that the other five founding members didn’t?\n2. Who is the club’s content for, and how do you know it works?\n3. Why did your group win? What did the second-best group do better?\n4. Tell me one thing about Swedish culture that would change how you sell there.\n5. Someone in your team isn’t working. What exactly do you say?\n"</script>
+<script id="seed" type="application/json">{
+ "branches": [
+  {
+   "t": "About me",
+   "k": "q",
+   "subs": [
+    0,
+    1
+   ]
+  },
+  {
+   "t": "Strengths and failure",
+   "k": "q",
+   "subs": [
+    2,
+    4
+   ]
+  },
+  {
+   "t": "Work and drive",
+   "k": "q",
+   "subs": [
+    3,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "t": "My stories",
+   "k": "s"
+  },
+  {
+   "t": "Mentor feedback",
+   "k": "m"
+  }
+ ],
+ "groups": [
+  "Overall",
+  "For each answer",
+  "My own rules"
+ ],
+ "themes": [
+  "Introduction",
+  "Family and personal",
+  "Strengths and weaknesses",
+  "Teamwork and ownership",
+  "Failure",
+  "Achievement and values",
+  "Motivation",
+  "For role interviews later"
+ ],
+ "sources": [
+  "Internship",
+  "College",
+  "Photography & Content Creation",
+  "Other"
+ ],
+ "stories": [
+  {
+   "id": "s1",
+   "s": "Five-minute delay",
+   "src": "Internship",
+   "t": "The five-minute delay",
+   "ready": "Nearly ready",
+   "skills": "handling failure, empathy, time management, ownership",
+   "hook": "A customer who had just paid one lakh rupees hung up on me, and one “sorry” could have prevented it.",
+   "S": "I had onboarding sessions lined up back to back with no break. One stretched, so I joined the next one five minutes late.",
+   "A": "I started the onboarding without acknowledging the delay. Five minutes in, the customer pointed out that I hadn’t apologised, and dropped off. I assumed I could get back to him later.",
+   "R": "It was his first experience with the company. He escalated to my manager and asked for a refund. [ADD DETAIL: did he stay, and what did you do to repair it?]",
+   "L": "Five minutes matters, and so does empathy when I am the one in the wrong.",
+   "note": "Open with the missed standard and the negative feedback, then the facts, then the lesson."
+  },
+  {
+   "id": "s2",
+   "s": "Alone on the night shift",
+   "src": "Internship",
+   "t": "Alone on the night shift",
+   "ready": "Nearly ready",
+   "skills": "ownership, decision-making, customer handling, calm under pressure",
+   "hook": "An angry customer wanted a refund, my team was offline, and the fix wasn’t officially mine to make.",
+   "S": "I was working a night shift alone. A frustrated customer who couldn’t access their course called and demanded a refund.",
+   "A": "I wasn’t supposed to assign mentoring directly, but nobody was there to ask. I took the initiative, coordinated the timings and got a session held.",
+   "R": "The customer thanked me. [ADD DETAIL: did they drop the refund request? Was the access problem fixed?]",
+   "L": "[ADD DETAIL: your own words. A possible angle is owning the customer’s problem first, then keeping the team informed.]",
+   "note": "Your strongest accountability story. Expect “Did you tell your manager afterwards?”"
+  },
+  {
+   "id": "s3",
+   "s": "Sessions that ran over",
+   "src": "Internship",
+   "t": "The sessions that ran over",
+   "ready": "Needs detail",
+   "skills": "initiative, problem-solving, use of data, influencing seniors",
+   "hook": "I noticed a pattern in session recordings, and it ended with the company using AI to monitor sessions.",
+   "S": "I managed records for 1,500+ mentorship sessions and audited them for quality. In the recordings, I noticed sessions were exceeding their time limits.",
+   "A": "I shared the pattern with my team lead, then emailed the manager with proof and data.",
+   "R": "It led to AI being implemented for session monitoring and summaries. [ADD DETAIL: how many of those sessions ran over, by how much, and what improved?]",
+   "L": "[ADD DETAIL: your own words. A possible angle is that evidence gets an intern heard.]",
+   "note": "You didn’t use this in the mock, and you should. Say you raised the case, unless you also built or chose the tool."
+  },
+  {
+   "id": "s4",
+   "s": "Introvert in customer success",
+   "src": "Internship",
+   "t": "An introvert in customer success",
+   "ready": "Needs detail",
+   "skills": "relationship building, communication, learning fast, self-improvement",
+   "hook": "I chose a job that meant talking to strangers all day because I wanted to stop being an introvert.",
+   "S": "I picked customer success to become less introverted, speak to more people and understand different perspectives. I handled both Indian and international customers, onboarded 1,500+ international users and resolved 1,200+ learner queries.",
+   "A": "I didn’t jump straight to the point. I noticed how each customer responded, talked about their life and current situation, and actively checked on their progress. I made sure they knew I’d be there if something came up.",
+   "R": "Customer engagement improved by 30% through re-engaging inactive international learners and resolving their queries across time zones.",
+   "L": "Everyone sees things differently, so I try to understand the person before the problem.",
+   "note": "A natural fit for Key Account Manager. In your prep notes, this is your customer relationship hook."
+  },
+  {
+   "id": "s5",
+   "s": "Creator brands listened to",
+   "src": "Photography & Content Creation",
+   "t": "The creator brands listened to",
+   "ready": "Needs detail",
+   "skills": "creativity, use of data, partnerships, consistency",
+   "hook": "I grew a photography page to 15K+ followers, and Vivo’s product team ended up hearing my feedback.",
+   "S": "Alongside my studies and work, I built a personal photography brand on Instagram from July 2023.",
+   "A": "I tracked impressions, shareability and click-through rates to refine my content. In the Vivo X Elite Club, I tested the X100 and X200 Pro and passed audience questions and feedback to product leads.",
+   "R": "I reached 15K+ followers and 1M+ average monthly reach, and worked with Vivo, Nothing Mobile, The Hosteller and Trip My Soul. [ADD DETAIL: starting followers, and one piece of feedback that was used]",
+   "L": "[ADD DETAIL: your own words]",
+   "note": "Links your passion to business better than any other story."
+  },
+  {
+   "id": "s6",
+   "s": "Full-time work and a degree",
+   "src": "Internship",
+   "t": "Full-time work and a degree together",
+   "ready": "Needs detail",
+   "skills": "time management, multitasking, prioritisation, discipline",
+   "hook": "I worked a full-time internship while still sitting my bachelor’s assessments and exams.",
+   "S": "During my bachelor’s at Lovely Professional University, I did a one-year full-time internship (July 2023 to July 2024) alongside academic assessments and exams.",
+   "A": "I used time blocking to give each its own slot. [ADD DETAIL: what a typical day looked like]",
+   "R": "I finished my BBA in 2024 with a 7.93 CGPA. [ADD DETAIL: the hardest clash and how it ended]",
+   "L": "[ADD DETAIL: your own words]",
+   "note": "Gives your “multiple tasks” answer a real situation."
+  },
+  {
+   "id": "s7",
+   "s": "Getting the group moving",
+   "src": "College",
+   "t": "Getting the group moving early",
+   "ready": "Needs detail",
+   "skills": "teamwork, accountability, influence without authority",
+   "hook": "In group projects, I’m the one who pushes us to start before the deadline panic.",
+   "S": "In group projects, everyone had individual tasks, so shared work kept slipping towards the deadline. [ADD DETAIL: one specific project or case competition]",
+   "A": "I asked the team to do the group parts while everyone was on campus, and left individual work for later. [ADD DETAIL: what you said to someone who was behind]",
+   "R": "[ADD DETAIL: was it submitted on time, and how did it do?]",
+   "L": "Working alone is quicker and more flexible. A team is slower but brings more perspectives, so it needs planning.",
+   "note": "Weak for now. One specific project where someone fell behind would fix it."
+  },
+  {
+   "id": "s8",
+   "s": "When the CAT plan failed",
+   "src": "College",
+   "t": "When the CAT plan failed",
+   "ready": "Needs detail",
+   "skills": "adaptability, resilience, decision-making, growth mindset",
+   "hook": "My original MBA plan didn’t work out, and I ended up choosing the place that changed me most.",
+   "S": "My CAT plan didn’t work out. [ADD DETAIL: what happened] I had also pictured an MBA on a big campus, like my bachelor’s.",
+   "A": "I looked closely at Altera’s curriculum and way of learning. I chose it because it would change how I approach things, lead and manage time, not only what I know.",
+   "R": "In the first days, three or four tasks a day felt impossible. Three months in, three or four tasks in a couple of hours felt doable.",
+   "L": "I can do more than I think I can.",
+   "note": "Your mentor liked the “transformation of myself” line and said not to change it."
+  },
+  {
+   "id": "s9",
+   "s": "National Geographic",
+   "src": "Photography & Content Creation",
+   "t": "National Geographic and my parents",
+   "ready": "Nearly ready",
+   "skills": "persistence, self-belief, learning, consistency",
+   "hook": "My parents thought cameras were a waste of money, until people from other states started calling to congratulate me.",
+   "S": "I come from a tier-three city, where you’re expected to follow the usual path. My parents worried that photography was a waste of money.",
+   "A": "I proved my skills to them before asking for a camera. When I missed a shot, I relearned, practised and tried again.",
+   "R": "In 2021 one of my photos was featured on National Geographic’s social media, selected from 114,000+ entries by 72,000+ participants across India. I was the first from my district to be featured. People from different states called me, and my parents started believing I was serious. [ADD DETAIL: what the photo showed]",
+   "L": "Keep showing up and improving the process, and the results follow.",
+   "note": "Call it a social media feature, never an award. “First from my district” is a line nobody else can say."
+  },
+  {
+   "id": "s10",
+   "s": "Lost, came back, won",
+   "src": "Photography & Content Creation",
+   "t": "Lost the contest, came back and won",
+   "ready": "Needs detail",
+   "skills": "resilience, handling failure, patience, motivation",
+   "hook": "I waited a whole night for one photo, got scolded, lost and cried. The next year I won.",
+   "S": "I entered a photo contest and waited the whole night for my shot. My dad scolded me, and I lost.",
+   "A": "I cried, then entered again the next year. [ADD DETAIL: what you did differently]",
+   "R": "I won the contest the following year. [ADD DETAIL: which contest? If it was Vivo Imagine 2025, add that you were a winner among 25,000+ entries.]",
+   "L": "[ADD DETAIL: your own words. A possible angle is that a loss shows you what to work on.]",
+   "note": "Your third failure story, after PVR INOX and the five-minute delay. What you changed between the two years is the heart of it."
+  },
+  {
+   "id": "s11",
+   "s": "Seven days in Tamil Nadu",
+   "src": "Photography & Content Creation",
+   "t": "Seven days alone in Tamil Nadu",
+   "ready": "Nearly ready",
+   "skills": "adaptability, communication, courage, connecting with strangers",
+   "hook": "I spent a week travelling the Tamil Nadu coast alone, without speaking the language.",
+   "S": "I’d only done solo trips within Andhra Pradesh. Just before Altera, I challenged myself to a week alone in a state where I didn’t know the language.",
+   "A": "I went from place to place along the coast, connecting with locals and learning their stories.",
+   "R": "I covered multiple places in seven days. [ADD DETAIL: one person or moment you remember, and how you communicated]",
+   "L": "[ADD DETAIL: confirm in your own words. Your mentor suggested “I came back much more confident”.]",
+   "note": "You starred this in your prep notes as the point that connects to the role. A real fit for Area Sales Manager: new territories and new people."
+  },
+  {
+   "id": "s12",
+   "s": "My family showed up",
+   "src": "Other",
+   "t": "The family that taught me to show up",
+   "ready": "Nearly ready",
+   "skills": "consistency, discipline, values, growth mindset",
+   "hook": "My father went from owning a cab service to driving a cab, and he still never missed a day of work.",
+   "S": "I’m from Tuni, a small town in Andhra Pradesh. My father owned a cab service, went bankrupt and became a driver. He saved, invested and built a stable life again. He also helped my mother become a teacher, which was her dream. She was the first in our family to get a government job.",
+   "A": "I took on his habit of showing up whatever the situation, and her belief that if you want to, you can.",
+   "R": "I had 100% attendance in my first term at Altera, a first for me.",
+   "L": "When you show up consistently, results follow.",
+   "note": "One line from this fixes the missing personal background in your introduction. As your notes say, your roots are your storyline. Share only as much as you’re comfortable with."
+  },
+  {
+   "id": "s13",
+   "s": "Finding my voice",
+   "src": "College",
+   "t": "Finding my voice in a crowd",
+   "ready": "Nearly ready",
+   "skills": "self-awareness, communication, courage, learning",
+   "hook": "I’m a quiet person who’d rather observe a crowd than speak to it, so I started putting myself in front of one.",
+   "S": "I’m quiet and like my own space. Big or unfamiliar crowds make me want to pull back instead of approaching people. But I still need to speak to an audience and build real connections in professional settings.",
+   "A": "I started making videos, including vlogs and campus content, to get comfortable in front of an audience. I’m also a founding member of the Iris Club, our content club at Altera. Before I walk into a room, I prepare a few conversation starters and decide who I’ll speak to, and I start one on one or in small groups.",
+   "R": "I’m more confident speaking and showing up in front of an audience. I’ve done in-person interviews, worked on team and client project calls, and built real connections. [ADD DETAIL: one recent time you made the first move]",
+   "L": "I’m still working on making that first unprompted move in an unfamiliar crowd.",
+   "note": "Honest, with real steps and no pretence that it’s solved. Expect “You travel solo and talk to strangers, so how is this a weakness?”"
+  },
+  {
+   "id": "s14",
+   "s": "Third time to PVR",
+   "src": "College",
+   "t": "Third time to PVR",
+   "ready": "Nearly ready",
+   "skills": "resilience, handling failure, self-reflection, prioritising",
+   "hook": "I cleared the exams twice and still didn’t get a project. The third time, I got PVR INOX.",
+   "S": "Before my live project with PVR INOX, I tried to secure a project twice. Both times I cleared the required exams, but I still didn’t get one.",
+   "A": "I didn’t question the system or ask why it was only happening to me. I looked at what I was doing wrong. The first time, I had used AI assistance to make my presentation. The second time, I put in multiple ideas to stand out instead of focusing on the main one. For my third attempt, I was home for the holidays and short on time. I still did it all myself, and I prioritised a single idea that fitted the situation and would help.",
+   "R": "I got the PVR INOX live project on the third try.",
+   "L": "One clear idea, done properly, beats five. And when I fail, I look at my own work first.",
+   "note": "Your lead story for failure and resilience. The next question is almost certainly “What was the one idea?” [ADD DETAIL: your single idea for PVR INOX, in one or two sentences] If they ask whether using AI is wrong, you could say it’s a useful tool, and your mistake was letting it do the thinking for you. Also be ready to say how you knew those were the reasons. The lesson is my wording, so change it if it isn’t true to you."
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "s": "Tell me about yourself",
+   "th": 0,
+   "t": "Tell me about yourself",
+   "fw": "Present-Past-Future, timed as Now 15 sec, Proof 30 sec, Next 15 sec",
+   "links": [
+    "s12",
+    "s9"
+   ],
+   "test": "Who you are beyond your CV, and whether they’ll remember you after 20 candidates.",
+   "said": "Name, state, college and CGPA first, then the sales internship, Analytics Vidhya and 30% engagement. Photography came near the end, and you closed on bridging creativity and business.",
+   "mentor": "Bring travel photography in as the hook. Your order was “bland”, family background was entirely missing, and the ending was very poor.",
+   "beats": [
+    "Now (15 sec): Tuni, Altera, the calm one people can rely on",
+    "Proof (30 sec): your father, Ishaan Awasthi, National Geographic, travelling solo",
+    "Next (15 sec): show up, listen, tell stories, then travel and business together"
+   ],
+   "full": "I’m Manidhar, from Tuni, a small town in Andhra Pradesh. I’m studying marketing at Altera, and most people know me as the calm one in the group, and the one they can rely on for work every day.\n\nI get that calm from my father. He owned a cab service, went bankrupt, and became a driver, but he never stopped showing up. Growing up, I was the Ishaan Awasthi of my family, the kid from Taare Zameen Par nobody quite understood. Then one of my photos was featured on National Geographic’s social media, the first from our district, and my parents started believing in me. Since then I’ve travelled solo in states where I didn’t speak the language, and I learned that listening comes before talking.\n\nSo I show up, I listen, and I tell stories. Next, I want to bring travel and business together, and build things that truly connect with people.",
+   "short": "I’m Manidhar, from Tuni, a small town in Andhra Pradesh. I’m studying marketing at Altera, and most people know me as the calm one in the group, and the one they can rely on for work every day.\n\nI get that calm from my father. He owned a cab service, went bankrupt, and became a driver, but he never stopped showing up. Growing up, I was the Ishaan Awasthi of my family, the kid from Taare Zameen Par nobody quite understood. Then one of my photos was featured on National Geographic’s social media, the first from our district, and my parents started believing in me. Since then I’ve travelled solo in states where I didn’t speak the language, and I learned that listening comes before talking.\n\nSo I show up, I listen, and I tell stories. Next, I want to bring travel and business together, and build things that truly connect with people.",
+   "why": "Your roots carry this version, which fixes the missing family background. Check that “nobody quite understood” and “listening comes before talking” sound true to you, because those words aren’t yours yet. Share your father’s story only if you’re comfortable with follow-up questions.",
+   "bridge": "Photography is already inside the story, so you don’t need a separate bridge."
+  },
+  {
+   "id": "q2",
+   "s": "My strengths",
+   "th": 2,
+   "t": "What are your strengths?",
+   "fw": "Point-Reason-Example",
+   "links": [
+    "s10",
+    "s12"
+   ],
+   "test": "Self-awareness, and whether you can prove a strength instead of only naming it.",
+   "said": "Consistency, linked to waiting for a good shot, and being highly accountable in group projects.",
+   "mentor": "Consistency was fairly good, but paint a picture: a photographer waits hours or days for the perfect shot. Accountability needs a better example.",
+   "beats": [
+    "Point: consistency",
+    "Reason: results come after you keep showing up",
+    "Example: the whole night for one photo, and coming back a year later",
+    "Proof today: 100% attendance in term one"
+   ],
+   "full": "My biggest strength is consistency. I keep showing up, even when nothing is happening yet.\n\nLet me give you a picture of it. As a photographer, you can wait hours for one shot, and sometimes you go back to the same place again and again. Once, for a photo contest, I waited the whole night for a single frame. I didn’t win that year. I was really upset, but I entered again the next year, and that time I won.\n\nI get that from my father. He lost his cab service, became a driver, and still went to work every day, even when he was ill. So for me, showing up isn’t something I have to push myself to do.\n\nI’ve carried that to Altera as well. I had 100% attendance in my first term, which I’d never done before.\n\nIt also makes me patient with people. I don’t give up on someone or something because the first try didn’t work.",
+   "short": "My biggest strength is consistency. As a photographer, you can wait hours for one shot. Once, for a contest, I waited a whole night for a single frame. I didn’t win. I was upset, but I entered again the next year, and that time I won.\n\nI get that from my father. He lost his cab service, became a driver, and still showed up every day, even when he was ill. I had 100% attendance in my first term at Altera for the same reason.\n\nIt also makes me patient with people. I don’t give up because the first try didn’t work.",
+   "why": "The all-night wait is the picture your mentor asked for, and your father’s example explains where the habit comes from.",
+   "bridge": "Waiting for the right shot taught me to be patient with people too."
+  },
+  {
+   "id": "q3",
+   "s": "Taking accountability",
+   "th": 3,
+   "t": "Give me an example of taking accountability and driving something",
+   "fw": "STAR",
+   "links": [
+    "s2",
+    "s7"
+   ],
+   "test": "Whether you act when something is nobody’s job, not only when a deadline forces you.",
+   "said": "In group projects people leave shared work to the last minute, and you push the team to finish early.",
+   "mentor": "The example has to be better, because college deadlines pressure everyone anyway. Use work experience. Say “deadline”, not “borderline”.",
+   "beats": [
+    "Situation: alone on a night shift, angry customer wants a refund",
+    "Task: calm them and solve it with nobody to ask",
+    "Action: coordinate the timings and get a session held",
+    "Result: the customer thanked you",
+    "Lesson: own the problem first"
+   ],
+   "full": "One time that stands out is from my customer success internship. I was on a night shift, working alone, and a customer called. They couldn’t access their course, they were very frustrated, and they wanted a refund.\n\nNormally I wasn’t supposed to arrange mentoring directly. That was for the team to assign. But nobody else was there, and I felt that if I just said “someone will call you tomorrow”, we’d lose this person.\n\nSo I listened first and let them finish. Then I took the initiative, coordinated the timings myself, and got the session held.\n\nBy the end, the same customer who had called to shout was thanking me. [ADD DETAIL: did they drop the refund, and what did you tell your manager afterwards?]\n\nWhat I took from it is that for the customer, there’s no such thing as “not my job”. When I’m the one on the call, I’m the company. I should own the problem first, and then make sure the right people know what I did.",
+   "short": "During my customer success internship, I was alone on a night shift when a frustrated customer called. They couldn’t access their course and wanted a refund.\n\nI wasn’t supposed to arrange mentoring directly, but there was nobody to ask, and I didn’t want to leave them waiting. So I heard them out, coordinated the timings myself, and got a session held. By the end, they thanked me. [ADD DETAIL: did they drop the refund?]\n\nIt taught me that when I’m the one on the call, I’m the company. I own the problem first, and then I make sure the right people know what I did.",
+   "why": "This is real work with a real customer. The group project story is only a backup, and it stays weak until you add one specific project.",
+   "bridge": ""
+  },
+  {
+   "id": "q4",
+   "s": "Handling many priorities",
+   "th": 3,
+   "t": "How do you handle multiple projects and priorities at once?",
+   "fw": "STAR",
+   "links": [
+    "s6",
+    "s7"
+   ],
+   "test": "Whether you have a real method for prioritising, and whether you can get other people to move too.",
+   "said": "Do group tasks while everyone is on campus, and individual tasks later.",
+   "mentor": "No direct comment on this answer. His advice elsewhere applies: prioritise first, decide how much time each task gets, and set an acceptable standard.",
+   "beats": [
+    "Rule: what can’t wait, and who is affected?",
+    "Situation: internship days with four kinds of work",
+    "Action: onboarding, mentorship, sales acknowledgements, then queries",
+    "Second layer: time blocking with exams",
+    "With a team: shared work first"
+   ],
+   "full": "I start with one question: what can’t wait, and who gets affected if it does?\n\nAt my internship, I’d have mentorship sessions, new customers to onboard, sales acknowledgements and learner queries, all at the same time. I realised the first impression is the critical one, because a new customer is deciding whether to trust us. So I put onboarding first, then mentorship sessions, then sales acknowledgements, and I worked through the queries alongside.\n\nI was doing this full time during my BBA, with assessments and exams going on. So I used time blocking, where work and study each had their own slot. [ADD DETAIL: one difficult week and how it ended] I finished with a 7.93 CGPA.\n\nWith a team, I do it slightly differently. Whatever needs everyone, we do while everyone is together. Individual work can happen later.\n\nSo it’s not really about doing everything at once. It’s about deciding the order early, and telling people what that order is.",
+   "short": "I start with one question: what can’t wait, and who gets affected if it does?\n\nAt my internship, I’d have onboarding, mentorship sessions, sales acknowledgements and queries all at once. I put onboarding first, because that’s when a new customer decides whether to trust us. Then sessions, then acknowledgements, with queries alongside.\n\nI was also finishing my BBA, so I blocked separate time for work and study. [ADD DETAIL: one difficult week and how it ended]\n\nWith a team, anything that needs everyone gets done while we’re together, and individual work comes later. For me it’s about deciding the order early, not doing everything at once.",
+   "why": "Working full time during your degree proves it happened under real pressure. The four-priorities example comes from your own prep notes.",
+   "bridge": ""
+  },
+  {
+   "id": "q5",
+   "s": "Weakness: perfectionism",
+   "th": 2,
+   "t": "What do you struggle with, and what are you doing about it?",
+   "fw": "Point-Reason-Example",
+   "links": [
+    "s8"
+   ],
+   "weak": true,
+   "test": "Honesty, and whether your fix would actually work. The interviewer pushed twice because the first fix wasn’t clear.",
+   "said": "You spend too long perfecting finished work, and now set yourself a 3 pm limit for something due at 6 pm.",
+   "mentor": "Managing calendar time isn’t the right fix. Prioritise, set an acceptable standard such as 90%, and ship once it’s met. Have an example ready.",
+   "beats": [
+    "Point: perfection costs you speed",
+    "Why it matters: the last 10% often changes nothing",
+    "Fix: decide what “good enough” means before starting",
+    "Example: one time you shipped at 90%"
+   ],
+   "full": "I struggle with letting go of work that’s already good. I start early, I finish it, and then I keep adjusting small things. It feels productive, but often nobody would notice the difference, and I’ve lost time I needed for something else.\n\nEarlier I tried to fix it by giving myself a shorter deadline. That helped a little, but it didn’t solve the real problem, because I was still chasing perfect.\n\nSo what I’m doing now is deciding the standard before I start. First I look at everything I have to do and how much time each thing deserves. Then I ask, what does good enough look like here? Once it’s about 90% there, and the last 10% won’t change the result, I send it.\n\n[ADD DETAIL: one recent time you submitted at 80 to 90%, what you left out, and how it turned out]\n\nI still care about detail, and I think that’s useful when something goes to a customer. I’m just learning to spend it where it counts.",
+   "short": "I struggle with letting go of work that’s already good. I finish early, and then I keep adjusting small things that nobody else would notice.\n\nI first tried giving myself shorter deadlines, but I was still chasing perfect. So now I decide the standard before I start. I look at what else I have to do, and I ask what good enough looks like here. Once it’s about 90% there and the rest won’t change the result, I send it.\n\n[ADD DETAIL: one recent time you did this]\n\nI still care about detail. I’m just learning to spend it where it counts.",
+   "why": "There is no strong story for this yet. The Altera workload story is the nearest support, but you need one real example of shipping at 90%.",
+   "bridge": ""
+  },
+  {
+   "id": "q23",
+   "s": "Weakness: crowds",
+   "th": 2,
+   "t": "Tell me about another weakness",
+   "fw": "STAR",
+   "links": [
+    "s13",
+    "s4"
+   ],
+   "test": "Whether you know yourself beyond one rehearsed answer, and whether you’re really working on it.",
+   "said": "When asked for other weaknesses, you talked about struggling in fast-paced situations.",
+   "mentor": "He hasn’t seen this answer yet. His advice on your first weakness applies: say what you’re actively doing about it, with an example.",
+   "beats": [
+    "Situation: quiet, pulls back in big or unfamiliar crowds",
+    "Task: speak up and build real connections anyway",
+    "Action: videos and vlogs, Iris Club, prepared openers, one on one first",
+    "Result: more confident, still working on the first move"
+   ],
+   "full": "My weakness is expressing myself in a crowd. I’m a quiet person and I like to observe, so in a big or unfamiliar group my first instinct is to step back into my own space.\n\nBut I knew I couldn’t stay like that, because work needs me to speak up and build connections. So I started small. I began making videos and vlogs to get comfortable in front of an audience. Before I walk into a room, I decide who I want to speak to and keep a couple of conversation starters ready. I usually begin one on one, then move to the group. I’m also a founding member of the Iris Club, our content club at Altera, so I keep putting myself in front of people.\n\nIt’s helped. I’ve done in-person interviews and handled team and client calls with more confidence. I’m not fully there yet. Making the first move in a room full of strangers is still hard, but now I do it instead of avoiding it.",
+   "short": "My weakness is expressing myself in a crowd. I’m a quiet person and I like to observe, so in a big or unfamiliar group my first instinct is to step back into my own space.\n\nBut I knew I couldn’t stay like that, because work needs me to speak up and build connections. So I started small. I began making videos and vlogs to get comfortable in front of an audience. Before I walk into a room, I decide who I want to speak to and keep a couple of conversation starters ready. I usually begin one on one, then move to the group. I’m also a founding member of the Iris Club, our content club at Altera, so I keep putting myself in front of people.\n\nIt’s helped. I’ve done in-person interviews and handled team and client calls with more confidence. I’m not fully there yet. Making the first move in a room full of strangers is still hard, but now I do it instead of avoiding it.",
+   "why": "It comes from your own STAR notes and shows steps you’re still taking. Two follow-ups to prepare: “You travel solo and talk to strangers, so how is this a weakness?” and “When did you last make the first move?”",
+   "bridge": "Making videos got me used to being in front of the camera, not only behind it."
+  },
+  {
+   "id": "q6",
+   "s": "What disrupts me",
+   "th": 2,
+   "t": "What disrupts you or throws you off?",
+   "fw": "Point-Reason-Example",
+   "links": [
+    "s8",
+    "s11"
+   ],
+   "test": "How you behave when plans break. It also checks how well you know your own limits.",
+   "said": "You feel you’re lacking in fast-paced situations, because you prioritise perfection in everything.",
+   "mentor": "Fast pace is fine as an answer, but link it to not getting time to plan. Then show you’re thriving in a fast-paced environment, or they may decide you don’t fit.",
+   "beats": [
+    "Point: sudden change with no time to plan",
+    "Reason: you like to plan before you commit",
+    "Turn: Altera made this normal",
+    "Proof: three or four tasks in a couple of hours"
+   ],
+   "full": "What throws me off is a sudden change when I don’t get any time to plan. I’m someone who likes to think things through before I commit, so my first reaction used to be, “wait, I need more time.”\n\nAltera has changed that quite a bit. In the first few days, we’d get three or four tasks in a day, and I honestly wondered how anyone could finish them. Around three months in, I could have three or four tasks lined up for the next couple of hours and feel, okay, we can do this.\n\nWhat changed is how I plan. I don’t wait for the full picture anymore. I take a few minutes, pick what matters most, and start. The rest I adjust on the way.\n\nTravelling alone taught me the same thing. I spent a week on the Tamil Nadu coast without knowing the language, and you can’t plan everything there.\n\nSo I still like having a plan. But I’m comfortable now when it changes, and I actually enjoy the pace.",
+   "short": "What throws me off is a sudden change with no time to plan, because I like to think before I commit.\n\nAltera has changed that. In the first few days, three or four tasks a day felt impossible. Around three months in, I could have the same number lined up for a couple of hours and feel, okay, we can do this.\n\nI don’t wait for the full picture anymore. I take a few minutes, pick what matters most, and start. Then I adjust on the way.\n\nSo I still like a plan, but I’m comfortable when it changes, and I actually enjoy the pace now.",
+   "why": "Your Altera story is proof that you adapted to speed. Tamil Nadu backs it up from outside the classroom.",
+   "bridge": "Travelling alone, I learned to plan the start and adjust the rest."
+  },
+  {
+   "id": "q7",
+   "s": "Me in one sentence",
+   "th": 0,
+   "t": "Who is Satya, in one sentence?",
+   "fw": "One line with a picture",
+   "links": [
+    "s10",
+    "s11"
+   ],
+   "test": "Whether you know what you stand for, and whether they’ll remember it.",
+   "said": "Someone highly consistent and accountable, who always has scope for learning.",
+   "mentor": "A poor, very academic answer with no impact. He pointed towards patient, consistent and able to adjust to any environment.",
+   "beats": [
+    "Pick one image, not three adjectives",
+    "Show patience and consistency",
+    "Show you can settle in anywhere"
+   ],
+   "full": "I’m someone who’ll wait a whole night for the right photo, come back the next year if I miss it, and find my way in a place where I don’t even speak the language.",
+   "short": "I was always the Ishaan Awasthi of my family, and today I’m both Ishaan and his brother: creative, and serious about my work.",
+   "why": "Both stories turn your mentor’s three words into something a person can picture. The second version is from your own notes. It’s memorable, but only if they know Taare Zameen Par.",
+   "bridge": "The whole answer is the bridge, so don’t add another one."
+  },
+  {
+   "id": "q8",
+   "s": "Main failure: PVR INOX",
+   "th": 4,
+   "t": "Tell me about a failure and what you learned",
+   "fw": "STAR",
+   "links": [
+    "s14",
+    "s1"
+   ],
+   "test": "Whether you own your mistakes, whether you changed afterwards, and how you get back up.",
+   "said": "The full story of joining an onboarding five minutes late, not apologising, and the customer asking for a refund.",
+   "mentor": "This was about the five-minute story, now your backup. Word it better. Start with not meeting the client onboarding standard, which led to negative feedback. Then the value of five minutes and, more importantly, empathy.",
+   "beats": [
+    "Headline: failed twice before PVR INOX",
+    "First time: leaned on AI for the presentation",
+    "Second time: too many ideas, main one lost",
+    "Third time: did it all myself, one idea that fitted",
+    "Result and lesson: PVR INOX, and one clear idea beats five"
+   ],
+   "full": "Before I got my live project with PVR INOX, I failed twice. Both times I cleared the required exams, but I still didn’t get the project.\n\nI didn’t ask “why me?” or blame the system. I looked at what I was doing wrong. The first time, I had leaned on AI to make my presentation, and it didn’t sound like me. The second time, I went the other way. I wanted to stand out, so I put in too many ideas, and the main one got lost.\n\nThe third time, I was home for the holidays and short on time. It would have been easy to take a shortcut again. Instead, I did all the work myself, and I picked one idea that fitted the problem and would actually help.\n\nThat got me PVR INOX, and I’m working on their merchandise business now. It taught me that one clear idea, done properly, beats five. And when I fail, I look at my own work first.",
+   "short": "Before I got my live project with PVR INOX, I failed twice. Both times I cleared the required exams, but I still didn’t get the project.\n\nI didn’t blame the system. I looked at what I was doing wrong. The first time, I had leaned on AI to make my presentation. The second time, I put in too many ideas, and the main one got lost.\n\nThe third time, I was home for the holidays and short on time. I still did all the work myself, and I picked one idea that fitted the problem.\n\nThat got me PVR INOX. It taught me that one clear idea, done properly, beats five.",
+   "why": "It’s recent, it’s real, and it shows two specific mistakes and a clear fix. Use it for resilience and rejection questions too. “It didn’t sound like me” and “one clear idea, done properly, beats five” are my words, so change them if they’re not true to you.",
+   "bridge": ""
+  },
+  {
+   "id": "q9",
+   "s": "Second failure: late start",
+   "th": 4,
+   "t": "Do you have another failure story?",
+   "fw": "STAR",
+   "links": [
+    "s1",
+    "s10"
+   ],
+   "test": "Whether the first story was rehearsed, and how you handle being pushed.",
+   "said": "You had no answer, and the interviewer moved on.",
+   "mentor": "One story might not cut it. Keep a second one ready as a backup.",
+   "beats": [
+    "Headline: missed the standard, got negative feedback",
+    "Situation: back-to-back sessions, five minutes late",
+    "Mistake: no apology",
+    "Result: escalation and a refund request",
+    "Lesson: five minutes, and empathy"
+   ],
+   "full": "At my internship, I once failed to meet our onboarding standard, and it led to negative feedback from a client.\n\nI had onboarding sessions back to back, and one of them stretched. So I joined the next one five minutes late. And instead of acknowledging it, I just started the session.\n\nFive minutes in, the customer stopped me. He said, “You were late, and you didn’t even apologise.” Then he left the call. He had just paid one lakh rupees, and this was his first experience with us. He escalated it to my manager and asked for a refund. [ADD DETAIL: what you did next, and whether he stayed]\n\nAt first I thought it was a small thing and I could call him later. That was the real mistake. I was thinking about my schedule, and he was thinking about whether he could trust us.\n\nIt taught me the value of five minutes. But more than that, it taught me empathy, especially when I’m the one who’s wrong. A simple sorry at the start would have changed that whole call. [ADD DETAIL: one thing you do differently now]",
+   "short": "At my internship, I once failed to meet our onboarding standard, and it led to negative client feedback.\n\nMy sessions were back to back, one stretched, and I joined the next one five minutes late. I started without apologising. The customer had just paid one lakh rupees, and this was his first experience with us. He left the call, escalated it, and asked for a refund. [ADD DETAIL: whether he stayed]\n\nI had thought it was a small thing. For him, it was about trust. I learned the value of five minutes, and more than that, empathy when I’m the one who’s wrong. A simple sorry would have changed that whole call.",
+   "why": "It’s honest, it’s from work, and the lesson is about people, not only about time.",
+   "bridge": ""
+  },
+  {
+   "id": "q24",
+   "s": "Third failure: photo contest",
+   "th": 4,
+   "t": "One more failure story, if they keep pushing",
+   "fw": "STAR",
+   "links": [
+    "s10",
+    "s8"
+   ],
+   "test": "Whether the first story was rehearsed, and how you handle being pushed.",
+   "said": "You had no answer, and the interviewer moved on.",
+   "mentor": "One story might not cut it. Keep a second one ready as a backup.",
+   "beats": [
+    "Situation: a contest you badly wanted",
+    "Action: a whole night for one shot",
+    "Result: you lost, and it hurt",
+    "Comeback: what you changed, and winning the next year"
+   ],
+   "full": "Yes, one from photography. There was a photo contest I really wanted to win. I waited the whole night for one shot. My dad scolded me for it, and after all that, I lost.\n\nI’ll be honest, I cried. When you’ve put in that much effort, it feels like the effort itself was a waste.\n\nBut after some time, I looked at it differently. I had worked hard, but working hard didn’t mean the photo was good enough. So I went back to it. [ADD DETAIL: what you changed: the subject, the technique, or who you learned from]\n\nThe next year I entered again, and I won. [ADD DETAIL: the contest name]\n\nWhat stayed with me is not the win, actually. It’s that losing told me what to work on, and I would have missed that if I had stopped there.\n\nSo now when something doesn’t work, I let myself feel bad for a bit, and then I ask what I’d do differently next time. It’s made me less afraid of losing.",
+   "short": "Yes, one from photography. For one contest, I waited the whole night for a single shot. My dad scolded me, and I still lost. I’ll be honest, I cried.\n\nLater I saw that working hard didn’t mean the photo was good enough. So I went back and worked on it. [ADD DETAIL: what you changed]\n\nThe next year I entered again, and I won. [ADD DETAIL: the contest name]\n\nLosing told me what to work on, and I’d have missed that if I had stopped. It’s made me less afraid of losing.",
+   "why": "It’s emotional, true, and ends in a comeback. Use it only once you can say what you changed. The lesson here is my suggestion, so make it yours.",
+   "bridge": "You miss many shots before you get the one that works."
+  },
+  {
+   "id": "q10",
+   "s": "Proudest moment",
+   "th": 5,
+   "t": "What are you most proud of?",
+   "fw": "STAR",
+   "links": [
+    "s9"
+   ],
+   "test": "What drives you, and whether you understand why you succeeded.",
+   "said": "Your parents worried photography was a waste of money, until National Geographic featured your work and people from other states called.",
+   "mentor": "This is a much bigger achievement than you made it sound. Start with a tier-three city and its expectations, then the passion, then the recognition. The learning about process works well.",
+   "beats": [
+    "Situation: tier-three city, expected path",
+    "Action: prove the skill, then keep relearning",
+    "Result: featured on National Geographic’s social media, first from your district",
+    "Lesson: trust the process"
+   ],
+   "full": "I’m most proud of my photo being featured on National Geographic’s social media in 2021. It was selected from more than 114,000 entries across India, and I was the first from my district.\n\nBut the reason it matters is where it started. I come from a tier-three city, where people expect you to study certain things and take a certain path. Photography wasn’t on that list. My parents were worried I was wasting money on cameras. So I had to prove to them I was serious before I even asked for one.\n\nThere was nothing special in how I did it. If I didn’t get the shot, I learned what went wrong, practised, and went back.\n\nThen the feature happened, and people from different states started calling to congratulate me. [ADD DETAIL: what the photo showed] That was the day my parents saw this was worth doing. Honestly, that meant as much to me as the feature.\n\nWhat I learned is to stay with the process. You can’t control when the result comes. You can control whether you show up and get a little better each time.",
+   "short": "I’m most proud of my photo being featured on National Geographic’s social media in 2021. It was selected from more than 114,000 entries across India, and I was the first from my district.\n\nI come from a tier-three city, where people expect you to follow a certain path, and photography wasn’t on it. My parents worried I was wasting money on cameras.\n\nI just kept at it. If I missed a shot, I learned why, practised, and went back. When the feature happened, people from different states called to congratulate me, and my parents finally saw it was worth doing.\n\nIt taught me to stay with the process. You can’t control when the result comes, but you can control whether you show up.",
+   "why": "It has a real obstacle and a real change in it. Say it was a social media feature, so nobody assumes an award.",
+   "bridge": "I bring the same process to work: learn what went wrong, practise, go back."
+  },
+  {
+   "id": "q11",
+   "s": "My values",
+   "th": 5,
+   "t": "What are your non-negotiable values?",
+   "fw": "Point-Reason-Example",
+   "links": [
+    "s12",
+    "s1"
+   ],
+   "test": "Whether your values come from real life and show in what you do.",
+   "said": "Showing up in every situation, learned from your father, with 100% attendance in term one. Being on time was second.",
+   "mentor": "Showing up and time management work well. You missed the keep-learning mindset.",
+   "beats": [
+    "Showing up: your father",
+    "Being on time: the five-minute lesson",
+    "Keep learning: your mother"
+   ],
+   "full": "I have three, and each one came from somewhere real.\n\nThe first is showing up. My father owned a cab service, went bankrupt, and started again as a driver. Even when he was ill, he went to work. I grew up watching that. So at Altera I had 100% attendance in my first term, which was a first for me.\n\nThe second is respecting time. I learned that one the hard way. At my internship I joined a customer’s onboarding five minutes late and didn’t apologise, and we almost lost his trust completely. Photography taught me the same thing, because the light doesn’t wait for you. If you’re late, the shot is gone.\n\nThe third is to keep learning. My mother did her master’s while I was growing up, became a teacher, and was the first in our family to get a government job. She always tells me that if you want to, you can.\n\nSo if you work with me, you can expect that I’ll be there, I’ll be on time, and I’ll be a bit better than last month.",
+   "short": "I have three, and each came from somewhere real.\n\nFirst, showing up. My father lost his cab service, became a driver, and still went to work every day, even when he was ill. I had 100% attendance in my first term at Altera because of that.\n\nSecond, respecting time. I once joined a customer’s call five minutes late without apologising, and it cost us his trust. I don’t take five minutes lightly now.\n\nThird, keep learning. My mother did her master’s while I was growing up, and she always tells me that if you want to, you can.\n\nSo I’ll be there, I’ll be on time, and I’ll keep getting better.",
+   "why": "The family story carries two of the three values. The five-minute story proves the third, but keep it to one line if you’ve already told it.",
+   "bridge": "In photography, the light doesn’t wait. If you’re late, the shot is gone."
+  },
+  {
+   "id": "q12",
+   "s": "Not on my CV",
+   "th": 0,
+   "t": "What’s not on your CV?",
+   "fw": "STAR",
+   "links": [
+    "s11",
+    "s4"
+   ],
+   "test": "Personality, and whether there’s more to you than the page.",
+   "said": "A seven-day solo trip along the Tamil Nadu coast without knowing the language, meeting locals.",
+   "mentor": "Create more impact: you challenged and forced yourself, without knowing the language or anybody. End with a reflection, such as coming back more confident.",
+   "beats": [
+    "Before: only solo trips inside your own state",
+    "Challenge: seven days, no language, no contacts",
+    "Action: talk to locals, place to place",
+    "Reflection: what changed in you"
+   ],
+   "full": "Something that’s not on my CV is a solo trip I did just before joining Altera.\n\nI’d travelled alone before, but only within Andhra Pradesh, where I know the language and how things work. So I challenged myself. I went to Tamil Nadu for seven days, along the coast, for my photography. I didn’t know the language, and I didn’t know anybody there.\n\nI went from place to place, and I had to connect with people just to get through the day. I spent time with locals and got to know their stories. [ADD DETAIL: one person or moment you remember, and how you understood each other]\n\nI came back much more confident. I used to be an introvert. That’s actually one reason I took a customer success internship, because I wanted to speak to more people. But this was different, because I couldn’t depend on words.\n\nIt showed me that if you’re genuinely interested in people, they open up to you. So a new place where I don’t know anyone doesn’t scare me now. I look forward to it.",
+   "short": "Something that’s not on my CV is a solo trip I did just before Altera. I’d travelled alone before, but only within Andhra Pradesh. So I challenged myself to seven days on the Tamil Nadu coast for my photography, without knowing the language or anybody there.\n\nI went from place to place, spending time with locals and getting to know their stories. [ADD DETAIL: one person or moment you remember]\n\nI came back much more confident. It showed me that if you’re genuinely interested in people, they open up. So a new place where I don’t know anyone doesn’t scare me now. I look forward to it.",
+   "why": "It’s vivid, it’s recent, and it shows courage without you having to claim it. The introvert detail makes it personal.",
+   "bridge": "Photography gave me the reason to go, and meeting people is what I brought back from it."
+  },
+  {
+   "id": "q13",
+   "s": "How Altera shaped me",
+   "th": 6,
+   "t": "How has Altera shaped you?",
+   "fw": "Point-Reason-Example",
+   "links": [
+    "s8",
+    "s12"
+   ],
+   "test": "Whether you reflect and grow, and what kind of environment suits you.",
+   "said": "It stretched you from day one. Three or four tasks a day once felt impossible, and now feel manageable.",
+   "mentor": "A good answer, no problem with stretching your limits. Add one or two more takeaways.",
+   "beats": [
+    "Takeaway 1: capacity",
+    "Takeaway 2: discipline, 100% attendance",
+    "Takeaway 3: working through others, first of 24 groups",
+    "Close: we can do more"
+   ],
+   "full": "The biggest change is what I think I’m capable of.\n\nIn orientation week, we were given three or four tasks a day, and I remember thinking, how can someone do this? Around three months later, I could have three or four tasks lined up for the next couple of hours, and it felt normal. The work didn’t get smaller. My idea of my own limit changed.\n\nThe second thing is discipline. I had 100% attendance in my first term, and I’d never done that before. Once you decide you’re going to be there every day, a lot of other things fall into place.\n\nThe third is working with a group. Our team came first among 24 groups in a cross-cultural analysis of Sweden, judged by a NITI Aayog Director. [ADD DETAIL: your part in it] Alone I’m quicker, but a team brings perspectives I wouldn’t have thought of.\n\nSo it’s not only the knowledge. It’s the mindset that we can do more than we think. That’s what I’ll carry with me after this year.",
+   "short": "The biggest change is what I think I’m capable of. In orientation week, three or four tasks a day felt impossible. Around three months later, I could have the same number lined up for a couple of hours, and it felt normal.\n\nIt’s also made me more disciplined. I had 100% attendance in my first term, which I’d never done before.\n\nAnd I’ve learned to work through a group. Our team came first among 24 groups in a cross-cultural analysis of Sweden. [ADD DETAIL: your part in it]\n\nSo it’s not only knowledge. It’s the mindset that we can do more than we think.",
+   "why": "The before-and-after is already in your Altera story. Attendance and the group win are the two extra takeaways your mentor asked for.",
+   "bridge": ""
+  },
+  {
+   "id": "q14",
+   "s": "Why Altera",
+   "th": 6,
+   "t": "Why Altera and not another business school?",
+   "fw": "Point-Reason-Example",
+   "links": [
+    "s8"
+   ],
+   "test": "Whether you make decisions with thought, and what matters to you when you choose.",
+   "said": "You first wanted a big campus, but the curriculum showed you the change would be in you as a person, not only in knowledge.",
+   "mentor": "He loved the line about transforming yourself, and said not to change anything here.",
+   "beats": [
+    "What you first wanted: a big campus",
+    "What changed your mind: the curriculum",
+    "The reason: it would transform you, not just your knowledge",
+    "It’s one year to where you want to be"
+   ],
+   "full": "I thought about it a lot, actually. I did my bachelor’s at LPU, which is a huge campus. So when I thought of an MBA, I pictured the same thing: a big campus and campus life.\n\nThen I looked at Altera’s curriculum and how the learning happens here, and I started asking a different question. Not “where will I enjoy it?”, but “where will I change the most?”\n\nAnd I realised the transformation here wouldn’t be only in terms of knowledge. It would be a transformation of myself: how I approach things, how I lead, how I manage my time.\n\nThe other part was the one year. It’s intense, but in one year I could get to where I want to be.\n\nI can already see it. In the first week, three or four tasks a day felt like too much. Within a few months, that became normal.\n\nSo I gave up the big campus, and I’d make the same choice again.",
+   "short": "I did my bachelor’s at LPU, which is a huge campus, so for an MBA I pictured the same thing. Then I looked at Altera’s curriculum and how the learning happens here, and I asked myself, where will I change the most?\n\nI realised the transformation wouldn’t be only in terms of knowledge. It would be a transformation of myself: how I approach things, how I lead, how I manage my time. And in one year, I could get to where I want to be.\n\nI can already see it. What felt like too much in the first week became normal within a few months. I’d make the same choice again.",
+   "why": "Your mentor approved this answer, so I only tightened it. If they ask about CAT, be honest that it was your first plan.",
+   "bridge": ""
+  },
+  {
+   "id": "q15",
+   "s": "Job or photography",
+   "th": 6,
+   "t": "This job leaves little time for photography. Will you still be happy?",
+   "fw": "Point-Reason-Example",
+   "links": [
+    "s5",
+    "s9"
+   ],
+   "test": "Whether you’ll stay and commit, or leave for your passion.",
+   "said": "Not asked in the mock. Your mentor raised it afterwards as a question to expect.",
+   "mentor": "Say why not: you have your whole life to follow your passion, you’ve learned a lot from it, and you’ll find vacation days. Never say you’d leave everything if you can’t do photography.",
+   "beats": [
+    "Point: yes, the job comes first",
+    "Reason: a whole life ahead for photography",
+    "Example: you already ran both together",
+    "Close: what photography gives the job"
+   ],
+   "full": "Yes, I will. Right now my career is the priority, and I’m clear about that.\n\nPhotography isn’t something I’ll lose if I don’t do it every week. I have my whole life for it, and there will always be a few vacation days to travel and shoot.\n\nI’ve also handled both before. I grew my page alongside my studies and work, and it reached more than 15,000 followers. So I know how to keep it in its place.\n\nAnd what I learned from it comes with me to work. I learned patience, because you don’t get the shot when you want it. I learned to look at numbers, because I tracked what people shared and clicked and changed my content based on that. And from working with brands like Vivo, I learned to carry what the audience is saying back to the company.\n\nThat’s very close to what I’d do here with customers. So I don’t see it as giving something up. Photography made me better at this job, and now I want to go and do the job properly.",
+   "short": "Yes, I will. Right now my career is the priority. I have my whole life for photography, and there will always be a few vacation days to travel and shoot.\n\nI’ve handled both before. I grew my page to more than 15,000 followers alongside my studies and work.\n\nAnd what I learned comes with me: patience, reading the numbers, and, from working with brands like Vivo, carrying what the audience is saying back to the company. That’s close to what I’d do here with customers. So I’m not giving something up. Photography made me better at this job.",
+   "why": "The Vivo and Instagram story shows your passion already works like a business, which answers the worry behind the question.",
+   "bridge": "I already carry what people say back to a brand. With customers, I’d do the same."
+  },
+  {
+   "id": "q16",
+   "s": "Pitching to seniors",
+   "th": 7,
+   "t": "Tell me about pitching an idea to senior management",
+   "fw": "STAR",
+   "links": [
+    "s3"
+   ],
+   "notes": true,
+   "test": "Whether you can spot a problem, back it with evidence and get people above you to act.",
+   "said": "Not asked in the mock. It’s in your prep notes with this story as the talking point.",
+   "mentor": "No direct comment. His general advice applies: clear structure, and work examples over college ones.",
+   "beats": [
+    "Situation: auditing 1,500+ session records",
+    "Problem: sessions running over time",
+    "Action: team lead first, then the manager with proof",
+    "Result: AI monitoring and summaries"
+   ],
+   "full": "At Analytics Vidhya, I managed records for more than 1,500 mentorship sessions, and part of my work was auditing them for quality.\n\nWhile going through the recordings, I kept noticing the same thing. Sessions were going past their time limit. One long session is fine, but when it keeps happening, it’s a pattern. [ADD DETAIL: how many ran over, and by how much]\n\nI was an intern, so I knew my opinion alone wouldn’t carry much weight. First I showed the pattern to my team lead, to check I was reading it correctly. Then I emailed the manager, and I kept it to the proof and the data.\n\nAfter that, the company brought in AI to monitor the sessions and create summaries. I didn’t build the tool, but I raised the problem that led to it. [ADD DETAIL: confirm this, and what improved]\n\nWhat I learned is that people listen when you make the problem easy to see. You don’t need a senior title for that. You need to notice it, check it, and show it clearly.",
+   "short": "At Analytics Vidhya, I managed records for more than 1,500 mentorship sessions and audited them for quality. In the recordings, I noticed sessions kept running past their time limit. [ADD DETAIL: how many, and by how much]\n\nI was an intern, so I knew my opinion alone wouldn’t carry much weight. I checked the pattern with my team lead, then emailed the manager with the proof and data. After that, the company brought in AI to monitor and summarise sessions. [ADD DETAIL: what improved]\n\nI learned that you don’t need a senior title to be heard. You need to notice the problem, check it, and show it clearly.",
+   "why": "It’s your best evidence of initiative and data, and nobody has heard it yet. The line about not building the tool is my assumption, so confirm it.",
+   "bridge": ""
+  },
+  {
+   "id": "q17",
+   "s": "Building relationships",
+   "th": 7,
+   "t": "How do you build relationships with customers?",
+   "fw": "Point-Reason-Example",
+   "links": [
+    "s4",
+    "s11"
+   ],
+   "notes": true,
+   "test": "Whether you see customers as people or as transactions. This is the centre of a Key Account Manager role.",
+   "said": "Not asked in the mock. Your prep notes say you understand how the customer responds before getting to the point.",
+   "mentor": "No direct comment. His point about empathy in the late-onboarding story applies here.",
+   "beats": [
+    "Point: understand the person before the problem",
+    "How: notice, ask, check in",
+    "Example: re-engaging quiet learners",
+    "Result: 30% better engagement"
+   ],
+   "full": "I try to understand the person before I get to the point.\n\nAt Analytics Vidhya, I onboarded more than 1,500 international users. It would have been easy to run every call the same way. Instead I noticed how each person responded. Some want to get straight to it, and some want to talk first. I’d ask about their life and what they were doing at that time, so when I explained something, it fitted their situation.\n\nThen I kept in touch. A lot of learners go quiet after they join. I’d reach out to them, ask how they were progressing, and solve whatever was stopping them, across different time zones. That helped improve engagement by 30%.\n\nThis didn’t come naturally to me at first. I was an introvert, and I took that role because I wanted to change that.\n\nWhat I learned is that customers remember if you were there when nothing was wrong. Then when something does go wrong, they call you, and they trust you to fix it.",
+   "short": "I try to understand the person before I get to the point.\n\nAt Analytics Vidhya, I onboarded more than 1,500 international users. I noticed how each person responded, and asked about their life and what they were doing, so my help fitted their situation.\n\nThen I kept in touch. When learners went quiet, I reached out, asked how they were progressing, and solved what was stopping them. That helped improve engagement by 30%.\n\nCustomers remember if you were there when nothing was wrong. Then when something does go wrong, they trust you to fix it.",
+   "why": "This is the job itself, with numbers from your CV. Tamil Nadu works as a second example if they ask for one outside work.",
+   "bridge": "When I travel to shoot, I talk to people before I take out the camera. [ADD DETAIL: use this only if it’s true for you]"
+  },
+  {
+   "id": "q18",
+   "s": "Using numbers",
+   "th": 7,
+   "t": "How do you use numbers to make a decision?",
+   "fw": "STAR",
+   "links": [
+    "s5",
+    "s3"
+   ],
+   "notes": true,
+   "test": "Whether you’re comfortable with data and act on it, which sales roles need every week.",
+   "said": "Not asked in the mock. Your prep notes only mention Excel dashboarding in college.",
+   "mentor": "No direct comment. His support for using photography freely applies.",
+   "beats": [
+    "Situation: growing your own page",
+    "Numbers: impressions, shares, click-through",
+    "Decision: what to change in the content",
+    "Result: 15K+ followers, 1M+ monthly reach",
+    "At work: the same habit with session data"
+   ],
+   "full": "The place I use numbers most is my own Instagram page.\n\nWhen I started taking it seriously in 2023, I didn’t want to depend on guessing what people like. So I tracked three things: impressions, how much a post gets shared, and the click-through rate. Impressions tell me if people saw it. Shares tell me if they cared.\n\nThen I used that to decide what to make next, which formats to continue and which to change. [ADD DETAIL: one decision, for example a format you dropped or doubled, and what happened]\n\nOver time the page crossed 15,000 followers, with more than a million in average monthly reach.\n\nI did the same at work. When I was auditing mentorship sessions, I noticed they were running over time. I took the data to my manager, and it led to AI monitoring of the sessions.\n\nI’d call my Excel intermediate, so I’m still improving there. But the habit is already there: look at the number, ask what it’s telling me, and change something because of it.",
+   "short": "I use numbers most on my own Instagram page. I didn’t want to guess what people like, so I tracked impressions, shares and click-through rate. Impressions tell me if people saw it. Shares tell me if they cared.\n\nI used that to decide what to make next. [ADD DETAIL: one decision and what happened] The page crossed 15,000 followers, with more than a million in average monthly reach.\n\nAt work, I did the same with session recordings, and the data I shared led to AI monitoring. My Excel is intermediate and improving, but the habit is there: look at the number, and change something because of it.",
+   "why": "You own these numbers completely, so follow-up questions are safe. The session audit proves you do it at work too.",
+   "bridge": "Watching what people share on my page is the same habit as watching what sells in a territory."
+  },
+  {
+   "id": "q19",
+   "s": "Sales introduction",
+   "th": 7,
+   "t": "Tell me about yourself (sales version)",
+   "fw": "Present-Past-Future, timed as Now 15 sec, Proof 30 sec, Next 15 sec",
+   "links": [
+    "s11",
+    "s4"
+   ],
+   "test": "Four things at once, from your own notes: can you do the job, will you fit, do you want it, and will they remember you after 20 candidates?",
+   "said": "Not used in the mock. Keep this for sales interviews.",
+   "mentor": "Bring travel photography in as the hook. Your order was “bland”, family background was entirely missing, and the ending was very poor.",
+   "beats": [
+    "Now (15 sec): Tuni, Altera and the live PVR INOX project",
+    "Proof (30 sec): a year in customer success, then travel photography",
+    "Next (15 sec): travel and business together, which is why sales"
+   ],
+   "full": "Hi, I’m Manidhar. I’m from Tuni, a small town in Andhra Pradesh, and I’m doing my PGP in Applied Marketing at Altera Institute. I’m also working on a live project with PVR INOX, helping them build their merchandise business.\n\nBefore this, I spent a year in customer success at Analytics Vidhya, where I onboarded over 1,500 international users and resolved more than 1,200 learner queries. That taught me to listen first and then solve. Outside work, I’m a travel photographer. I’ve travelled solo in states where I didn’t speak the language, and I still had to win people’s trust before I could take their picture. [ADD DETAIL: confirm or change that trust line] I’ve also grown my Instagram to over 15,000 followers, and one of my photos was featured on National Geographic’s social media.\n\nNow I want to bring those two sides together, travel and business. That’s why sales appeals to me: you go to new places, understand people and earn their trust. That’s what I’d love to do here. [ADD DETAIL: the company’s name and one real reason]",
+   "short": "Hi, I’m Manidhar. I’m from Tuni, a small town in Andhra Pradesh, and I’m doing my PGP in Applied Marketing at Altera Institute. I’m also working on a live project with PVR INOX, helping them build their merchandise business.\n\nBefore this, I spent a year in customer success at Analytics Vidhya, where I onboarded over 1,500 international users and resolved more than 1,200 learner queries. That taught me to listen first and then solve. Outside work, I’m a travel photographer. I’ve travelled solo in states where I didn’t speak the language, and I still had to win people’s trust before I could take their picture. [ADD DETAIL: confirm or change that trust line] I’ve also grown my Instagram to over 15,000 followers, and one of my photos was featured on National Geographic’s social media.\n\nNow I want to bring those two sides together, travel and business. That’s why sales appeals to me: you go to new places, understand people and earn their trust. That’s what I’d love to do here. [ADD DETAIL: the company’s name and one real reason]",
+   "why": "Use this for a role interview. Travelling without the language is the point you starred as your link to the role, and customer success shows you can do the job.",
+   "bridge": "I’ve travelled solo in states where I didn’t speak the language, and sales also starts with earning a stranger’s trust."
+  },
+  {
+   "id": "q20",
+   "s": "My upbringing",
+   "th": 1,
+   "t": "How has your upbringing shaped you?",
+   "fw": "Point-Reason-Example",
+   "links": [
+    "s12",
+    "s9"
+   ],
+   "notes": true,
+   "test": "Where your values come from, and how honestly you can talk about yourself.",
+   "said": "Not asked in the mock. It’s in your prep notes, with your mother’s example as the talking point.",
+   "mentor": "No direct comment. He did say your personal background was entirely missing, and that it can show down-to-earth values.",
+   "beats": [
+    "Father: start again and show up",
+    "Mother: if you want to, you can",
+    "Me: proving I was serious about photography",
+    "Today: how it shows"
+   ],
+   "full": "Most of what I am comes from watching my parents.\n\nMy father owned a cab service. He went bankrupt, and he became a driver. I never saw him make a big speech about it. He just kept going to work, even when he was ill, and slowly he built a stable life for us again.\n\nIn the middle of all that, he also helped my mother become a teacher, because that was her dream. She did her master’s while I was growing up, and she was the first in our family to get a government job. She still tells me that if you want to, you can.\n\nSo when I wanted to take up photography and they were worried about the money, I didn’t fight with them. I had to show them I was serious first, because that’s how things work in our house.\n\nToday it shows in small things. I had 100% attendance in my first term at Altera. When something goes wrong, I don’t panic much. I’ve seen two people start again, so I know it can be done.",
+   "short": "Most of what I am comes from watching my parents.\n\nMy father owned a cab service, went bankrupt, and became a driver. He didn’t stop. He kept going to work, even when he was ill, and he built a stable life for us again. He also helped my mother become a teacher, which was her dream. She was the first in our family to get a government job, and she still tells me that if you want to, you can.\n\nSo I learned two things at home: show up, and keep going. When something goes wrong now, I don’t panic much. I’ve seen people start again, so I know it can be done.",
+   "why": "This is your most personal story, and it explains every other one. The lines about no big speech and not fighting are my wording, so keep only what’s true.",
+   "bridge": ""
+  },
+  {
+   "id": "q21",
+   "s": "A close disagreement",
+   "th": 1,
+   "t": "Tell me about a disagreement with someone close to you",
+   "fw": "STAR",
+   "links": [],
+   "weak": true,
+   "notes": true,
+   "test": "Whether you can be honest with someone without damaging the relationship.",
+   "said": "Not asked in the mock. Your prep notes mention a roommate who made a scene over small things.",
+   "mentor": "No direct comment.",
+   "beats": [
+    "Situation: a roommate and small things",
+    "Action: you raised it directly",
+    "Result: the relationship stayed intact",
+    "Lesson: what you’d tell a friend to do"
+   ],
+   "full": "This was with my roommate. They would make a scene over small things. [ADD DETAIL: one example] At first it’s easy to ignore, because you live together and you don’t want to make it awkward.\n\nBut I realised that keeping quiet wasn’t solving it. So I spoke to them directly. [ADD DETAIL: when you spoke, and what you actually said]\n\nI didn’t want to win the argument. I wanted us to be able to live in the same room. [ADD DETAIL: how they reacted, and what changed]\n\nWe stayed on good terms after that. What I learned is that a small, honest conversation early is much easier than a big fight later. [ADD DETAIL: change this if your lesson was different]",
+   "short": "This was with my roommate, who would make a scene over small things. [ADD DETAIL: one example]\n\nIt was easy to ignore, but keeping quiet wasn’t solving it. So I spoke to them directly. [ADD DETAIL: what you said]\n\nI didn’t want to win the argument. I wanted us to be able to live in the same room. [ADD DETAIL: what changed] We stayed on good terms, and I learned that a small, honest conversation early is easier than a big fight later.",
+   "why": "There’s no full story in your bank for this yet, only one line in your notes. Fill the gaps before you use it.",
+   "bridge": ""
+  },
+  {
+   "id": "q22",
+   "s": "If I redid college",
+   "th": 1,
+   "t": "What would you do differently if you went back to college?",
+   "fw": "Point-Reason-Example",
+   "links": [
+    "s4",
+    "s8"
+   ],
+   "notes": true,
+   "test": "Whether you can look back honestly, and whether you’ve already started fixing it.",
+   "said": "Not asked in the mock. Your prep notes say you’d take part in events and speak in public.",
+   "mentor": "No direct comment. His main feedback was on articulation, so this answer shows you’re aware of it.",
+   "beats": [
+    "Point: more events, more public speaking",
+    "Reason: you were an introvert",
+    "What you did: took a job full of conversations",
+    "What you’re doing now"
+   ],
+   "full": "I’d take part in more events, and I’d speak in public much more.\n\nI was an introvert in college. If there was a stage, I was happier behind a camera than in front of the people. Nobody stops you from living like that, so it’s easy to not notice what you’re missing.\n\nI did notice it later. That’s one reason I took a customer success internship. I wanted a job where I had no choice but to speak to people. I onboarded more than 1,500 users there, so one to one, I became comfortable.\n\nBut speaking to a room is different, and I’m still working on it. In my mock interview, my mentor told me my points were good but my structure and articulation weren’t there yet. I agreed with him. So now I’m practising my answers aloud and cutting my filler words. [ADD DETAIL: one event or presentation you’ve done at Altera]\n\nSo if I went back, I’d start earlier. I wouldn’t wait until I felt ready.",
+   "short": "I’d take part in more events, and I’d speak in public much more.\n\nI was an introvert in college, and I was happier behind a camera than in front of people. That’s one reason I took a customer success internship, because I’d have no choice but to talk to people. One to one, I’m comfortable now.\n\nSpeaking to a room is what I’m still working on. My mentor told me my points were good but my articulation wasn’t there yet, and I agreed. So I’m practising aloud. [ADD DETAIL: one event or presentation at Altera]\n\nIf I went back, I’d start earlier. I wouldn’t wait until I felt ready.",
+   "why": "The introvert story shows you’ve already acted on this. The line about being happier behind a camera is my wording, so check it.",
+   "bridge": "I was happier behind a camera than in front of people, and I’m changing that."
+  }
+ ],
+ "mentor": [
+  {
+   "id": "m1",
+   "s": "4 out of 10",
+   "g": 0,
+   "t": "4 out of 10: good points, weak delivery",
+   "x": "You rated yourself five to six. He gave four, which he called a little generous, purely for structure and articulation. He said your points are good and more practice will do a lot.",
+   "qs": []
+  },
+  {
+   "id": "m2",
+   "s": "Open with travel photos",
+   "g": 1,
+   "t": "Open with travel photography",
+   "x": "Make them curious in the first line. Your new draft opens on who you are and brings photography in later, so ask him if that’s hook enough. Name, college and CGPA first is a bland way to start.",
+   "qs": [
+    "q1"
+   ]
+  },
+  {
+   "id": "m3",
+   "s": "Add family, end strong",
+   "g": 1,
+   "t": "Add your family background and a stronger ending",
+   "x": "Personal background was entirely missing from your introduction, and the ending didn’t leave him excited.",
+   "qs": [
+    "q1",
+    "q20",
+    "q11"
+   ]
+  },
+  {
+   "id": "m4",
+   "s": "Paint a picture",
+   "g": 0,
+   "t": "Paint a picture",
+   "x": "Don’t just name a strength. Describe the hours or days of waiting for one shot.",
+   "qs": [
+    "q2",
+    "q7",
+    "q12"
+   ]
+  },
+  {
+   "id": "m5",
+   "s": "Use work examples",
+   "g": 1,
+   "t": "Use work examples, not group projects",
+   "x": "College deadlines push everyone, so they don’t prove accountability. Pick something from your internship.",
+   "qs": [
+    "q3"
+   ]
+  },
+  {
+   "id": "m6",
+   "s": "Ship at 90%",
+   "g": 1,
+   "t": "Fix perfectionism by shipping at 90%",
+   "x": "Prioritise, set an acceptable standard, and send it once it’s met. Setting calendar limits isn’t the right answer.",
+   "qs": [
+    "q5",
+    "q4"
+   ]
+  },
+  {
+   "id": "m7",
+   "s": "Thrive at a fast pace",
+   "g": 1,
+   "t": "Show that you thrive at a fast pace",
+   "x": "Admitting that pace threatens you can make them doubt your fit. Link it to planning time, then prove you’ve adapted.",
+   "qs": [
+    "q6"
+   ]
+  },
+  {
+   "id": "m8",
+   "s": "Keep a backup failure",
+   "g": 1,
+   "t": "Tighten the failure story and keep a backup",
+   "x": "Lead with the headline, not the full narration. One story might not be enough. You now have three: PVR INOX, the five-minute delay and the contest.",
+   "qs": [
+    "q8",
+    "q9",
+    "q24"
+   ]
+  },
+  {
+   "id": "m9",
+   "s": "Give Nat Geo full weight",
+   "g": 1,
+   "t": "Give National Geographic its full weight",
+   "x": "Tier-three city and expectations first, then passion, then recognition. He called it an award, so correct that gently: it was a social media feature, and you were the first from your district.",
+   "qs": [
+    "q10",
+    "q1"
+   ]
+  },
+  {
+   "id": "m10",
+   "s": "Job first, then photos",
+   "g": 1,
+   "t": "Bring in photography freely, but put the job first",
+   "x": "Mentioning it several times isn’t an issue. Never say you’d leave everything if you can’t do photography.",
+   "qs": [
+    "q15"
+   ]
+  },
+  {
+   "id": "m11",
+   "s": "Add keep-learning",
+   "g": 1,
+   "t": "Add keep-learning and more Altera takeaways",
+   "x": "You left the keep-learning mindset out of your values. Add one or two more points on what Altera gave you.",
+   "qs": [
+    "q11",
+    "q13"
+   ]
+  },
+  {
+   "id": "m12",
+   "s": "Keep what works",
+   "g": 0,
+   "t": "Keep what already works",
+   "x": "Learning from the process, showing up, and choosing Altera for the transformation of yourself. He would not change these.",
+   "qs": [
+    "q14",
+    "q10",
+    "q2"
+   ]
+  },
+  {
+   "id": "m13",
+   "s": "Cut the fillers",
+   "g": 0,
+   "t": "Cut the fillers and say “deadline”",
+   "x": "You noticed the filler words yourself. He corrected “borderline” to “deadline”.",
+   "qs": [
+    "q1",
+    "q3",
+    "q22"
+   ]
+  },
+  {
+   "id": "m14",
+   "s": "Answer four real questions",
+   "g": 2,
+   "own": true,
+   "t": "My rule: answer the four real questions",
+   "x": "Skill: can you do that job? Fit: will you fit there? Want: do you actually want this role? Memory: will they remember you after 20 candidates? For a mentor session, memory matters most. Cross out anything everyone in the room could say.",
+   "qs": [
+    "q1",
+    "q7"
+   ]
+  },
+  {
+   "id": "m15",
+   "s": "Build the bridge",
+   "g": 2,
+   "own": true,
+   "t": "My rule: build the bridge",
+   "x": "What I did, what it taught me, why it matters here. Use all three steps, or the photography story stays a hobby.",
+   "qs": [
+    "q2",
+    "q12",
+    "q15"
+   ]
+  },
+  {
+   "id": "m16",
+   "s": "Match hook to role",
+   "g": 2,
+   "own": true,
+   "t": "My rule: match the hook to the role",
+   "x": "Sales and marketing: travel photographer. Customer relationships: one-year internship. Digital: Instagram channel. Research: 150+ consumer interviews. Brand: content that connects with people, not just eyeballs.",
+   "qs": [
+    "q19",
+    "q17",
+    "q18"
+   ]
+  }
+ ]
+}</script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SAVE=true,SEED=$('seed').textContent;let D=JSON.parse(SEED),sel=null,hist=[],focusVal=null;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const Q=i=>D.questions.find(x=>x.id===i),S=i=>D.stories.find(x=>x.id===i),M=i=>D.mentor.find(x=>x.id===i);
+const get=i=>Q(i)||S(i)||M(i);
+const bi=n=>D.branches.findIndex(b=>Q(n.id)?b.subs?.includes(n.th):b.k===(S(n.id)?'s':'m')),col=n=>`var(--c${Math.max(0,bi(n))})`,lab=n=>n.s||n.t||'Untitled';
+const subsOf=b=>(b.k==='q'?b.subs.map(i=>['q'+i,D.themes[i],D.questions.filter(q=>q.th===i)]):b.k==='s'?D.sources.map((t,i)=>['s'+i,t,D.stories.filter(s=>s.src===t)]):D.groups.map((t,i)=>['m'+i,t,D.mentor.filter(m=>(m.g??1)===i)])).filter(x=>x[2].length);
+const keyOf=n=>Q(n.id)?'q'+n.th:S(n.id)?'s'+D.sources.indexOf(n.src):'m'+(n.g??1);
+let shown=new Set(['q0','q1','q2','q4']);
+const AD=/\[ADD DETAIL[^\]]*\]/g;
+const gaps=n=>((n.full!==undefined?n.full:[n.S,n.A,n.R,n.L].join(' ')).match(AD)||[]).length;
+const words=t=>t.replace(AD,'').split(/\s+/).filter(Boolean).length;
+const secs=t=>{const w=words(t);return w?`${w} words, about ${Math.round(w/2.45/5)*5||5} seconds`:'empty'};
+const snap=()=>JSON.stringify(D);
+const KEY='interview-mind-map',hash=[...SEED].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7);let timer,oldSeed=null;
+const flush=()=>{if(!SAVE)return;clearTimeout(timer);const same=snap()===JSON.stringify(JSON.parse(SEED));try{localStorage.setItem(KEY,JSON.stringify({shown:[...shown],prac,cur,...(same?{}:{seed:oldSeed??hash,D})}))}catch{toast('This browser is blocking saves. Export to keep your edits.')}};
+const save=()=>{if(!SAVE)return;clearTimeout(timer);timer=setTimeout(flush,300)};
+const push=s=>{hist.push(s);if(hist.length>60)hist.shift();$('undo').disabled=false};
+const change=f=>{push(snap());f();draw()};
+const toast=t=>{$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2200)};
+const copy=async(t,ta)=>{try{await navigator.clipboard.writeText(t);toast('Copied')}catch{if(ta){ta.focus();ta.select();try{if(document.execCommand('copy'))return toast('Copied')}catch{}}toast('Copy was blocked. Select the text and copy it.')}};
+
+function related(){
+ if(!sel)return null;const r=new Set([sel]),n=get(sel);if(!n)return null;
+ if(Q(sel)){n.links.forEach(l=>r.add(l));D.mentor.forEach(m=>m.qs.includes(sel)&&r.add(m.id))}
+ else if(S(sel))D.questions.forEach(q=>q.links.includes(sel)&&r.add(q.id));
+ else n.qs.forEach(q=>r.add(q));
+ return r}
+const leaf=(n,r)=>{const g=n.x===undefined&&(gaps(n)||(Q(n.id)&&!n.links.length));return `<button class="leaf${sel===n.id?' on':''}${r&&!r.has(n.id)?' dim':''}" data-id="${n.id}" data-open="${n.id}" title="${esc(n.t)}">${esc(lab(n))}${g?'<i role="img" aria-label="detail missing"></i>':''}</button>`};
+function draw(){const r=related();
+ const html=(b,i)=>{const su=subsOf(b);return `<div class="br" data-b="${i}" style="--k:var(--c${i})"><button class="hex" data-br="${i}" aria-expanded="${su.some(x=>shown.has(x[0]))}">${esc(b.t)}</button><div class="subs">${su.map(([k,t,a])=>{const o=shown.has(k);return `<div class="sub"><button class="sb${r&&!a.some(n=>r.has(n.id))?' dim':''}" data-sub="${k}" aria-expanded="${o}">${esc(t)}${o?'':`<span>${a.length}</span>`}</button>${o?`<div class="leaves">${a.map(n=>leaf(n,r)).join('')}</div>`:''}</div>`}).join('')}</div></div>`};
+ $('right').innerHTML=D.branches.map((b,i)=>b.k==='q'?html(b,i):'').join('');
+ $('left').innerHTML=D.branches.map((b,i)=>b.k==='q'?'':html(b,i)).join('');
+ $('all').textContent=allOpen()?'Close all':'Open all';
+ fitMap();save()}
+const keys=()=>D.branches.flatMap(b=>subsOf(b).map(x=>x[0])),allOpen=()=>keys().every(k=>shown.has(k));
+const toggleAll=()=>{shown=new Set(allOpen()?[]:keys());draw()};
+let scale=1;
+function fitMap(){if(page!=='map')return;const f=$('fit'),m=$('map'),st=innerWidth<1000;f.classList.toggle('stack',st);m.style.transform='';f.style.height='';scale=1;
+ if(!st){m.style.minWidth='0';const w=m.offsetWidth;m.style.minWidth='';scale=Math.min(1,f.clientWidth/w);if(scale<1){m.style.transform=`scale(${scale})`;f.style.height=m.offsetHeight*scale+'px'}}
+ wires(st)}
+function wires(st){
+ const b=$('map').getBoundingClientRect(),box=e=>{const r=e.getBoundingClientRect(),k=scale;return{l:(r.left-b.left)/k,r:(r.right-b.left)/k,t:(r.top-b.top)/k,b:(r.bottom-b.top)/k,x:((r.left+r.right)/2-b.left)/k,y:((r.top+r.bottom)/2-b.top)/k}};
+ const me=box($('me')),rel=related();let h='';const p=(d,c,w,o=1,x='')=>h+=`<path d="${d}" stroke="${c}" stroke-width="${w}" opacity="${o}" stroke-linecap="round" ${x}/>`;
+ const elbow=(x1,y1,x2,y2)=>{const mx=(x1+x2)/2,dy=y2-y1,q=Math.min(8,Math.abs(dy)/2),s=Math.sign(dy),t=Math.sign(x2-x1);return Math.abs(dy)<1.5?`M${x1} ${y1}H${x2}`:`M${x1} ${y1}H${mx-q*t}Q${mx} ${y1} ${mx} ${y1+q*s}V${y2-q*s}Q${mx} ${y2} ${mx+q*t} ${y2}H${x2}`};
+ const rail=(x,y1,x2,y2)=>`M${x} ${y1}V${y2-8}Q${x} ${y2} ${x+8} ${y2}H${x2}`;
+ document.querySelectorAll('#map .br').forEach(e=>{const c=`var(--c${e.dataset.b})`,H=box(e.querySelector('.hex')),L=!!e.closest('#left'),o=rel?.4:1;
+  const near=B=>L?B.r:B.l,far=B=>L?B.l:B.r;
+  if(!st)p(`M${me.x} ${me.y}C${me.x} ${H.y} ${(me.x+near(H))/2} ${H.y} ${near(H)+(L?-3:3)} ${H.y}`,c,2.6,o);
+  e.querySelectorAll('.sub').forEach(u=>{const B=box(u.querySelector('.sb'));p(st?rail(H.l+16,H.b,B.l,B.y):elbow(far(H)+(L?3:-3),H.y,near(B),B.y),c,2,o);
+   u.querySelectorAll('.leaf').forEach(v=>{const V=box(v);p(st?rail(B.l+14,B.b,V.l,V.y):elbow(far(B),B.y,near(V),V.y),c,1.5,o)})})});
+ if(rel&&!st){const at=n=>document.querySelector(`#map [data-id="${n.id}"]`)||document.querySelector(`#map [data-sub="${keyOf(n)}"]`),a=box(at(get(sel)));
+  rel.forEach(i=>{if(i===sel)return;const n=get(i),B=n&&at(n)&&box(at(n));if(!B)return;const d=B.x>a.x?1:-1,same=Math.abs(B.x-a.x)<260,x1=same?a.l:d>0?a.r:a.l,x2=same?B.l:d>0?B.l:B.r,m=same?-90:Math.abs(x2-x1)*.4*d;
+   p(`M${x1} ${a.y}C${x1+m} ${a.y} ${x2-(same?-m:m)} ${B.y} ${x2} ${B.y}`,col(n),2.4,.95,'stroke-dasharray="7 6"')})}
+ $('wires').innerHTML=h}
+
+const area=(k,l,v,o='')=>`<div class="f ${o}"><label for="f-${k}">${l} ${/^(full|short)$/.test(k)?`<span id="c-${k}">${secs(v)}</span>`:''}</label><textarea id="f-${k}" data-k="${k}" rows="1">${esc(v)}</textarea></div>`;
+const opts=(a,v)=>a.map(([x,t])=>`<option value="${esc(x)}" ${String(x)===String(v)?'selected':''}>${esc(t)}</option>`).join('');
+const pick=(k,l,a,v)=>`<div class="f"><label for="f-${k}">${l}</label><select id="f-${k}" data-k="${k}">${opts(a,v)}</select></div>`;
+const title=(n,l)=>`<div class="f"><label for="f-s">Label on the map</label><textarea id="f-s" data-k="s" rows="1">${esc(n.s||'')}</textarea></div>`+`<div class="f"><label for="f-t">${l}</label><textarea class="title" id="f-t" data-k="t" rows="1">${esc(n.t)}</textarea></div>`;
+const checks=(list,on)=>list.map(q=>`<label class="ck"><input type="checkbox" id="k-${q.id}" data-link="${q.id}" ${on(q)?'checked':''}>${esc(q.t)}</label>`).join('');
+const del=t=>`<div class="row"><button class="btn" data-del>Delete ${t}</button></div>`;
+const gapNote=n=>gaps(n)?`<p class="gap">Replace each [ADD DETAIL] with your own facts before you use this.</p>`:'';
+function panel(top){
+ const p=$('panel'),n=sel&&get(sel);document.body.classList.toggle('po',!!n);p.hidden=!n;if(!n)return;
+ const keep=p.scrollTop;let h='',k;
+ if(Q(sel)){k='Question';const st=[['','None'],...D.stories.map(s=>[s.id,s.t])];
+  h=title(n,'Question')+gapNote(n)+area('fw','Framework',n.fw)+area('beats','Answer outline <span>one beat per line</span>',n.beats.join('\n'))+area('full','Full answer',n.full,'big')+area('short','60-second version',n.short,'big')
+  +`<div class="row"><button class="btn hot" data-copy="full">Copy full answer</button><button class="btn" data-copy="short">Copy 60-second version</button></div>`
+  +`<div class="two">${pick('l0','Best story',st,n.links[0]||'')}${pick('l1','Backup story',st,n.links[1]||'')}</div>`
+  +`<div class="lk">${n.links.map(l=>S(l)?`<button data-open="${l}" style="--k:${col(S(l))}">Open “${esc(S(l).t)}”</button>`:'').join('')}</div>`
+  +area('why','Why this story fits',n.why)+area('bridge','Photography bridge line <span>leave empty if it would feel forced</span>',n.bridge)
+  +area('test','What they were testing',n.test)+area('said','What I said in the mock',n.said)+area('mentor','Mentor’s feedback',n.mentor)+pick('th','Theme',D.themes.map((t,i)=>[i,t]),n.th)+del('question')}
+ else if(S(sel)){k='Story';const u=D.questions.filter(q=>q.links.includes(sel));
+  h=title(n,'Story')+gapNote(n)+area('hook','Hook',n.hook,'big')+area('S','Situation',n.S)+area('A','Action',n.A)+area('R','Result',n.R)+area('L','Lesson',n.L)
+  +`<div class="row"><button class="btn hot" data-copy="story">Copy story</button></div><div class="lk"><div class="lab">Questions this can answer</div>${u.map(q=>`<button data-open="${q.id}" style="--k:${col(n)}">${esc(q.t)}</button>`).join('')||'<p class="empty">None linked yet.</p>'}</div>`
+  +`<details><summary>Change linked questions</summary>${checks(D.questions,q=>q.links.includes(sel))}</details>`
+  +area('skills','Skills it proves',n.skills)+area('note','Coach note',n.note)+pick('src','Source',D.sources.map(s=>[s,s]),n.src)+del('story')}
+ else{k=(n.g??1)===2?'My prep rule':'Mentor feedback';
+  h=title(n,'Point')+area('x','What it means',n.x)+`<div class="lk"><div class="lab">Applies to</div>${n.qs.map(q=>Q(q)?`<button data-open="${q}">${esc(Q(q).t)}</button>`:'').join('')||'<p class="empty">Every answer.</p>'}</div><details><summary>Change linked questions</summary>${checks(D.questions,q=>n.qs.includes(q.id))}</details>`+pick('g','Group',D.groups.map((t,i)=>[i,t]),n.g??1)+del('point')}
+ p.innerHTML=`<div class="ph"><span>${k}</span><button data-close>Close</button></div><div class="pb">${h}</div>`;
+ fit();p.scrollTop=top?0:keep}
+const fit=()=>{if(CSS.supports('field-sizing','content'))return;document.querySelectorAll('#panel textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+4+'px'})};
+const open=i=>{sel=i;shown.add(keyOf(get(i)));draw();panel(true);$('panel').querySelector('[data-close]')?.focus({preventScroll:true})};
+const close=()=>{const i=sel;sel=null;panel();draw();document.querySelector(`#map [data-open="${i}"]`)?.focus({preventScroll:true})};
+
+const BASE=location.pathname.replace(/(index\.html)?$/,'').replace(/\/(map|questions|blocks)\/$/,'/');
+let prac={},cur=null,see='',page='journey',t0=0,tick;
+const order=()=>D.themes.flatMap((_,i)=>D.questions.filter(q=>q.th===i));
+const clock=()=>{const s=Math.floor((Date.now()-t0)/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+const stop=()=>{clearInterval(tick);tick=0};
+const mins=t=>t.trim()?secs(t):'Speak it aloud, or type it here';
+function drawQ(){const a=order();if(!a.length){$('ql').innerHTML='';$('qc').innerHTML='<p>No questions yet. Add one from the map.</p>';return}
+ if(!a.some(q=>q.id===cur))cur=a[0].id;const n=Q(cur),i=a.indexOf(n),me=prac[cur]||{},done=a.filter(q=>prac[q.id]?.ok).length;
+ $('ql').innerHTML=D.themes.map((t,j)=>{const b=a.filter(q=>q.th===j);return b.length?`<div style="--k:${col(b[0])}"><h3>${esc(t)}</h3>${b.map(q=>`<button data-q="${q.id}" data-ok="${prac[q.id]?.ok?'✓':''}" ${q.id===cur?'aria-current="true"':''}>${esc(lab(q))}</button>`).join('')}</div>`:''}).join('');
+ $('qc').style.setProperty('--k',col(n));
+ const para=t=>t.split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('');
+ const box=see==='hint'?`<div class="show"><p><b>${esc(n.fw)}</b></p><ul>${n.beats.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${n.links.length?`<p>Story: ${n.links.map(l=>esc(S(l)?.t)).join(', or ')}</p>`:''}</div>`:see==='full'||see==='short'?`<div class="show">${para(n[see])||'<p>Nothing written yet.</p>'}</div>`:'';
+ const tog=(k,l)=>`<button class="btn" data-see="${k}" aria-expanded="${see===k}">${see===k?'Hide':'Show'} ${l}</button>`;
+ $('qc').innerHTML=`<select id="jump" aria-label="Go to a question">${opts(a.map((q,j)=>[q.id,`${j+1}. ${lab(q)}${prac[q.id]?.ok?' ✓':''}`]),cur)}</select>
+<div class="meta"><span>Question ${i+1} of ${a.length}</span><span>${done} practised</span></div>
+<p class="th">${esc(D.themes[n.th])}</p><h2 id="qt" tabindex="-1">${esc(n.t)}</h2>
+<div class="f"><label for="mine">Your answer</label><textarea id="mine">${esc(me.a||'')}</textarea></div>
+<div class="meta"><span id="mc">${mins(me.a||'')}</span><button class="btn" id="tm">Start timer</button></div>
+<div class="row">${tog('hint','outline')}${tog('full','prepared answer')}${tog('short','60-second version')}</div>${box}
+<div class="row"><button class="btn" id="prev" ${i?'':'disabled'}>Previous</button><button class="btn" id="next" ${i<a.length-1?'':'disabled'}>Next</button><button class="btn go" id="ok">${me.ok?'Practised ✓':'Mark as practised'}</button></div>
+<div class="row"><button class="btn" id="use" ${me.a?.trim()?'':'disabled'}>Use mine as the full answer</button><button class="btn" id="tomap">Open in the map</button></div>`}
+const go=i=>{stop();cur=i;see='';drawQ();save();scrollTo(0,0);$('qt')?.focus({preventScroll:true})};
+const step=d=>{const a=order(),n=a[a.findIndex(q=>q.id===cur)+d];if(n)go(n.id)};
+function show(p){stop();page=p;const q=p==='questions';if(q&&sel){sel=null;panel()}
+ const j=p==='journey',k=p==='blocks';if((j||k)&&sel){sel=null;panel()}
+ document.body.classList.toggle('jr',j);document.body.classList.toggle('bk',k);$('mmain').hidden=q||j||k;$('bmain').hidden=!k;$('qmain').hidden=!q;$('journey').hidden=!j;$('strip').hidden=j||k;$(j?'stage':'strip').prepend($('world'));scrollTo(0,0);for(const i of['addq','adds','addm'])$(i).hidden=q;
+ document.querySelectorAll('[data-page]').forEach(b=>b.dataset.page===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ q?drawQ():j||k?0:draw();$('journey').hidden||setHead();paint()}
+// The illustrated journey: one 6000x700 drawing (Tuni, camera, wins, internship, Delhi), used wide as a strip and close up on the Journey page.
+const W=6000,G=560;
+const R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const Pa=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const L=(d,s,w,o='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+const At=(x,y,s,h)=>`<g transform="translate(${x} ${y}) scale(${s})">${h}</g>`;
+const many=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join('');
+const palm=(x,h,b=0,s=1)=>At(x,G+4,s,(()=>{const t=`${b} ${-h}`;return Pa(`M-8 0Q${b*.15} ${-h*.5} ${b-4} ${-h}L${b+4} ${-h}Q${b*.15+12} ${-h*.5} 9 0Z`,'#7a4f35')+Pa(`M2 0Q${b*.15+7} ${-h*.5} ${b+1} ${-h}L${b+4} ${-h}Q${b*.15+12} ${-h*.5} 9 0Z`,'#573421')+
+ `<g transform="translate(${t})">`+[[-172,1],[-140,.95],[-205,.9],[-100,.8],[-68,.85],[-35,1],[-4,1],[24,.9]].map(([a,k],i)=>`<g transform="rotate(${a}) scale(${k})">${Pa('M0 0Q46 -26 98 16Q58 0 50 8Q42 -2 32 7Q22 -2 0 0Z',i%2?'#1f7a4d':'#2f9a5c')}</g>`).join('')+C(-7,7,7,'#8a5a2b')+C(6,9,7,'#6f4520')+'</g>'})());
+const house=(x,w,h,wall,shade,roof,roof2)=>At(x,G,1,R(0,-h,w,h,wall)+R(w*.72,-h,w*.28,h,shade)+Pa(`M-14 ${-h}L${w*.24} ${-h-46}H${w*.82}L${w+14} ${-h}Z`,roof)+Pa(`M${w*.72} ${-h}L${w*.66} ${-h-46}H${w*.82}L${w+14} ${-h}Z`,roof2)+R(w*.14,-h*.66,w*.17,h*.66,'#3f5f73')+R(w*.42,-h*.68,w*.2,h*.3,'#fff3d6')+R(w*.51,-h*.68,3,h*.3,shade)+R(-6,-6,w+12,8,'#c9a27c'));
+const cab=x=>At(x,G+22,1.05,`<ellipse cx="82" cy="1" rx="98" ry="7" fill="#0003"/>`+Pa('M-8 -14Q-10 -42 18 -46L42 -50Q56 -80 82 -80H104Q128 -80 140 -50L164 -44Q178 -40 174 -14Z','#f6c431')+Pa('M-8 -14L-7 -26H175L174 -14Z','#c9921a')+Pa('M52 -50Q62 -72 82 -72H86V-50Z','#2f4a5a')+Pa('M92 -72H102Q120 -72 130 -50H92Z','#2f4a5a')+R(76,-90,30,11,'#22313a','rx="3"')+R(80,-87,22,5,'#fff3b8')+C(170,-34,5,'#fff6cf')+[22,142].map(a=>C(a,-12,16,'#20282d')+C(a,-12,7,'#c9d1d4')).join(''));
+const tree=(x,s,a='#2f8f56',b='#1f6f44')=>At(x,G,s,R(-6,-60,12,60,'#6b452f')+C(0,-92,44,a)+C(-34,-72,30,a)+C(32,-70,32,b)+C(14,-104,28,'#46a868'));
+const cloud=(x,y,s,f)=>At(x,y,s,Pa('M0 0Q-4 -26 24 -26Q34 -52 64 -42Q88 -60 106 -32Q138 -34 136 0Z',f));
+const bird=(x,y,s,f)=>At(x,y,s,L('M-16 -6Q-6 -12 0 0Q6 -12 16 -6',f,3.4));
+const gopuram=x=>{const t=['#e4572e','#f2a541','#2a9d8f','#e76f8a','#f2a541','#3f7cc4'];let h=R(-92,-62,184,62,'#e8c79a')+R(40,-62,52,62,'#c99c67')+Pa('M-24 0V-40Q0 -62 24 -40V0Z','#4a2c22');
+ for(let i=0;i<6;i++){const a=84-i*10,y=-62-i*34;h+=Pa(`M${-a} ${y}L${-a+8} ${y-34}H${a-8}L${a} ${y}Z`,t[i])+Pa(`M${a*.45} ${y}L${a*.4} ${y-34}H${a-8}L${a} ${y}Z`,'#0002')+R(-a-3,y-5,a*2+6,6,'#ffe2ad');for(let j=-2;j<3;j++)h+=Pa(`M${j*a*.33-6} ${y-8}V${y-20}q6 -9 12 0V${y-8}Z`,j?'#fff0cf':'#5a2f26')}
+ return At(x,G,1,h+Pa('M-34 -266Q0 -304 34 -266Z','#ffcf5c')+many(5,i=>R(-22+i*10,-292+Math.abs(i-2)*6,4,14,'#ffb02e')))};
+const boat=(x,y,s,c,sail)=>At(x,y,s,Pa('M-62 -14Q0 2 66 -20Q52 14 0 14Q-46 14 -62 -14Z',c)+Pa('M-62 -14Q0 2 66 -20L62 -12Q0 9 -57 -6Z','#fff5dc')+(sail?R(-2,-104,5,100,'#5b3a2a')+Pa('M6 -102Q58 -60 48 -20L6 -16Z',sail)+Pa('M-6 -92Q-34 -54 -32 -18L-6 -16Z','#fff0d0'):''));
+const light=x=>At(x,G,1,Pa('M-24 0L-14 -190H14L24 0Z','#fff4e3')+Pa('M6 0L4 -190H14L24 0Z','#dcc5ad')+Pa('M-21.500 -50L-18.900 -98H18.900L21.500 -50Z','#d6402f')+Pa('M-16.300 -146L-14 -190H14L16.300 -146Z','#d6402f')+R(-20,-198,40,9,'#33414a')+R(-11,-224,22,26,'#ffe486')+Pa('M-16 -224L0 -244L16 -224Z','#d6402f'));
+const frame=(x,y,a,art)=>`<g transform="translate(${x} ${y}) rotate(${a})">`+R(-32,2,64,76,'#fffdf6')+`<g transform="translate(-27 8)">${art}</g>`+R(-3,-6,6,14,'#c98a4b')+'</g>';
+const block=(x,w,h,f,k)=>R(x,G-h,w,h,f)+many(Math.floor(w/20)*Math.floor(h/26),i=>{const n=Math.floor(w/20),c=i%n,r=Math.floor(i/n);return (i*7+k)%5<2?R(x+7+c*20,G-h+10+r*26,8,11,(i+k)%3?'#ffd97a':'#ffefc0'):''});
+const gate=x=>At(x,G,1.08,R(-92,-18,184,18,'#b98a5e')+R(-80,-170,160,152,'#e9bd86')+R(34,-170,46,152,'#c8945f')+Pa('M-34 -18V-98Q0 -142 34 -98V-18Z','#3a2b52')+Pa('M34 -18V-98Q17 -120 10 -122Q24 -104 24 -96V-18Z','#a87447')+R(-90,-184,180,16,'#f7d3a0')+R(-72,-212,144,28,'#e9bd86')+R(32,-212,40,28,'#c8945f')+R(-80,-220,160,9,'#f7d3a0')+R(-40,-236,80,16,'#e9bd86')+R(-20,-246,40,10,'#f7d3a0')+R(-68,-90,18,50,'#c8945f')+R(50,-90,16,50,'#a87447')+R(-62,-160,124,3,'#a87447'));
+const qutub=x=>At(x,G,1,many(5,i=>{const y=-i*52,a=31-i*4.600;return Pa(`M${-a} ${y}L${-a+4} ${y-52}H${a-4}L${a} ${y}Z`,i>2?'#e8c49b':'#cd7350')+Pa(`M${a*.3} ${y}L${a*.3} ${y-52}H${a-4}L${a} ${y}Z`,'#0002')+many(3,j=>R(-a*.6+j*a*.45,y-46,2.500,40,'#0002'))+R(-a-1,y-56,a*2+2,7,'#f4d6ae')})+Pa('M-10 -262Q0 -286 10 -262Z','#e8c49b'));
+const lamp=x=>C(x+22,G-138,34,'#ffdf8a','opacity=".22"')+L(`M${x} ${G}V${G-146}Q${x+2} ${G-160} ${x+20} ${G-148}`,'#2a2348',5)+C(x+22,G-142,8,'#fff0b8');
+const metro=x=>R(x,G-196,390,16,'#6c6391')+R(x,G-180,390,6,'#4c4473')+[60,200,340].map(a=>Pa(`M${x+a-22} ${G-176}H${x+a+22}L${x+a+9} ${G-158}V${G}H${x+a-9}V${G-158}Z`,'#5b527f')).join('')+Pa(`M${x+30} ${G-198}V${G-242}Q${x+30} ${G-250} ${x+38} ${G-250}H${x+318}Q${x+346} ${G-250} ${x+356} ${G-198}Z`,'#e9eef5')+R(x+30,G-212,322,8,'#f3b61f')+many(9,i=>R(x+42+i*31,G-240,22,20,'#ffe9a6'))+Pa(`M${x+324} ${G-240}Q${x+338} ${G-238} ${x+345} ${G-220}H${x+324}Z`,'#30406b');
+
+// the traveller, feet at 0,0, facing right
+const skin='#a8694a',hair='#1f1714';
+const leg=(c,sh,id)=>`<g class="${id}">${L('M0 -46V-6',c,12)}${Pa('M-7 -4Q-6 -10 2 -9Q13 -6 15 0H-7Z',sh)}</g>`;
+const body=(o)=>`<ellipse cx="2" cy="1" rx="26" ry="5" fill="#0003"/>`+(o.back||'')+leg(o.leg2,o.shoe,'lb')+leg(o.leg,o.shoe,'lf')+Pa('M-15 -44L-14 -82Q-12 -92 0 -92Q12 -92 14 -82L15 -44Z',o.top)+Pa('M4 -44L6 -91Q13 -89 14 -82L15 -44Z','#0002')+(o.mid||'')+R(-5,-97,10,9,'#8d5539')+C(1,-110,17,skin)+C(17,-108,3.500,skin)+Pa('M-17 -106Q-20 -131 2 -130Q20 -129 18 -114Q8 -120 -4 -117Q-6 -110 -10 -104Q-14 -98 -17 -106Z',hair)+C(10,-110,2,'#1a1210')+L('M7 -101Q11 -99 14 -102','#5f3222',2)+o.arm;
+const cam=(x,y)=>R(x,y,24,17,'#22282c','rx="3"')+R(x+7,y-4,9,5,'#22282c')+R(x+22,y+3,11,11,'#59646b')+C(x+5,y+5,2,'#e4372e');
+const arm=(d,c)=>L(d,c,9)+C(...d.split(/[ L]/).slice(-2).map(Number),5.500,skin);
+const phones=c=>L('M-9 -112Q-4 -133 8 -126',c,4)+R(-8,-116,9,14,c,'rx="4"');
+const pack=R(-36,-94,25,46,'#26313a','rx="9"')+R(-37,-70,10,18,'#d98a35','rx="4"');
+const cup=(x,y,s=1)=>At(x,y,s,L('M-12 -26Q-24 -26 -20 -14Q-17 -8 -8 -10M12 -26Q24 -26 20 -14Q17 -8 8 -10','#e09a1c',3.500)+Pa('M-14 -32H14Q13 -10 4 -6V2H10V8H-10V2H-4V-6Q-13 -10 -14 -32Z','#ffc93a')+Pa('M4 -32H14Q13 -10 4 -6V2H10V8H2Z','#e09a1c')+R(-9,-28,4,13,'#fff3b8','rx="2"'));
+const looks=[
+ // the boy with his kite
+ At(0,0,.7,L('M28 -92Q90 -150 176 -214','#fff',2)+At(176,-214,1,`<g transform="rotate(24)">${Pa('M0 -46L34 0L0 46L-34 0Z','#e4372e')+Pa('M0 -46L34 0L0 0Z','#f7b32b')+Pa('M0 46L-34 0L0 0Z','#2f8fc0')+L('M0 -46V46M-34 0H34','#5b3a2a',2)+L('M0 46q-14 16 0 30t-6 30','#e4372e',4)}</g>`)+body({leg:skin,leg2:'#8d5539',shoe:'#7a4326',top:'#f2b840',mid:R(-15,-52,30,16,'#8a7350','rx="3"')+R(3,-80,9,11,'#33567d'),arm:arm('M2 -82L18 -74L28 -92','#33567d')})),
+ At(0,0,.92,body({leg:'#3b5a86',leg2:'#2c4468',shoe:'#e8e2d4',top:'#cf5a2a',arm:cam(10,-119)+arm('M0 -82L12 -84L20 -101','#cf5a2a')})),
+ // the winner
+ At(0,0,1,body({leg:'#2b3350',leg2:'#1f2640',shoe:'#fff',top:'#fff4de',back:arm('M-4 -84L-20 -72L-24 -58','#e5d6b8'),arm:cup(22,-150)+arm('M4 -84L20 -104L22 -136','#fff4de')})),
+ At(0,0,1.020,body({leg:'#46607e',leg2:'#354b66',shoe:'#e8e2d4',top:'#fbf3e2',mid:phones('#22282c')+At(8,-62,1,`<g transform="rotate(-8)">${R(-4,-12,32,22,'#b9c4c9','rx="3"')+C(12,-1,3,'#fff')}</g>`),arm:arm('M-2 -82L-8 -64L12 -54','#e9dcc0')})),
+ At(0,0,1.050,body({leg:'#33486b',leg2:'#263753',shoe:'#e8dcc4',top:'#6d6a4a',back:pack,mid:Pa('M-2 -92L2 -46H10L11 -90Z','#d9d6cf')+L('M-9 -91L-7 -58','#26313a',4),arm:arm('M-2 -82L-9 -64L-2 -50','#6d6a4a')}))];
+// people in the scenes, drawn like the traveller
+const person=(x,y,s,o,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">${body(o)}</g>`;
+const clap=(c)=>arm('M-2 -80L16 -68L31 -82',c)+arm('M4 -84L20 -78L36 -92',c);
+const kid=(x,c)=>person(x,G+24,.52,{leg:skin,leg2:'#8d5539',shoe:'#7a4326',top:c,arm:arm('M2 -82L18 -74L28 -88',c)});
+const crowd=[[2482,'#e4572e',0],[2540,'#2a9d8f',0],[2596,'#f2a541',0],[3076,'#5aa9e6',1],[3134,'#e76f8a',1],[3192,'#8bc27a',1]];
+const awardStage=x=>{const T=G-330;return [-250,-90,90,250].map((a,i)=>Pa(`M${x+a-9} ${T+22}L${x+a*.35-70} ${G-10}H${x+a*.35+70}L${x+a+9} ${T+22}Z`,'url(#beam)')).join('')
+ +R(x-300,T,14,330,'#1f1a45')+R(x+286,T,14,330,'#1f1a45')+R(x-312,T-4,624,20,'#1f1a45')+many(20,i=>L(`M${x-306+i*31} ${T+14}l15 -16l15 16`,'#6d63a8',2.500))+[-250,-90,90,250].map(a=>R(x+a-11,T+12,22,16,'#120f2c','rx="4"')+C(x+a,T+29,8,'#fff3c4')).join('')
+ +R(x-226,T+52,452,216,'#120f2c','rx="8"')+R(x-216,T+62,432,196,'#a92f3c')+many(12,i=>{const t=i*.5236,u=t+.2,q=400;return `<path clip-path="url(#scr)" d="M${x} ${T+160}L${x+Math.cos(t)*q} ${T+160+Math.sin(t)*q}L${x+Math.cos(u)*q} ${T+160+Math.sin(u)*q}Z" fill="#c2423f"/>`})+`<clipPath id="scr"><rect x="${x-216}" y="${T+62}" width="432" height="196"/></clipPath><text x="${x}" y="${T+116}" text-anchor="middle" font-family="Familjen Grotesk,Arial,sans-serif" font-weight="700" font-size="52" letter-spacing="8" fill="#fff8e2">WINNER</text>`
+ +R(x-330,G-34,660,44,'#7a3f8e')+R(x-330,G-34,660,8,'#c07ad0')+many(16,i=>C(x-310+i*41,G-10,4,'#ffe08a'))
+ +crowd.map(([a,c,f],i)=>person(a,G+26,.9+(i%3)*.04,{leg:'#2b3350',leg2:'#1f2640',shoe:'#d9d2e6',top:c,arm:clap(c)},f)).join('')
+ +many(64,i=>{const a=x-330+(i*197)%660,b=T+30+(i*89)%330;return `<rect x="${a}" y="${b}" width="${7+i%3*2}" height="6" fill="${['#ffd23f','#ff6b57','#fff','#5fd0c5','#ff9ecb'][i%5]}" transform="rotate(${i*47%180} ${a} ${b})"/>`})};
+const wclock=(x,y,a,b)=>C(x,y,17,'#5b3a2a')+C(x,y,13,'#fff8e6')+L(`M${x} ${y}l${Math.sin(a)*7} ${-Math.cos(a)*7}M${x} ${y}l${Math.sin(b)*10} ${-Math.cos(b)*10}`,'#33251c',2.500);
+const book=(x,y,w,c)=>R(x,y,w,10,c,'rx="2"')+R(x+4,y+3,w-4,4,'#fff5dc');
+const FY=606; // the shelter floor, level with the traveller's feet
+const shelter=x=>{const y=FY;return R(x-232,y-6,464,18,'#9a6a42')+R(x-232,y+6,464,10,'#6f4729')+[-206,194].map(a=>R(x+a,y-262,13,258,'#7d5232')+R(x+a+8,y-262,5,258,'#5d3b22')).join('')
+ +R(x-200,y-78,396,8,'#8f6039')+many(9,i=>R(x-176+i*44,y-74,6,70,'#8f6039'))
+ +L(`M${x-170} ${y-246}V${y-214}M${x-122} ${y-246}V${y-206}M${x-74} ${y-246}V${y-214}`,'#5b3a2a',2)+wclock(x-170,y-200,.6,2.600)+wclock(x-122,y-192,3.900,.7)+wclock(x-74,y-200,5.200,4.200)
+ +Pa(`M${x-262} ${y-236}L${x-150} ${y-344}H${x+150}L${x+262} ${y-236}Z`,'#d9a653')+Pa(`M${x+90} ${y-236}L${x+60} ${y-344}H${x+150}L${x+262} ${y-236}Z`,'#b9843a')+many(27,i=>Pa(`M${x-262+i*19.400} ${y-238}h20l-10 ${17+i%3*5}Z`,i%2?'#c9933f':'#d9a653'))+many(12,i=>L(`M${x-140+i*25} ${y-336}L${x-228+i*41} ${y-246}`,'#a97630',2,'opacity=".6"'))
+ // chair and desk
+ +R(x-72,y-116,7,112,'#5d3b22')+R(x-72,y-52,58,8,'#7d5232')+R(x-22,y-48,7,44,'#5d3b22')
+ +`<g id="sit">${At(x-36,y,1.400,L('M-2 -44H28','#46607e',13)+L('M28 -44V-6','#354b66',12)+Pa('M22 -4Q23 -10 31 -9Q42 -6 44 0H22Z','#e8e2d4')+Pa('M-15 -38L-14 -80Q-10 -92 1 -92Q13 -91 15 -78L14 -38Z','#fbf3e2')+R(-3,-97,10,9,'#8d5539')+C(4,-110,17,skin)+C(20,-107,3.500,skin)+Pa('M-14 -106Q-17 -131 5 -130Q23 -129 21 -114Q11 -120 -1 -117Q-3 -110 -7 -104Q-11 -98 -14 -106Z',hair)+C(13,-109,2,'#1a1210')+L('M11 -100Q14 -98 17 -101','#5f3222',2)+`<g transform="translate(3 0)">${phones('#22282c')}</g>`+arm('M2 -80L14 -64L42 -68','#e9dcc0'))}</g>`
+ +R(x-8,y-86,190,10,'#a9713f','rx="2"')+R(x-2,y-76,8,72,'#7d5232')+R(x+168,y-76,8,72,'#7d5232')
+ +Pa(`M${x+4} ${y-90}H${x+50}L${x+64} ${y-124}H${x+69}L${x+56} ${y-86}H${x+4}Z`,'#c3ced3')
+ +R(x+78,y-102,14,16,'#fff','rx="3"')+R(x+80,y-99,10,6,'#b8763f')+L(`M${x+92} ${y-98}q7 4 0 9`,'#fff',2.500)+L(`M${x+82} ${y-108}q-4 -7 0 -12q4 -6 0 -11`,'#fff',2.500,'opacity=".8"')
+ +book(x+106,y-96,62,'#b8432f')+book(x+110,y-106,54,'#2a6f97')+book(x+108,y-116,58,'#3c8a5a')+Pa(`M${x+100} ${y-134}L${x+138} ${y-148}L${x+176} ${y-134}L${x+138} ${y-120}Z`,'#22282c')+Pa(`M${x+120} ${y-128}V${y-116}H${x+156}V${y-128}L${x+138} ${y-120}Z`,'#343d44')+L(`M${x+138} ${y-134}L${x+168} ${y-130}V${y-112}`,'#ffc93a',2.500)};
+const auto=x=>At(x,G+26,1.150,`<ellipse cx="62" cy="1" rx="80" ry="7" fill="#0004"/>`+Pa('M-6 -14V-44H128Q138 -34 136 -14Z','#2a9150')+Pa('M-6 -44Q-4 -92 14 -92H96Q112 -88 122 -44Z','#f6c431')+Pa('M10 -46V-78H44V-46ZM52 -46V-78H84V-46Z','#2a2348')+Pa('M92 -78Q104 -74 112 -46H92Z','#bfe3ee')+R(-6,-46,132,5,'#1d6b3a')+C(132,-32,6,'#fff6cf')+Pa('M138 -34L230 -58V6Z','#ffefb0','opacity=".25"')+[18,116].map(a=>C(a,-11,14,'#17141f')+C(a,-11,6,'#c9d1d4')).join(''));
+
+const defs=`<defs><linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" x2="6000" y1="0" y2="0"><stop offset="0.0" stop-color="#7cc9ea"/><stop offset="0.16" stop-color="#8fd3ee"/><stop offset="0.256" stop-color="#ffc47e"/><stop offset="0.3467" stop-color="#ffab74"/><stop offset="0.3967" stop-color="#6d4590"/><stop offset="0.4267" stop-color="#37306e"/><stop offset="0.53" stop-color="#37306e"/><stop offset="0.57" stop-color="#8a63a5"/><stop offset="0.6033" stop-color="#a9d3e6"/><stop offset="0.6417" stop-color="#5fc4e6"/><stop offset="0.75" stop-color="#58bbe2"/><stop offset="0.7933" stop-color="#ff9466"/><stop offset="0.84" stop-color="#7a4d94"/><stop offset="0.904" stop-color="#2c2a63"/><stop offset="1.0" stop-color="#1c1d4d"/></linearGradient>
+<linearGradient id="haze" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff1d0" stop-opacity=".62"/></linearGradient>
+<linearGradient id="grd" gradientUnits="userSpaceOnUse" x1="0" x2="6000" y1="0" y2="0"><stop offset="0.0" stop-color="#5fb04c"/><stop offset="0.3333" stop-color="#7fae48"/><stop offset="0.4033" stop-color="#4d4579"/><stop offset="0.54" stop-color="#4d4579"/><stop offset="0.5933" stop-color="#f0cf8d"/><stop offset="0.76" stop-color="#e5b478"/><stop offset="0.816" stop-color="#5a4a7c"/><stop offset="1.0" stop-color="#39316a"/></linearGradient>
+<linearGradient id="grd2" gradientUnits="userSpaceOnUse" x1="0" x2="6000" y1="0" y2="0"><stop offset="0.0" stop-color="#3c8a3d"/><stop offset="0.3333" stop-color="#5c8a35"/><stop offset="0.4033" stop-color="#3a3263"/><stop offset="0.54" stop-color="#3a3263"/><stop offset="0.5933" stop-color="#dcae66"/><stop offset="0.76" stop-color="#c98f58"/><stop offset="0.816" stop-color="#453868"/><stop offset="1.0" stop-color="#2a2454"/></linearGradient>
+<linearGradient id="sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1e8fb8"/><stop offset="1" stop-color="#43c3cb"/></linearGradient>
+<linearGradient id="hzg" gradientUnits="userSpaceOnUse" x1="0" x2="6000" y1="0" y2="0"><stop offset="0.0" stop-color="#fff"/><stop offset="0.325" stop-color="#fff"/><stop offset="0.3967" stop-color="#000"/><stop offset="0.55" stop-color="#000"/><stop offset="0.6167" stop-color="#fff"/><stop offset="0.75" stop-color="#fff"/><stop offset="0.81" stop-color="#000"/></linearGradient><mask id="hz" maskUnits="userSpaceOnUse" x="0" y="0" width="6000" height="700"><rect width="6000" height="700" fill="url(#hzg)"/></mask>
+<linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff0b8" stop-opacity=".5"/><stop offset="1" stop-color="#fff0b8" stop-opacity="0"/></linearGradient></defs>`;
+const far=cloud(1010,130,1.100,'#ffffffb0')+cloud(1330,190,.7,'#ffffffa0')+cloud(2700,130,.9,'#ffffffa0');
+const back=
+ // hills
+ Pa(`M0 ${G}V430Q90 350 190 400Q300 300 420 390Q540 330 660 410Q800 320 940 400Q1080 340 1200 400Q1330 300 1470 380Q1600 310 1740 400Q1900 350 2040 430Q2160 470 2240 ${G}Z`,'#79b7a4')+Pa(`M0 ${G}V480Q160 410 320 470Q470 400 640 470Q820 410 980 480Q1160 420 1330 480Q1520 420 1700 490Q1880 460 2080 ${G}Z`,'#4f9d74')
+ // sunrise
+ +C(1560,392,120,'#fff0b0','opacity=".35"')+C(1560,392,66,'#fff2b8')+Pa(`M1180 ${G}V478Q1330 430 1480 482Q1620 440 1790 500Q1900 520 1990 ${G}Z`,'#4f9d74')
+ // sea and low sun
+ +At(1200,0,1,C(3310,452,150,'#ffe3a0','opacity=".3"')+C(3310,452,72,'#ffe08a')+Pa(`M2260 ${G}Q2310 450 2420 450H3560Q3620 450 3660 ${G}Z`,'url(#sea)')+many(6,i=>R(3310-60+i*9,462+i*15,120-i*18,5,'#ffe9b0','rx="2.500" opacity=".8"'))+many(16,i=>L(`M${2420+i*72} ${478+(i*37)%62}q12 -7 24 0t24 0`,'#dff6f3',3,'opacity=".7"'))
+ +boat(2580,498,.55,'#c8402f','#ffb347')+boat(3130,486,.42,'#2a6f97','#f7f0df')
+ // night city
+ +many(46,i=>C(3800+(i*151)%1000,24+(i*67)%270,i%4?1.600:2.600,'#fff','opacity=".85"'))+C(4385,120,42,'#fff3cf')+C(4369,110,37,'#292861')
+ +block(3640,70,130,'#4b3f7a',1)+block(3716,56,190,'#5a4c8c',3)+block(3780,84,150,'#453a72',2)+block(3930,64,210,'#544785',4)+block(4080,90,170,'#453a72',1)+block(4420,66,200,'#544785',2)+block(4495,86,150,'#453a72',5)+block(4590,60,220,'#5a4c8c',3)+block(4660,140,170,'#453a72',2));
+const front=
+ `<rect x="0" y="${G-4}" width="${W}" height="150" fill="url(#grd)"/>`
+ // paddy rows, pond
+ +many(4,i=>L(`M0 ${G+52+i*26}Q600 ${G+40+i*26} 1230 ${G+56+i*26}`,'#3f9a3f',5,'opacity=".55" stroke-dasharray="4 13"'))
+ +palm(70,250,26)+house(150,170,104,'#f7d9a8','#dcb37c','#c4502f','#9c3b22')+house(372,130,92,'#8ed0d8','#66adb8','#d9763a','#b1572a')+tree(560,1.050)+palm(640,220,-30)+palm(706,262,22)+house(960,150,98,'#f3a9a0','#d18078','#b8482c','#90341f')+palm(1150,240,-24)
+ +kid(548,'#c9563a')+kid(596,'#4d7f9e')+cab(735)+[[700,-22,17],[676,-10,22],[640,-18,14],[652,2,12]].map(([a,b,q])=>C(a,G+14+b,q,'#ecd3a4','opacity=".75"')).join('')
+ // camera scene: photo line, reeds, tripod
+ +Pa(`M1850 ${G+30}Q2010 ${G+4} 2190 ${G+32}Q2170 ${G+74} 2010 ${G+76}Q1870 ${G+72} 1850 ${G+30}Z`,'#8fd8e6')+Pa(`M1905 ${G+36}Q2010 ${G+22} 2120 ${G+40}Q2020 ${G+50} 1905 ${G+36}Z`,'#ffe2a8')
+ +tree(1260,1.150)+tree(1812,1.200,'#3c9a55','#26764a')+L('M1290 410Q1540 470 1796 404','#6b452f',3)
+ +frame(1370,427,4,R(0,0,54,46,'#ffb56b')+C(27,28,11,'#fff2b8')+Pa('M0 46L18 24L32 40L42 30L54 46Z','#3a6b5d'))
+ +frame(1474,440,-2,R(0,0,54,46,'#6fc3df')+Pa('M10 28Q22 12 34 22L46 16L38 28Q28 38 16 34L6 40Z','#fff')+C(36,21,1.600,'#222'))
+ +frame(1586,441,2,R(0,0,54,46,'#20345a')+C(40,12,5,'#fff3cf')+Pa('M0 46V34Q27 24 54 34V46Z','#0f1d36')+Pa('M24 34L29 18L34 34Z','#f0a64a'))
+ +frame(1690,431,-4,R(0,0,54,46,'#f2d7ae')+C(27,20,10,'#8d5a3c')+Pa('M10 46Q27 24 44 46Z','#d9442f')+Pa('M16 18Q27 0 38 18Q27 12 16 18Z','#fff'))
+ +At(1950,G+8,1,L('M0 -92L-26 0M0 -92L26 0M0 -92V-4','#2c3338',6)+R(-22,-124,44,30,'#2c3338','rx="5"')+R(-9,-132,18,10,'#2c3338')+R(20,-118,22,18,'#4a545b')+R(40,-121,7,24,'#20262a')+C(-12,-110,3.500,'#e4372e'))
+ +many(9,i=>L(`M${2130+i*13} ${G+40}q${i%2?6:-6} -30 ${i%2?2:-2} ${-52-i%3*12}`,'#3f7a35',5)+R(2126+i*13+(i%2?0:-1),G-24-i%3*12,7,20,'#8a5a2b','rx="3.500"'))
+ +palm(2262,240,28)
+ +awardStage(2820)
+ // internship: a thatched shelter by the sea
+ +palm(3640,250,-26)+palm(3790,220,24)+At(4660,G*.42,.58,gopuram(0))+palm(4800,236,-32)
+ +L('M3620 640q30 -10 60 0M4560 650q34 -12 70 0','#fff',3,'opacity=".6"')+shelter(4200)
+ // Delhi
+ +At(1200,0,1,metro(3650)+qutub(4110)+gate(4540)+[4060,4228,4420,4670].map(lamp).join('')+tree(4385,.85,'#3a6f6b','#2a5658')+tree(4730,1.100,'#3a6f6b','#2a5658')+auto(3715))
+ +Pa(`M0 ${G+50}Q300 ${G+42} 600 ${G+52}T1200 ${G+50}T1800 ${G+88}T2400 ${G+72}T3000 ${G+76}T3600 ${G+72}T4200 ${G+76}T4800 ${G+60}H6000V700H0Z`,'url(#grd2)','opacity=".55"');
+const birds=(f)=>bird(1340,300,1,f)+bird(1396,282,.8,f)+bird(1300,276,.7,f)+bird(1700,290,.9,f)+bird(3960,250,1,f)+bird(4020,234,.7,f);
+const near=many(32,i=>{const x=60+i*236,n=i>24?'#1c1742':i>18?'#8c6438':i>12?'#241d4c':i>10?'#8c6438':'#1f5a35';return At(x,712,1+(i%3)*.25,many(5,j=>Pa(`M${j*13-30} 0Q${j*20-46} -34 ${j*26-58} ${-52-(j*i)%3*10}Q${j*15-26} -30 ${j*13-20} 0Z`,n)))});
+
+const worldArt=()=>defs+R(0,0,W,700,'url(#sky)')+R(0,200,W,G-200,'url(#haze)','mask="url(#hz)"')+`<g id="far">${far}</g>${back}<g id="birds">${birds('#4a4a58')}</g>${front}<g id="walker">${looks.map((h,i)=>`<g data-look="${i}">${h}</g>`).join('')}</g><g id="near">${near}</g>`;
+
+// the journey
+const stops=[['Tuni','I grew up in Tuni','A small town in Andhra Pradesh, and a father who never stopped showing up.'],
+['Camera','Then I picked up a camera','One of my photos was featured on National Geographic’s social media, the first from our district.'],
+['Wins','Then came the wins','I won a photo contest, and in 2025 I was a Vivo Imagine winner among 25,000+ entries.'],
+['Internship','Work and a degree, together','A full-time customer success internship during my bachelor’s. I onboarded 1,500+ international users and resolved 1,200+ learner queries.'],
+['Delhi','Now I’m studying in Delhi','Marketing at Altera, and a live project with PVR INOX. Next, I want to bring travel and business together.']];
+const edge=[1230,2400,3480,4860],svgNS='http://www.w3.org/2000/svg',wsvg=document.createElementNS(svgNS,'svg');wsvg.id='world';wsvg.setAttribute('aria-hidden','true');wsvg.innerHTML=worldArt();$('strip').append(wsvg);
+const wk=wsvg.querySelector('#walker'),lk=[...wsvg.querySelectorAll('[data-look]')],lf=[...wsvg.querySelectorAll('.lf')],lb=[...wsvg.querySelectorAll('.lb')];
+const sit=wsvg.querySelector('#sit');let shownStop=-1,stripAt=null;
+const setHead=()=>document.body.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
+const walk=(x,s,y)=>{const i=edge.filter(e=>x>=e).length,a=reduce?14:Math.sin(x/21)*26;lk.forEach((g,j)=>g.style.display=j===i?'':'none');lf.forEach(g=>g.setAttribute('transform',`rotate(${-a} 0 -46)`));lb.forEach(g=>g.setAttribute('transform',`rotate(${a} 0 -46)`));// at the desk, the traveller sits down to work
+ const s0=x>4110&&x<4300;sit.style.display=s0?'':'none';wk.style.display=s0?'none':'';wk.setAttribute('transform',`translate(${x} ${y}) scale(${s})`);return i};
+const view=()=>{const b=$('stage'),w=700*b.clientWidth/b.clientHeight;return Math.min(w,3000)};
+const spot=(p,w)=>p*(W-w)+w*(.28+.34*p);
+function paint(){
+ if(page==='journey'){const b=$('stage'),h=$('journey').offsetHeight-b.offsetHeight,p=Math.min(1,Math.max(0,scrollY/h)),w=view(),x=p*(W-w);
+  wsvg.setAttribute('viewBox',`${x} 0 ${w} 700`);wsvg.setAttribute('preserveAspectRatio','xMidYMax slice');
+  wsvg.querySelector('#far').setAttribute('transform',`translate(${x*.35} 0)`);wsvg.querySelector('#far').setAttribute('opacity',Math.max(0,Math.min(1,2.9-p*7)));wsvg.querySelector('#birds').setAttribute('transform',`translate(${x*.12} 0)`);wsvg.querySelector('#near').style.display='';wsvg.querySelector('#near').setAttribute('transform',`translate(${-x*.25} 0)`);
+  const i=walk(spot(p,w),1.400,G+46);const m=x+w*.2;$('cap').classList.toggle('night',m>2290&&m<3480||m>4900);if(i!==shownStop){shownStop=i;const c=$('cap');
+   c.innerHTML=`${i?'':'<p class="name">Vegi Satya Manidhar</p>'}<h2>${stops[i][1]}</h2><p>${stops[i][2]}</p>${i===4?'<div class="row"><button class="btn" data-page="map">Open my map</button><button class="btn" data-page="questions">Practise questions</button></div>':''}`;
+   if(!reduce)c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'});
+   $('stops').innerHTML=stops.map((s,j)=>`<button data-stop="${j}" ${j===i?'aria-current="step"':''}>${s[0]}</button>`).join('')}
+  return}
+ shownStop=-1;const a=order(),d=a.filter(q=>prac[q.id]?.ok).length,p=a.length?d/a.length:0,b=$('strip');if(!b.clientHeight)return;
+ const to=210+p*5300,put=x=>{const w=Math.min(W,570*b.clientWidth/b.clientHeight),l=Math.max(0,Math.min(W-w,x-w*.35));wsvg.setAttribute('viewBox',`${l} 116 ${w} 570`);wsvg.setAttribute('preserveAspectRatio','xMinYMax slice');walk(x,2,G+70)};
+ wsvg.querySelector('#far').removeAttribute('opacity');for(const i of['far','birds'])wsvg.querySelector('#'+i).removeAttribute('transform');wsvg.querySelector('#near').style.display='none';
+ $('sp').textContent=page==='questions'?(d===a.length&&d?'You made it to Delhi. Every question practised.':`${d} of ${a.length} practised on the way to Delhi`):'';
+ cancelAnimationFrame(paint.r);const from=stripAt??to;stripAt=to;if(from===to||reduce)return put(to);const t=performance.now();
+ const f=n=>{const k=Math.min(1,(n-t)/1100);put(from+(to-from)*(1-(1-k)**2));if(k<1&&page!=='journey')paint.r=requestAnimationFrame(f)};paint.r=requestAnimationFrame(f)}
+let due=0;addEventListener('scroll',()=>{if(page==='journey'&&!due)due=requestAnimationFrame(()=>{due=0;paint()})},{passive:true});
+addEventListener('resize',()=>{setHead();stripAt=null;paint()});
+const toStop=j=>{const w=view(),x=[0,1560,2820,4200,9e9][j];let p=0;while(p<1&&spot(p,w)<x)p+=.002;scrollTo({top:Math.min(1,p)*($('journey').offsetHeight-$('stage').offsetHeight),behavior:reduce?'auto':'smooth'})};
+$('stops').addEventListener('click',e=>{const b=e.target.closest('[data-stop]');if(b)toStop(+b.dataset.stop)});
+
+$('qmain').addEventListener('input',e=>{if(e.target.id!=='mine')return;(prac[cur]??={}).a=e.target.value;$('mc').textContent=mins(e.target.value);$('use').disabled=!e.target.value.trim();save()});
+$('qmain').addEventListener('change',e=>{if(e.target.id==='jump')go(e.target.value)});
+$('qmain').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.q)go(d.q);else if(b.id==='prev')step(-1);else if(b.id==='next')step(1);
+ else if(d.see){const run=tick;see=see===d.see?'':d.see;drawQ();if(run)$('tm').textContent='Stop '+clock();document.querySelector(`[data-see="${d.see}"]`).focus({preventScroll:true})}
+ else if(b.id==='ok'){const m=prac[cur]??={};m.ok=!m.ok;const run=tick;drawQ();paint();if(run)$('tm').textContent='Stop '+clock();$('ok').focus({preventScroll:true});save()}
+ else if(b.id==='tm'){if(tick){stop();b.textContent='Start again';toast('You took '+clock())}else{t0=Date.now();b.textContent='Stop 0:00';tick=setInterval(()=>{const x=$('tm');if(x)x.textContent='Stop '+clock()},250)}}
+ else if(b.id==='use'){const v=prac[cur].a;change(()=>{Q(cur).full=v});drawQ();toast('Saved as your full answer. Undo brings the old one back.')}
+ else if(b.id==='tomap'){const i=cur;goPage('map');open(i)}});
+
+const storyText=s=>`${s.t}\n\nHook: ${s.hook}\nSituation: ${s.S}\nAction: ${s.A}\nResult: ${s.R}\nLesson: ${s.L}`;
+function md(){const o=['# Interview mind map','','## Questions',''];
+ D.themes.forEach((t,i)=>{const a=D.questions.filter(q=>q.th===i);if(!a.length)return;o.push('### '+t,'');
+  a.forEach(q=>o.push('#### '+q.t,'',`- Framework: ${q.fw}`,`- Best story: ${S(q.links[0])?.t||'None yet'}`,`- Backup story: ${S(q.links[1])?.t||'None'}`,`- Why: ${q.why}`,`- Bridge line: ${q.bridge||'None'}`,`- What they were testing: ${q.test}`,`- What I said: ${q.said}`,`- Mentor’s feedback: ${q.mentor}`,'','Outline:','',...q.beats.map(b=>'- '+b),'','Full answer:','',q.full,'','60-second version:','',q.short,'',...(prac[q.id]?.a?.trim()?['My practice answer:','',prac[q.id].a,'']:[])))});
+ o.push('## Stories','');D.stories.forEach(s=>o.push('### '+s.t,'',`- Source: ${s.src}`,`- Skills: ${s.skills}`,`- Hook: ${s.hook}`,`- Situation: ${s.S}`,`- Action: ${s.A}`,`- Result: ${s.R}`,`- Lesson: ${s.L}`,`- Coach note: ${s.note}`,`- Answers: ${D.questions.filter(q=>q.links.includes(s.id)).map(q=>q.t).join('; ')||'None linked'}`,''));
+ o.push('## Mentor feedback and my prep rules','');D.mentor.forEach(m=>o.push(`- **${m.t}** ${m.x}${m.qs.length?' (Applies to: '+m.qs.map(q=>Q(q)?.t).filter(Boolean).join('; ')+')':''}`));
+ return o.join('\n')+'\n'}
+
+const nid=k=>{let i=1;while(get(k+i))i++;return k+i};
+const add=(k)=>{const id=nid(k);push(snap());
+ if(k==='q')D.questions.push({id,th:0,t:'New question',fw:'STAR',links:[],test:'',said:'',mentor:'',beats:[],full:'',short:'',why:'',bridge:''});
+ if(k==='s')D.stories.push({id,src:'Internship',t:'New story',ready:'Needs detail',skills:'',hook:'',S:'',A:'',R:'',L:'',note:''});
+ if(k==='m')D.mentor.push({id,g:1,t:'New feedback point',x:'',qs:[]});
+ open(id);const t=$('f-t');t.focus();t.select()};
+$('addq').onclick=()=>add('q');$('adds').onclick=()=>add('s');$('addm').onclick=()=>add('m');
+const undo=()=>{const s=hist.pop();if(!s)return;D=JSON.parse(s);$('undo').disabled=!hist.length;focusVal=null;if(sel&&!get(sel))sel=null;draw();panel();if(page==='questions')drawQ();toast('Undone')};
+$('undo').onclick=undo;
+$('exp').onclick=()=>{$('out').value=md();$('dlg').showModal()};
+$('cl').onclick=()=>$('dlg').close();$('cp').onclick=()=>copy($('out').value,$('out'));
+$('me').onclick=$('all').onclick=()=>{if(sel)close();toggleAll()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.page){goPage(d.page)}else if(d.open)open(d.open);else if(d.sub){shown.has(d.sub)?shown.delete(d.sub):shown.add(d.sub);draw();document.querySelector(`[data-sub="${d.sub}"]`)?.focus({preventScroll:true})}else if(d.br){const k=subsOf(D.branches[d.br]).map(x=>x[0]),o=k.some(x=>shown.has(x));k.forEach(x=>o?shown.delete(x):shown.add(x));draw();document.querySelector(`[data-br="${d.br}"]`)?.focus({preventScroll:true})}else if('close' in d)close();
+ else if(d.copy){const n=get(sel);d.copy==='story'?copy(storyText(n)):copy(n[d.copy],$('f-'+d.copy))}
+ else if('del' in d){const i=sel;push(snap());for(const k of['questions','stories','mentor'])D[k]=D[k].filter(x=>x.id!==i);D.questions.forEach(q=>q.links=q.links.filter(l=>l!==i));D.mentor.forEach(m=>m.qs=m.qs.filter(l=>l!==i));sel=null;panel();draw();toast('Deleted. Undo brings it back.')}});
+const P=$('panel');
+P.addEventListener('focusin',e=>{if(e.target.matches('textarea'))focusVal=snap()});
+P.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k||e.target.tagName!=='TEXTAREA')return;const n=get(sel);
+ if(focusVal){push(focusVal);focusVal=null}
+ save();n[k]=k==='beats'?e.target.value.split('\n').filter(x=>x.trim()):e.target.value;
+ if($('c-'+k))$('c-'+k).textContent=secs(n[k]);fit();
+ if(k==='t'||k==='s'||/^(full|S|A|R|L)$/.test(k))draw()});
+P.addEventListener('change',e=>{const t=e.target,k=t.dataset.k,n=get(sel);
+ if(t.dataset.link){const q=t.dataset.link;push(snap());
+  if(S(sel)){const x=Q(q);if(!t.checked)x.links=x.links.filter(l=>l!==sel);else{if(x.links.length>1){x.links.pop();toast('That question’s backup story was replaced')}x.links.push(sel)}}
+  else n.qs=t.checked?[...n.qs,q]:n.qs.filter(l=>l!==q);
+  draw();return}
+ if(t.tagName!=='SELECT')return;
+ change(()=>{if(k==='l0'||k==='l1'){const a=[n.links[0]||'',n.links[1]||''];a[+k[1]]=t.value;n.links=[...new Set(a.filter(Boolean))];delete n.weak}else n[k]=k==='th'||k==='g'?+t.value:t.value});panel();$(t.id)?.focus({preventScroll:true})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel&&!$('dlg').open)close()});
+const ro=new ResizeObserver(()=>fitMap());ro.observe(document.querySelector('main'));
+document.fonts?.ready.then(()=>fitMap());
+if(!reduce)$('toast').style.transition='opacity .2s';
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({D,hist:hist.slice(-10),sel,prac,cur}));
+if(SAVE){$('keep').textContent='Your edits are saved in this browser, on this device only. Export to copy them elsewhere.';$('reset').hidden=false;
+ $('reset').onclick=()=>{push(snap());D=JSON.parse(SEED);sel=null;oldSeed=null;panel();draw();if(page==='questions')drawQ();$('dlg').close();toast('Back to the original. Undo brings your edits back.')};
+ try{const v=JSON.parse(localStorage.getItem(KEY));if(v?.shown)shown=new Set(v.shown);prac=v?.prac||{};cur=v?.cur||null;if(v?.D?.questions){D=v.D;if(v.seed!==hash){oldSeed=v.seed;toast('There is a newer version of this map. Reset under Export loads it.')}}}catch{}
+ addEventListener('pagehide',flush)}
+const pageOf=()=>location.hash==='#questions'||/\/questions\/?$/.test(location.pathname)?'questions':location.hash==='#map'||/\/map\/?$/.test(location.pathname)?'map':/\/blocks\/?$/.test(location.pathname)?'blocks':'journey';
+const goPage=p=>{if(SAVE&&p!==page)history.pushState(null,'',BASE+(p==='journey'?'':p+'/'));show(p)};
+const start=d=>{if(d?.D?.questions){D=d.D;hist=d.hist||[];sel=d.sel;prac=d.prac||{};cur=d.cur;$('undo').disabled=!hist.length}draw();panel();const p0=pageOf();if(SAVE&&location.hash)history.replaceState(null,'',BASE+(p0==='journey'?'':p0+'/'));show(p0)};
+for(const e of['hashchange','popstate'])addEventListener(e,()=>{const p=pageOf(),b=history.state?.b;if(b===undefined||p!=='blocks')shutB();if(p!==page)show(p);if(p==='blocks'&&b!==undefined)openB(b)});
+// toy drawings for the Blocks page, picked by the "Toy:" line in blocks.md
+const toy=(()=>{
+ const eye=(x,y,r=3.4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#2b2230"/><circle cx="${x+r*.35}" cy="${y-r*.4}" r="${r*.36}" fill="#fff"/>`;
+ const face=(x,y,g=9,s=1)=>eye(x-g,y,3.4*s)+eye(x+g,y,3.4*s)+`<path d="M${x-4*s} ${y+4*s}q${4*s} ${5*s} ${8*s} 0" fill="none" stroke="#2b2230" stroke-width="${2.2*s}" stroke-linecap="round"/><ellipse cx="${x-g-6*s}" cy="${y+5*s}" rx="${3.6*s}" ry="${2.3*s}" fill="#ff7d8c" opacity=".6"/><ellipse cx="${x+g+6*s}" cy="${y+5*s}" rx="${3.6*s}" ry="${2.3*s}" fill="#ff7d8c" opacity=".6"/>`;
+ const wheel=x=>`<circle cx="${x}" cy="105" r="11" fill="#2f6fb5"/><circle cx="${x}" cy="105" r="11" fill="none" stroke="#1f5590" stroke-width="2.5"/><circle cx="${x}" cy="105" r="4.5" fill="#ffd45e"/>`;
+ const foot=(x,c)=>`<ellipse cx="${x}" cy="111" rx="10" ry="5.5" fill="${c}"/>`;
+ const T={
+ telephone:`<path d="M96 92q16 2 16-10" fill="none" stroke="#8a5a3a" stroke-width="2.6" stroke-linecap="round"/><circle cx="112" cy="79" r="5" fill="#f2694b"/>
+  <path d="M34 50h52q6 0 8 7l8 36q2 10-8 10H26q-10 0-8-10l8-36q2-7 8-7z" fill="#ffc83d"/><path d="M19 90l-1 3q-2 10 8 10h68q10 0 8-10l-1-3q-2 6-9 6H28q-7 0-9-6z" fill="#eaa51d"/>
+  <path d="M42 50v-9M78 50v-9" stroke="#eaa51d" stroke-width="8" stroke-linecap="round"/>
+  <path d="M22 26q38-14 76 0 8 3 7 12-1 8-9 8H85q-6 0-7-6-18-5-36 0-1 6-7 6H24q-8 0-9-8-1-9 7-12z" fill="#f2694b"/><path d="M26 29q34-11 66-1" fill="none" stroke="#ffa58e" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="60" cy="74" r="21" fill="#fffaf0"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4+.39;return `<circle cx="${(60+16.6*Math.cos(a)).toFixed(1)}" cy="${(74+16.6*Math.sin(a)).toFixed(1)}" r="2.3" fill="${['#f2694b','#2f6fb5','#3aa98a','#8a63d2'][i%4]}"/>`}).join('')}${face(60,72,5.5,.72)}${wheel(34)}${wheel(86)}`,
+ popcorn:`${foot(46,'#7a2233')}${foot(74,'#7a2233')}
+  ${[[34,42,11],[48,32,13],[65,28,13],[80,36,12],[88,46,9],[58,42,14],[73,44,12],[42,48,10]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%2?'#fff3cf':'#ffe6a3'}"/><path d="M${x-r*.5} ${y+r*.1}q${r*.4} ${-r*.7} ${r} ${-r*.3}" fill="none" stroke="#e9b84c" stroke-width="2" stroke-linecap="round"/>`).join('')}
+  <path d="M26 50h68l-9 54q-1 6-7 6H42q-6 0-7-6z" fill="#fffaf2"/><path d="M26 50h13l5 60h-2q-6 0-7-6zM53 50h14l-2 60H55zM81 50h13l-9 54q-1 6-7 6h-2z" fill="#e2445a"/><rect x="22" y="46" width="76" height="9" rx="4.5" fill="#c6304a"/>
+  <ellipse cx="60" cy="80" rx="23" ry="15" fill="#fffaf2"/>${face(60,77,9)}`,
+ phone:`${foot(48,'#4c3a94')}${foot(72,'#4c3a94')}<path d="M34 72q-14 2-16-12M86 70q12-2 15-16" fill="none" stroke="#7b61d1" stroke-width="7" stroke-linecap="round"/>
+  <rect x="31" y="14" width="58" height="94" rx="15" fill="#7b61d1"/><path d="M89 40v53q0 15-15 15H46q-10 0-14-8 5 2 10 2h28q13 0 14-13z" fill="#5f47b4"/><rect x="38" y="22" width="44" height="72" rx="9" fill="#d9f3ff"/><path d="M38 72q12-12 22-3 9-9 22 0v16q0 9-9 9H47q-9 0-9-9z" fill="#7fd3b8"/><circle cx="71" cy="33" r="5" fill="#ffd45e"/>${face(60,54,9)}
+  <g transform="rotate(12 102 36)"><path d="M91 22h20q6 0 6 6v12q0 6-6 6h-7l-5 6-2-6h-6q-6 0-6-6V28q0-6 6-6z" fill="#ffd45e"/><path d="M101 42q-9-6-9-11 0-4 4-4 3 0 5 3 2-3 5-3 4 0 4 4 0 5-9 11z" fill="#f0506e"/></g>`,
+ camera:`<path d="M47 96v11M73 96v11" stroke="#8a5a3a" stroke-width="7"/>${foot(45,'#8a4a2c')}${foot(75,'#8a4a2c')}<path d="M24 50q-13 24 0 44" fill="none" stroke="#c98548" stroke-width="5" stroke-linecap="round"/>
+  <path d="M42 30h30q4 0 5 4l3 10H34l3-10q1-4 5-4z" fill="#1f8a86"/><rect x="28" y="33" width="13" height="10" rx="4" fill="#f2694b"/><rect x="18" y="40" width="84" height="60" rx="16" fill="#35b5ac"/><path d="M18 78h84v6q0 16-16 16H34q-16 0-16-16z" fill="#f7e3bd"/>
+  <circle cx="60" cy="73" r="23" fill="#fffaf2"/><circle cx="60" cy="73" r="18" fill="#28475e"/><circle cx="60" cy="73" r="12" fill="#3f7ea5"/><path d="M52 69q2-6 8-7" fill="none" stroke="#d5f1ff" stroke-width="3.4" stroke-linecap="round"/><path d="M54 77q6 5 12 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="33" cy="56" r="7" fill="#fff"/><circle cx="87" cy="56" r="7" fill="#fff"/>${eye(34,57,3.8)}${eye(86,57,3.8)}<ellipse cx="29" cy="69" rx="4" ry="2.5" fill="#ff7d8c" opacity=".75"/><ellipse cx="91" cy="69" rx="4" ry="2.5" fill="#ff7d8c" opacity=".75"/>
+  <path d="M84 24l28-14-9 26-7-9z" fill="#ff9d5c"/><path d="M96 27l16-17-9 26z" fill="#dd6f35"/><path d="M78 30q-5 2-8-3" fill="none" stroke="#b9a988" stroke-width="2.2" stroke-dasharray="3 4" stroke-linecap="round"/>`,
+ friends:(()=>{const p=(x,y,s,c,d,h)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-17 0q-3-38 17-38t17 38q0 5-5 5h-24q-5 0-5-5z" fill="${c}"/><path d="M17 0q0 5-5 5h-24q-5 0-5-5l0-4h34z" fill="${d}"/><circle cy="-46" r="17" fill="#f3c79a"/><path d="M-17-47q0-18 17-18t17 18q-7 0-11-8-9 8-23 8z" fill="${h}"/>${face(0,-43,6.5,.75)}</g>`;
+  return p(28,103,.92,'#f2694b','#cf4a2e','#3a2a2a')+p(93,103,.92,'#3aa98a','#27866b','#6b4128')+p(60,106,1.12,'#ffc83d','#e3a11b','#2b2230')+`<path d="M60 104V80" stroke="#3b8a4e" stroke-width="3.4" stroke-linecap="round"/><path d="M60 96q-9 0-11-9 9 0 11 9z" fill="#4fae63"/><path d="M60 82q-11 1-12-8 7-1 12 8zM60 82q11 1 12-8-7-1-12 8z" fill="#6f55cf"/><path d="M60 83q-8-9 0-18 8 9 0 18z" fill="#9b82ee"/><circle cx="60" cy="79" r="2.4" fill="#ffd45e"/>`})(),
+ bear:`${foot(42,'#a8683c')}${foot(78,'#a8683c')}<circle cx="35" cy="26" r="12" fill="#c98548"/><circle cx="85" cy="26" r="12" fill="#c98548"/><circle cx="35" cy="26" r="6" fill="#f3c79a"/><circle cx="85" cy="26" r="6" fill="#f3c79a"/><ellipse cx="60" cy="90" rx="29" ry="24" fill="#c98548"/><ellipse cx="60" cy="93" rx="17" ry="16" fill="#f3d9b4"/><circle cx="60" cy="45" r="31" fill="#d8965a"/><ellipse cx="60" cy="55" rx="14" ry="10" fill="#f3d9b4"/><ellipse cx="60" cy="50" rx="4" ry="3" fill="#2b2230"/>${eye(46,43)}${eye(74,43)}<path d="M55 57q5 4 10 0" fill="none" stroke="#2b2230" stroke-width="2.2" stroke-linecap="round"/>`};
+ return n=>`<svg class="toy" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="114" rx="44" ry="4.5" fill="#000" opacity=".2"/>${T[n]||T.bear}</svg>`})();
+// the Blocks page: blocks.md -> toy blocks that flip open
+const readBlocks=t=>{const o={t:'',p:'',b:[]};let b,s;
+ for(const l of t.replace(/\r/g,'').split('\n').map(x=>x.trim())){let m;if(!l)continue;
+  if(m=l.match(/^###\s+(.+)/)){if(b)b.s.push(s={t:m[1],r:[]})}
+  else if(m=l.match(/^##\s+(.+)/)){o.b.push(b={t:m[1],toy:'',shows:'',p:[],s:[]});s=null}
+  else if(m=l.match(/^#\s+(.+)/))o.t=m[1];
+  else if(!b)o.p+=(o.p?' ':'')+l;
+  else if(!s&&(m=l.match(/^toy:\s*(.+)/i)))b.toy=m[1].toLowerCase();
+  else if(!s&&(m=l.match(/^shows:\s*(.+)/i)))b.shows=m[1];
+  else if(!s)b.p.push(l);
+  else if(m=l.match(/^\d+[.)]\s+(.+)/))s.r.push(['#',m[1]]);
+  else if(m=l.match(/^[-*]\s+(?:\**([A-Z][\w ]{1,18}?)\**:\**\s+)?(.+)/))s.r.push([m[1]||'-',m[2]]);
+  else s.r.push(['',l])}
+ return o};
+let B=readBlocks(JSON.parse($('blk').textContent)),openAt=null,flying=null;
+const bd=$('bd'),bcol=i=>`--k:var(--c${i%5})`,blockFace=b=>`${toy(b.toy)}<span class="face"><strong>${esc(b.t)}</strong><span>${esc(b.shows)}</span></span>`;
+function drawB(){$('bh').textContent=B.t;$('bp').textContent=B.p;$('bg').innerHTML=B.b.map((b,i)=>`<button class="blk" data-blk="${i}" style="${bcol(i)}" aria-haspopup="dialog">${blockFace(b)}</button>`).join('')}
+const sect=s=>{const kinds=new Set(s.r.map(r=>r[0]==='#'?'ol':r[0]==='-'?'ul':r[0]?'dl':'p'));
+ const body=kinds.size===1&&kinds.has('ol')?`<ol>${s.r.map(r=>`<li>${esc(r[1])}</li>`).join('')}</ol>`:s.r.map(([k,v])=>k&&k!=='-'&&k!=='#'?`<div class="st"><b>${esc(k)}</b><p>${esc(v)}</p></div>`:`<p>${esc(v)}</p>`).join('');
+ return `<section class="${kinds.has('ol')?'qs':''}"><h3>${esc(s.t)}</h3>${body}</section>`};
+const flipFrames=btn=>{const f=bd.querySelector('.flip'),r=btn.getBoundingClientRect(),W=f.offsetWidth,H=f.offsetHeight,x=f.offsetLeft,y=f.offsetTop,c=f.querySelector('.front');
+ Object.assign(c.style,{width:r.width+'px',height:r.height+'px',transform:`scale(${W/r.width},${H/r.height})`});
+ return [{transform:`translate(${r.left+r.width/2-x-W/2}px,${r.top+r.height/2-y-H/2}px) scale(${r.width/W},${r.height/H}) rotateY(0deg)`},{transform:'translate(0px,0px) scale(1,1) rotateY(180deg)'}]};
+const FLIP={duration:760,easing:'cubic-bezier(.45,.05,.2,1)',fill:'both'};
+function openB(i){const b=B.b[i],btn=document.querySelector(`[data-blk="${i}"]`);if(!b||!btn||openAt!==null)return;openAt=i;
+ bd.style.cssText=bcol(i);
+ bd.innerHTML=`<div class="flip"><div class="front blk" aria-hidden="true">${blockFace(b)}</div><div class="back"><div class="bt">${toy(b.toy)}<div><h2 id="bdt" tabindex="-1">${esc(b.t)}</h2><p>${esc(b.shows)}</p></div><button class="btn" id="bx">Close</button></div><div class="bb" tabindex="0" role="region" aria-labelledby="bdt">${b.p.map(p=>`<p class="lead">${esc(p)}</p>`).join('')}${b.s.map(sect).join('')}</div></div></div>`;
+ const h=document.documentElement;h.style.scrollbarGutter=innerWidth>h.clientWidth?'stable':'';h.style.overflow='hidden';
+ bd.showModal();$('bdt').focus({preventScroll:true});const f=bd.querySelector('.flip');
+ if(reduce){f.classList.add('done');return}
+ btn.style.visibility='hidden';bd.animate([{backgroundColor:'#0000'},{backgroundColor:'#0009'}],{duration:500,fill:'both'});
+ flying=f.animate(flipFrames(btn),FLIP);flying.onfinish=()=>{f.classList.add('done');flying.cancel();flying=null}}
+function shutB(){if(openAt===null)return;const i=openAt,btn=document.querySelector(`[data-blk="${i}"]`),f=bd.querySelector('.flip');
+ const end=()=>{openAt=null;flying=null;if(btn)btn.style.visibility='';bd.getAnimations().forEach(a=>a.cancel());if(bd.open)bd.close();document.documentElement.style.overflow=document.documentElement.style.scrollbarGutter='';bd.innerHTML='';btn?.focus({preventScroll:true})};
+ if(reduce||!btn||page!=='blocks')return end();
+ if(flying){flying.onfinish=end;return flying.reverse()}
+ f.classList.remove('done');bd.animate([{backgroundColor:'#0009'},{backgroundColor:'#0000'}],{duration:600,fill:'both'});
+ flying=f.animate(flipFrames(btn).reverse(),{...FLIP,duration:620});flying.onfinish=end}
+// the browser's back button closes an open block, and the address stays clean
+const askShut=()=>SAVE&&history.state?.b!==undefined?history.back():shutB();
+$('bg').addEventListener('click',e=>{const b=e.target.closest('[data-blk]');if(!b||openAt!==null)return;const i=+b.dataset.blk;if(SAVE)history.pushState({b:i},'');openB(i)});
+bd.addEventListener('click',e=>{if(e.target===bd||e.target.closest('#bx'))askShut()});
+bd.addEventListener('cancel',e=>{e.preventDefault();askShut()});
+bd.addEventListener('close',()=>{if(openAt!==null)shutB()});
+drawB();
+// blocks.md on the website is the live copy, so editing that one file updates the page
+if(SAVE){if(history.state?.b!==undefined)history.replaceState(null,'');fetch(BASE+'blocks.md',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=readBlocks(t);if(n.b.length&&openAt===null){B=n;drawB()}}).catch(()=>{})}
+
+hot?.ready?hot.ready(start):start(hot?.data);
+window.claude?.use?.('downloads').then(dl=>{if(!dl)return;$('dl').hidden=false;$('dl').onclick=async()=>{try{await dl.save({filename:'interview-mind-map.md',data:$('out').value})}catch{toast('The file wasn’t saved. Use Copy all instead.')}}}).catch(()=>{});
+}</script></body></html>
