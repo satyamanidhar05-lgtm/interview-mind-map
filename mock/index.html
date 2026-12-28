@@ -46,7 +46,8 @@ header>div{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-
 @media(max-width:640px){header{padding:12px 16px}}@media(max-width:480px){.nav{width:100%}.nav a{flex:1 1 auto;padding:0 6px;font-size:15px}header nav{flex-basis:100%}}
 #ai-off{background:var(--wash);border-radius:16px;padding:18px 20px;display:grid;gap:12px}#ai-off ol{margin:0;padding-inline-start:22px;display:grid;gap:6px}#ai a{color:var(--sea);font-weight:600}#ai-form{display:flex;flex-wrap:wrap;gap:10px}
 #ai input,#ai select{min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px}#ai input{flex:1 1 220px}#ai select{max-width:100%}#ai-on{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}#ai-msg:empty{display:none}
-#ai-drop{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;cursor:pointer;font-weight:600}#setup:has(#ai-off:not([hidden]))>div:first-child{order:-2}#setup:has(#ai-off:not([hidden]))>#ai{order:-1}#ai select{font:inherit}#cap:empty{display:none}#voice-box{margin-bottom:8px}</style></head><body><header><div><p>Interview mind map</p><nav class="nav" aria-label="Pages"><a href="../">Journey</a><a href="../map/">Map</a><a href="../blocks/">Blocks</a><a href="../questions/">Questions</a><a href="./" aria-current="page">Mock</a></nav></div></header>
+#ai-drop{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;cursor:pointer;font-weight:600}#setup:has(#ai-off:not([hidden]))>div:first-child{order:-2}#setup:has(#ai-off:not([hidden]))>#ai{order:-1}#ai select{font:inherit}#cap:empty{display:none}#voice-box{margin-bottom:8px}
+#face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}#vid-tag{position:absolute;right:16px;bottom:14px;background:#10262bcc;color:#fff;border-radius:14px;padding:3px 12px;font-size:14px}@media(max-width:860px){#vid-tag{right:12px;bottom:auto;top:10px}}#vid{display:grid;gap:8px}#vid-msg:empty{display:none}</style></head><body><header><div><p>Interview mind map</p><nav class="nav" aria-label="Pages"><a href="../">Journey</a><a href="../map/">Map</a><a href="../blocks/">Blocks</a><a href="../questions/">Questions</a><a href="./" aria-current="page">Mock</a></nav></div></header>
 <div id="app">
 <div id="scene"><svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <rect x="-600" y="-400" width="1800" height="1100" fill="#0c4a56"/><path d="M-600 520h1800v180H-600z" fill="#083740"/>
@@ -59,7 +60,7 @@ header>div{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-
 <path id="mouth-s" d="M280 354q20 15 40 0" fill="none" stroke="#7a2f2a" stroke-width="5" stroke-linecap="round"/><g id="mouth-o"><ellipse cx="300" cy="358" rx="12" ry="12" fill="#7a2f2a"/><ellipse cx="300" cy="364" rx="7" ry="4" fill="#e8747c"/></g><path id="mouth-w" d="M279 354h42q-5 14-21 14t-21-14z" fill="#7a2f2a"/></g></g>
 <path d="M-600 586h1800v140H-600z" fill="#c98548"/><path d="M-600 586h1800v14H-600z" fill="#e0a566"/>
 <g transform="rotate(-5 300 620)"><rect x="236" y="604" width="128" height="76" rx="5" fill="#fffaf2"/><path d="M252 624h78M252 640h90M252 656h54" stroke="#b7c6c9" stroke-width="4" stroke-linecap="round"/></g><g id="pen"><path d="M352 652l46-54" stroke="#f2694b" stroke-width="9" stroke-linecap="round"/><path d="M352 652l7-8" stroke="#22303f" stroke-width="6" stroke-linecap="round"/><ellipse cx="398" cy="604" rx="26" ry="19" fill="#d59a6c"/><path d="M404 588q34-22 40 10l-6 28q-26 4-38-8z" fill="#22303f"/></g>
-<g><path d="M132 600h52l-6 48q-1 8-9 8h-22q-8 0-9-8z" fill="#ffc83d"/><path d="M184 612q22-2 19 15-3 14-23 13" fill="none" stroke="#ffc83d" stroke-width="7"/></g></svg><span id="state" role="status">Ready when you are</span></div>
+<g><path d="M132 600h52l-6 48q-1 8-9 8h-22q-8 0-9-8z" fill="#ffc83d"/><path d="M184 612q22-2 19 15-3 14-23 13" fill="none" stroke="#ffc83d" stroke-width="7"/></g></svg><video id="face" muted playsinline hidden aria-hidden="true"></video><span id="vid-tag" hidden>Practice video, AI voice</span><span id="state" role="status">Ready when you are</span></div>
 <main id="side">
 <section id="setup" style="display:grid;gap:17px"><div><h1>Mock interviewer</h1><p class="soft" style="margin-top:8px">It asks out loud, listens, and follows up on what you say. You get feedback at the end.</p></div>
 <fieldset><legend>What should it focus on?</legend><div class="pick" id="focus"></div></fieldset>
@@ -71,7 +72,7 @@ header>div{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-
 <div id="ai-off"><h3>One quick step first</h3><p>The interviewer needs an AI to think with. Google gives you one free.</p>
 <ol><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> and sign in.</li><li>Create an API key and copy it.</li><li>Paste it here. You only do this once.</li></ol>
 <form id="ai-form"><input id="ai-key" type="password" autocomplete="off" spellcheck="false" aria-label="Your API key" placeholder="Paste your key"><button class="btn go" id="ai-save">Save key</button></form><p id="ai-msg" role="status"></p>
-<p class="soft">The key is saved only in this browser, never on the website. On Google’s free plan, Google may use what you say to improve its products. A paid Claude API key works here too.</p></div></div></section>
+<p class="soft">The key is saved only in this browser, never on the website. On Google’s free plan, Google may use what you say to improve its products. A paid Claude API key works here too.</p></div></div><div id="vid"><span class="lab" style="margin:0">Interviewer video <span class="soft">(optional)</span></span><div class="row"><button class="btn" id="vid-pick">Choose a video</button><button class="btn" id="vid-drop" hidden>Use the drawing</button><input type="file" id="vid-file" accept="video/*" aria-label="Interviewer video" hidden></div><p class="soft" id="vid-msg" role="status"></p><p class="soft">Plays silently in place of the drawing. It stays in this browser and is never uploaded.</p></div></section>
 <section id="talk" hidden style="display:grid;gap:18px"><div class="row sp soft"><span id="count"></span><span class="row"><button class="btn" id="mute" aria-pressed="false">Mute voice</button><button class="btn" id="again">Repeat</button></span></div>
 <p id="q" aria-live="polite"></p><div><label class="lab" for="ans">Your answer</label><textarea id="ans" placeholder="Press Start answering and speak, or type here"></textarea><p id="live"></p></div>
 <div class="row"><button class="btn mic" id="mic">Start answering</button><button class="btn go" id="send">Send answer</button><button class="btn" id="end">End and get feedback</button></div></section>
@@ -158,6 +159,23 @@ window.SITE={
     if(!r.ok)throw await explain(r,isClaude(k)?'Claude':'Google')}
    catch(x){b.disabled=false;m.textContent=x.code==='key'?'That key wasn’t accepted. Copy the whole key and paste it again.':x.text||'I couldn’t check the key. Check your internet and try again.';return}
    try{localStorage.setItem(KEY,k)}catch{b.disabled=false;m.textContent='This browser won’t save the key. Try a normal window, not a private one.';return}location.reload()}}};
+// The visitor's own interviewer video. It is kept in this browser (IndexedDB) and never uploaded.
+// A name with "talk-8.5s" means: the first 8.5 seconds are talking, the rest is quiet listening.
+const idb=(mode,f)=>new Promise((ok,no)=>{const o=indexedDB.open('mock-interviewer',1);o.onupgradeneeded=()=>o.result.createObjectStore('v');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('v',mode),r=f(t.objectStore('v'));t.oncomplete=()=>{o.result.close();ok(r.result)};t.onerror=t.onabort=()=>{o.result.close();no(t.error)}}});
+const film=()=>{const v=$('face'),box=$('scene'),msg=$('vid-msg'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let talk=0,was='',src='';
+ const range=()=>!talk?[0,v.duration]:box.className==='speaking'?[0,talk]:[talk,v.duration];
+ const go=()=>{if(!still)v.play().catch(()=>{})};
+ const put=on=>{v.hidden=!on;box.querySelector('svg').style.display=on?'none':'';$('vid-tag').hidden=!on;$('vid-drop').hidden=!on;$('vid-pick').textContent=on?'Change video':'Choose a video'};
+ const show=(file,name)=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),m=/talk-(\d+(?:\.\d+)?)s/.exec(name);v.onloadeddata=()=>{if(src)URL.revokeObjectURL(src);src=u;talk=m&&+m[1]<v.duration-.3?+m[1]:0;v.loop=!talk;v.currentTime=range()[0];put(true);go();ok()};v.onerror=()=>{URL.revokeObjectURL(u);no()};v.src=u});
+ new MutationObserver(()=>{const k=box.className==='speaking';if(k===was)return;was=k;if(!v.hidden&&talk){v.currentTime=range()[0];go()}}).observe(box,{attributes:true,attributeFilter:['class']});
+ const tick=()=>{if(!v.hidden&&talk&&!v.seeking){const[a,b]=range();if(v.ended||v.currentTime>=b-.05||v.currentTime<a-.1){v.currentTime=a;go()}}requestAnimationFrame(tick)};tick();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!v.hidden)go()});
+ $('vid-pick').onclick=()=>$('vid-file').click();
+ $('vid-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const had=!v.hidden;try{await show(f,f.name)}catch{put(false);if(had)load();msg.textContent='This browser can’t play that file. Try an MP4.';return}
+  try{await idb('readwrite',s=>s.put({file:f,name:f.name},'face'));msg.textContent='Saved in this browser.'}catch{msg.textContent='It works for now, but this browser couldn’t save it for next time.'}};
+ $('vid-drop').onclick=async()=>{put(false);v.pause();msg.textContent='';try{await idb('readwrite',s=>s.delete('face'))}catch{}};
+ const load=async()=>{try{const x=await idb('readonly',s=>s.get('face'));if(x)await show(x.file,x.name)}catch{}};load()};
+film();
 window.claude={use:async n=>({sample:key?sample:null,tts,dictation:dic})[n]||null};
 const h=document.querySelector('header'),fit=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');fit();new ResizeObserver(fit).observe(h);
 })();
