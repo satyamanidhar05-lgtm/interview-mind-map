@@ -12,3 +12,7 @@ The Blocks page reads `blocks.md`. Edit that file on GitHub, commit, and the pag
 - `## Name` starts a block. `Toy:` picks its icon: telephone, popcorn, phone, camera, friends or bear. `Shows:` is the line on the front.
 - `### Title` starts a story, with lines such as `- Situation: ...`
 - Numbered lines become questions.
+
+## Mock interviewer
+
+`/mock/` is a talking mock interviewer. Each visitor pastes their own AI key (a free Gemini key, or a Claude API key). It is saved only in their browser. Never put a key in this repository, because everyone can read it.

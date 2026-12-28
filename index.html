@@ -151,7 +151,7 @@ dialog p{margin:6px 0 0;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><div><h1>Interview mind map</h1>
-<nav class="nav" aria-label="Pages"><button data-page="journey">Journey</button><button data-page="map">Map</button><button data-page="blocks">Blocks</button><button data-page="questions">Questions</button></nav>
+<nav class="nav" aria-label="Pages"><button data-page="journey">Journey</button><button data-page="map">Map</button><button data-page="blocks">Blocks</button><button data-page="questions">Questions</button><button data-mock>Mock</button></nav>
 </div></header>
 <div id="strip" aria-hidden="true"><p id="sp"></p></div>
 <div id="journey" hidden><div id="stage"><div id="cap" aria-live="polite"></div><nav id="stops" aria-label="Stops on the journey"></nav></div></div>
@@ -160,7 +160,7 @@ dialog p{margin:6px 0 0;color:var(--soft)}
 <main id="qmain" hidden><div id="qz"><nav id="ql" aria-label="All questions"></nav><section id="qc" aria-live="off"></section></div></main>
 <main id="bmain" hidden><h2 id="bh"></h2><p id="bp"></p><div id="bg"></div></main>
 <dialog id="bd" aria-labelledby="bdt"></dialog>
-<footer id="tools"><p id="keep">Edits are lost when you close or reload this page. Export to keep them.</p><div class="bar"><button class="btn" id="addq">Add question</button><button class="btn" id="adds">Add story</button><button class="btn" id="addm">Add feedback</button><button class="btn" id="undo" disabled>Undo</button><button class="btn" id="exp">Export</button></div></footer>
+<footer id="tools"><p id="keep">Edits are lost when you close or reload this page. Export to keep them.</p><div class="bar"><button class="btn hot" id="gomock" data-mock>Start mock interview</button><button class="btn" id="addq">Add question</button><button class="btn" id="adds">Add story</button><button class="btn" id="addm">Add feedback</button><button class="btn" id="undo" disabled>Undo</button><button class="btn" id="exp">Export</button></div></footer>
 <aside id="panel" hidden aria-label="Node details"></aside>
 <dialog id="dlg"><h2>Export the whole map</h2><p>Markdown text with every question, story, link and feedback point.</p><textarea id="out" readonly aria-label="Exported map"></textarea><div class="row"><button class="btn hot" id="cp">Copy all</button><button class="btn" id="dl" hidden>Download file</button><button class="btn" id="reset" hidden>Reset to the original</button><button class="btn" id="cl">Close</button></div></dialog>
 <div id="toast" role="status"></div>
@@ -1295,7 +1295,7 @@ const go=i=>{stop();cur=i;see='';drawQ();save();scrollTo(0,0);$('qt')?.focus({pr
 const step=d=>{const a=order(),n=a[a.findIndex(q=>q.id===cur)+d];if(n)go(n.id)};
 function show(p){stop();page=p;const q=p==='questions';if(q&&sel){sel=null;panel()}
  const j=p==='journey',k=p==='blocks';if((j||k)&&sel){sel=null;panel()}
- document.body.classList.toggle('jr',j);document.body.classList.toggle('bk',k);$('mmain').hidden=q||j||k;$('bmain').hidden=!k;$('qmain').hidden=!q;$('journey').hidden=!j;$('strip').hidden=j||k;$(j?'stage':'strip').prepend($('world'));scrollTo(0,0);for(const i of['addq','adds','addm'])$(i).hidden=q;
+ document.body.classList.toggle('jr',j);document.body.classList.toggle('bk',k);$('mmain').hidden=q||j||k;$('bmain').hidden=!k;$('qmain').hidden=!q;$('journey').hidden=!j;$('strip').hidden=j||k;$(j?'stage':'strip').prepend($('world'));scrollTo(0,0);for(const i of['addq','adds','addm'])$(i).hidden=q;if($('gomock'))$('gomock').hidden=!q;
  document.querySelectorAll('[data-page]').forEach(b=>b.dataset.page===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  q?drawQ():j||k?0:draw();setHead();paint()}
 // The illustrated journey: one 6000x700 drawing (Tuni, camera, wins, internship, Delhi), used wide as a strip and close up on the Journey page.
@@ -1507,6 +1507,7 @@ if(SAVE){$('keep').textContent='Edits are saved in this browser only. Export to 
  try{const v=JSON.parse(localStorage.getItem(KEY));if(v?.shown)shown=new Set(v.shown);prac=v?.prac||{};cur=v?.cur||null;if(v?.D?.questions){D=v.D;if(v.seed!==hash){oldSeed=v.seed;toast('There is a newer version of this map. Reset under Export loads it.')}}}catch{}
  addEventListener('pagehide',flush)}
 const pageOf=()=>location.hash==='#questions'||/\/questions\/?$/.test(location.pathname)?'questions':location.hash==='#map'||/\/map\/?$/.test(location.pathname)?'map':/\/blocks\/?$/.test(location.pathname)?'blocks':'journey';
+for(const b of document.querySelectorAll('[data-mock]'))b.onclick=()=>{location.href=BASE+'mock/'};
 const goPage=p=>{if(SAVE&&p!==page)history.pushState(null,'',BASE+(p==='journey'?'':p+'/'));show(p)};
 const start=d=>{if(d?.D?.questions){D=d.D;hist=d.hist||[];sel=d.sel;prac=d.prac||{};cur=d.cur;$('undo').disabled=!hist.length}draw();panel();const p0=pageOf();if(SAVE&&location.hash)history.replaceState(null,'',BASE+(p0==='journey'?'':p0+'/'));show(p0)};
 for(const e of['hashchange','popstate'])addEventListener(e,()=>{const p=pageOf(),b=history.state?.b;if(b===undefined||p!=='blocks')shutB();if(p!==page)show(p);if(p==='blocks'&&b!==undefined)openB(b)});

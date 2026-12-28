@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock interviewer</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d22);--ink:light-dark(#10262b,#e9f2f2);--soft:light-dark(#4b6268,#a5bcc0);--line:light-dark(#b9c9cc,#35525a);--wash:light-dark(#e6f1f1,#14323a);--sea:light-dark(#0c4a56,#7fd0d6);--on:light-dark(#fff,#0b1d22);--hot:light-dark(#c93a1b,#ff8a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4vw,50px)}h2{font-size:clamp(25px,2.6vw,34px)}h3{font-size:21px}p{margin:0}
+button,textarea,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:calc(100vh - var(--hh,0px));min-height:calc(100dvh - var(--hh,0px))}
+#scene{background:#0c4a56;position:sticky;top:var(--hh,0px);height:calc(100vh - var(--hh,0px));height:calc(100dvh - var(--hh,0px));overflow:hidden}
+#scene svg{width:100%;height:100%;display:block}
+#state{position:absolute;left:20px;top:18px;background:#fff;color:#10262b;border-radius:20px;padding:5px 14px;font-weight:600;font-size:15px}
+#side{padding:clamp(20px,3vh,48px) clamp(18px,4vw,60px) 28px;display:grid;align-content:center;gap:24px}
+fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:22px;font-weight:600;font-size:16px}
+.pick input:checked+span{background:var(--sea);border-color:var(--sea);color:var(--on)}.pick input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:13px 15px;font-size:17px;line-height:1.5;resize:vertical}
+#ans{min-height:170px}#role{min-height:52px}
+.btn{min-height:48px;padding:0 20px;border-radius:24px;border:1.5px solid var(--line);background:none;font-weight:600;cursor:pointer}
+.btn.go{background:var(--sea);border-color:var(--sea);color:var(--on)}.btn.mic{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#1d0d07);min-width:190px}
+.btn:disabled{opacity:.45;cursor:default}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.soft{color:var(--soft);font-size:15px}.err{background:light-dark(#fdebe5,#3a1c14);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#q{font:700 clamp(23px,2.5vw,33px)/1.2 "Familjen Grotesk",Figtree,sans-serif;text-wrap:pretty;min-height:2.4em}
+#live{color:var(--soft);min-height:1.5em}
+#rep{gap:22px;display:grid}.card{border-top:1.5px solid var(--line);padding-top:18px;display:grid;gap:9px}.card b{color:var(--sea)}.card blockquote{margin:0;background:var(--wash);border-radius:12px;padding:11px 15px;font-size:16px}
+.tag{display:inline-block;border-radius:14px;padding:2px 12px;font-weight:700;font-size:15px;background:var(--wash)}.next{background:var(--sea);color:var(--on);border-radius:16px;padding:18px 20px}
+#rep ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+#mouth-o,#mouth-w{display:none}.speaking #mouth-s{display:none}.speaking #mouth-o{display:block;animation:tk .34s infinite steps(1)}.speaking #mouth-w{display:block;animation:tk .34s -.17s infinite steps(1)}
+@keyframes tk{0%{opacity:1}50%{opacity:0}}
+#lids{opacity:0;animation:bl 4.6s infinite}@keyframes bl{0%,95%{opacity:0}96%,99%{opacity:1}}
+#head{transform-box:fill-box;transform-origin:50% 90%;transition:transform .5s}.listening #head{transform:rotate(4deg)}.thinking #head{transform:rotate(-4deg) translateY(2px)}
+#pen{transition:transform .5s}.listening #pen{animation:wr .7s infinite alternate}@keyframes wr{to{transform:translate(9px,-3px)}}
+@media(max-width:860px){#app{grid-template-columns:minmax(0,1fr);min-height:0}#scene{position:relative;top:0;height:34vh;min-height:230px}#scene svg{height:calc(100% + 90px)}#state{top:auto;bottom:12px;left:14px}#side{align-content:start;padding-top:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{scrollbar-gutter:stable}
+header{background:light-dark(#0c4a56,#0f3f49);color:#fff;padding:12px max(16px,2.5vw);position:sticky;top:0;z-index:6;font-size:16px}
+header>div{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}header p{font:700 26px/1.1 "Familjen Grotesk",Figtree,sans-serif}
+.nav{display:flex;background:#0003;border-radius:22px;padding:3px}.nav a{display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;min-height:42px;padding:0 18px;border-radius:20px;font-weight:600}.nav [aria-current]{background:#fff;color:#0c4a56}
+@media(max-width:640px){header{padding:12px 16px}}@media(max-width:480px){.nav{width:100%}.nav a{flex:1 1 auto;padding:0 6px;font-size:15px}header nav{flex-basis:100%}}
+#ai-off{background:var(--wash);border-radius:16px;padding:18px 20px;display:grid;gap:12px}#ai-off ol{margin:0;padding-inline-start:22px;display:grid;gap:6px}#ai a{color:var(--sea);font-weight:600}#ai-form{display:flex;flex-wrap:wrap;gap:10px}
+#ai input,#ai select{min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px}#ai input{flex:1 1 220px}#ai select{max-width:100%}#ai-on{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}#ai-msg:empty{display:none}
+#ai-drop{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;cursor:pointer;font-weight:600}#setup:has(#ai-off:not([hidden]))>div:first-child{order:-2}#setup:has(#ai-off:not([hidden]))>#ai{order:-1}#ai select{font:inherit}#cap:empty{display:none}#voice-box{margin-bottom:8px}</style></head><body><header><div><p>Interview mind map</p><nav class="nav" aria-label="Pages"><a href="../">Journey</a><a href="../map/">Map</a><a href="../blocks/">Blocks</a><a href="../questions/">Questions</a><a href="./" aria-current="page">Mock</a></nav></div></header>
+<div id="app">
+<div id="scene"><svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<rect x="-600" y="-400" width="1800" height="1100" fill="#0c4a56"/><path d="M-600 520h1800v180H-600z" fill="#083740"/>
+<g><rect x="60" y="150" width="170" height="220" rx="10" fill="#ffd9a0"/><path d="M60 300q50-46 92-14 36-30 78 2v72q0 10-10 10H70q-10 0-10-10z" fill="#3aa98a"/><circle cx="185" cy="212" r="25" fill="#fff3cf"/><path d="M145 150v220M60 258h170" stroke="#f4efe2" stroke-width="9"/><rect x="60" y="150" width="170" height="220" rx="10" fill="none" stroke="#f4efe2" stroke-width="12"/></g>
+<g><path d="M424 356h140" stroke="#c98548" stroke-width="12" stroke-linecap="round"/><path d="M438 350v-66h20v66zM462 350v-78h16v78zM482 350v-58h22v58z" fill="#f2694b"/><path d="M462 350v-78h16v78z" fill="#ffc83d"/><path d="M482 350v-58h22v58z" fill="#7b61d1"/><path d="M526 350l-5-26h28l-5 26z" fill="#fffaf2"/><path d="M535 326q-20-22-8-46 14 18 8 46zM535 326q18-14 27-34-26 4-27 34z" fill="#4fae63"/></g>
+<g><path d="M176 590q-6-150 78-168h92q84 18 78 168z" fill="#22303f"/><path d="M262 420h76l-38 92z" fill="#fffaf2"/><path d="M262 420l-22 10 34 78 26 4zM338 420l22 10-34 78-26 4z" fill="#2f4256"/><path d="M294 446h12l9 62-15 18-15-18z" fill="#e2445a"/><path d="M274 372h52v46q-26 26-52 0z" fill="#b97a50"/>
+<g id="head"><path d="M224 300q-14-112 76-114 92 0 78 114-4 20-14 30H238q-10-10-14-30z" fill="#2b2230"/><path d="M236 292q0-66 64-66t64 66q0 106-64 106t-64-106z" fill="#d59a6c"/><ellipse cx="234" cy="306" rx="11" ry="16" fill="#c78a5d"/><ellipse cx="366" cy="306" rx="11" ry="16" fill="#c78a5d"/><path d="M234 290q-8-82 66-84 74 2 66 80-46 0-70-30-18 28-62 34z" fill="#2b2230"/>
+<path d="M258 282q14-9 27-2M315 280q14-7 27 2" fill="none" stroke="#2b2230" stroke-width="6" stroke-linecap="round"/><circle cx="272" cy="304" r="7" fill="#2b2230"/><circle cx="328" cy="304" r="7" fill="#2b2230"/><circle cx="274.500" cy="301" r="2.300" fill="#fff"/><circle cx="330.500" cy="301" r="2.300" fill="#fff"/><g id="lids"><path d="M260 294h24v18h-24zM316 294h24v18h-24z" fill="#d59a6c"/><path d="M263 306h18M319 306h18" stroke="#2b2230" stroke-width="4" stroke-linecap="round"/></g>
+<g fill="none" stroke="#fffaf2" stroke-width="4"><rect x="250" y="288" width="42" height="33" rx="13"/><rect x="308" y="288" width="42" height="33" rx="13"/><path d="M292 300h16"/></g><path d="M300 312q-9 22 3 23" fill="none" stroke="#a96f45" stroke-width="4" stroke-linecap="round"/>
+<path id="mouth-s" d="M280 354q20 15 40 0" fill="none" stroke="#7a2f2a" stroke-width="5" stroke-linecap="round"/><g id="mouth-o"><ellipse cx="300" cy="358" rx="12" ry="12" fill="#7a2f2a"/><ellipse cx="300" cy="364" rx="7" ry="4" fill="#e8747c"/></g><path id="mouth-w" d="M279 354h42q-5 14-21 14t-21-14z" fill="#7a2f2a"/></g></g>
+<path d="M-600 586h1800v140H-600z" fill="#c98548"/><path d="M-600 586h1800v14H-600z" fill="#e0a566"/>
+<g transform="rotate(-5 300 620)"><rect x="236" y="604" width="128" height="76" rx="5" fill="#fffaf2"/><path d="M252 624h78M252 640h90M252 656h54" stroke="#b7c6c9" stroke-width="4" stroke-linecap="round"/></g><g id="pen"><path d="M352 652l46-54" stroke="#f2694b" stroke-width="9" stroke-linecap="round"/><path d="M352 652l7-8" stroke="#22303f" stroke-width="6" stroke-linecap="round"/><ellipse cx="398" cy="604" rx="26" ry="19" fill="#d59a6c"/><path d="M404 588q34-22 40 10l-6 28q-26 4-38-8z" fill="#22303f"/></g>
+<g><path d="M132 600h52l-6 48q-1 8-9 8h-22q-8 0-9-8z" fill="#ffc83d"/><path d="M184 612q22-2 19 15-3 14-23 13" fill="none" stroke="#ffc83d" stroke-width="7"/></g></svg><span id="state" role="status">Ready when you are</span></div>
+<main id="side">
+<section id="setup" style="display:grid;gap:17px"><div><h1>Mock interviewer</h1><p class="soft" style="margin-top:8px">It asks out loud, listens, and follows up on what you say. You get feedback at the end.</p></div>
+<fieldset><legend>What should it focus on?</legend><div class="pick" id="focus"></div></fieldset>
+<fieldset><legend>How long?</legend><div class="pick" id="len"></div></fieldset>
+<fieldset><legend>What kind of interviewer?</legend><div class="pick" id="mood"></div></fieldset>
+<div><label class="lab" for="role">Role or company <span class="soft">(optional)</span></label><textarea id="role" rows="1" placeholder="For example, Area Sales Manager"></textarea></div>
+<div class="row"><button class="btn go" id="start">Start interview</button><button class="btn" id="resume" hidden>Continue my last one</button></div><p class="soft" id="cap"></p><div id="ai"><div id="voice-box" hidden><label class="lab" for="voice">Voice</label><select id="voice"></select></div>
+<div id="ai-on" class="soft" hidden><span id="ai-who"></span><button id="ai-drop">Remove key</button></div>
+<div id="ai-off"><h3>One quick step first</h3><p>The interviewer needs an AI to think with. Google gives you one free.</p>
+<ol><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> and sign in.</li><li>Create an API key and copy it.</li><li>Paste it here. You only do this once.</li></ol>
+<form id="ai-form"><input id="ai-key" type="password" autocomplete="off" spellcheck="false" aria-label="Your API key" placeholder="Paste your key"><button class="btn go" id="ai-save">Save key</button></form><p id="ai-msg" role="status"></p>
+<p class="soft">The key is saved only in this browser, never on the website. On Google’s free plan, Google may use what you say to improve its products. A paid Claude API key works here too.</p></div></div></section>
+<section id="talk" hidden style="display:grid;gap:18px"><div class="row sp soft"><span id="count"></span><span class="row"><button class="btn" id="mute" aria-pressed="false">Mute voice</button><button class="btn" id="again">Repeat</button></span></div>
+<p id="q" aria-live="polite"></p><div><label class="lab" for="ans">Your answer</label><textarea id="ans" placeholder="Press Start answering and speak, or type here"></textarea><p id="live"></p></div>
+<div class="row"><button class="btn mic" id="mic">Start answering</button><button class="btn go" id="send">Send answer</button><button class="btn" id="end">End and get feedback</button></div></section>
+<div class="err" id="err" hidden><span id="errt"></span><button class="btn" id="retry">Try again</button></div>
+<section id="rep" hidden></section>
+</main></div>
+<script id="ctx" type="application/json">{"blocks":[{"t":"Customer success"},{"t":"PVR INOX live project"},{"t":"Creator work and Vivo"},{"t":"Photography and solo travel"},{"t":"The Iris Club"}],"md":["## Customer success\n\nShows: Handling customers, volume and pressure\n\nOne year full time at Analytics Vidhya, July 2023 to July 2024. 1,500+ users onboarded, 1,200+ queries resolved, and 1,500+ mentorship sessions managed.\n\n### The sessions that ran over\n- Situation: I managed records for 1,500+ mentorship sessions and checked recordings for quality.\n- Task: I had to make sure the sessions met our standard.\n- Action: I noticed that sessions kept running past their time limit. I shared the pattern with my team lead first. Then I emailed the manager with proof and data, so it wasn’t just my opinion.\n- Result: The company brought in AI to monitor and summarise sessions.\n\n### An introvert in customer success\n- Situation: Many international learners had gone inactive.\n- Task: I had to bring them back and resolve their queries across time zones.\n- Action: I didn’t jump straight to the point. I noticed how each person responded, asked about their situation, and kept checking on their progress. They knew I’d be there if something came up.\n- Result: Customer engagement improved by 30%.\n\n### Alone on the night shift\n- Situation: I was alone on a night shift when a customer who couldn’t access their course called for a refund.\n- Task: I had to help them with nobody there to approve anything.\n- Action: I wasn’t supposed to assign mentoring directly. I took the initiative, coordinated the timings and got a session held.\n- Result: The customer thanked me.\n\n### The five-minute delay\n- Situation: My onboarding calls were back to back, and one stretched.\n- Task: I had to give a customer who had paid one lakh rupees a good first experience.\n- Action: I joined five minutes late and started without saying sorry. He pointed it out and dropped off. I assumed I could get back to him later.\n- Result: He escalated to my manager and asked for a refund.\n\n### Full-time work and a degree together\n- Situation: I worked full time during my BBA.\n- Task: I had to keep up with work, assessments and exams.\n- Action: I used time blocking to give each its own slot.\n- Result: I finished the year and my BBA, with a 7.93 CGPA.\n\n### Tough follow-ups\n1. How was the 30% measured? From what, to what, over how long, and how much of it was you?\n2. Why do people pay one lakh rupees for a course and then stop using it?\n3. What does one refund cost the company, compared with keeping the customer?\n4. You broke a rule on the night shift. What if ten interns did that?\n5. Why does it matter if a session runs over? Isn’t extra time good for the learner?\n6. If AI can monitor the sessions, what is left for a customer success person to do?\n7. If users doubled and the team didn’t grow, what would you change first?","## PVR INOX live project\n\nShows: Learning from failure and working on a real business\n\nMy live project at Altera, which began in December 2026. I’m helping PVR INOX build their merchandise business.\n\n### Third time to PVR\n- Situation: I cleared the required exams twice and still didn’t get a project.\n- Task: I had to work out what I was doing wrong before the third attempt.\n- Action: The first time, I had used AI assistance to make my presentation. The second time, I put in many ideas to stand out. For the third, I was home for the holidays and short on time. I still did it all myself, and I prioritised one idea that fitted the situation.\n- Result: I got the PVR INOX live project.\n\n### Tough follow-ups\n1. People go to a cinema for the film. Why would they buy a T-shirt there?\n2. Has PVR INOX sold merchandise before? What happened, and what is different now?\n3. Would you sell licensed film merchandise or PVR INOX’s own designs? Why?\n4. Who carries the loss if a film flops and the stock doesn’t sell?\n5. Why would a customer buy from you and not from an online store?\n6. Which cinemas would you pilot in, and what number would make you stop?\n7. What was wrong with using AI for your first presentation? Don’t you use it now?","## Creator work and Vivo\n\nShows: Building an audience and working with brands\n\n15K+ followers, 1M+ average monthly reach, and work with Vivo, Nothing Mobile, The Hosteller and Trip My Soul.\n\n### The creator brands listened to\n- Situation: I started building a personal photography brand on Instagram in July 2023, alongside work and studies.\n- Action: I tracked impressions, shareability and click-through rates, and changed my content based on them. In the Vivo X Elite Club, I tested the X100 and X200 Pro. I passed audience questions and feedback to the product leads.\n- Result: I reached 15K+ followers and 1M+ average monthly reach.\n\n### Tough follow-ups\n1. What did a brand get for working with you? Sales, reach or only nice photos?\n2. How did you price a post? How did you reach that number?\n3. 15K followers is small. Why would Vivo choose you over someone with 500K?\n4. Which post did best, and why? Which one failed?\n5. What did you change because of the data? Give me one example.\n6. What is wrong with the X200 Pro camera?\n7. Would you tell your followers if a brand’s product was bad?","## Photography and solo travel\n\nShows: Keeping going, and connecting with strangers\n\nA National Geographic feature, a contest I came back to win, and a week alone on the road.\n\n### National Geographic and my parents\n- Situation: I come from a tier-three city, and my parents thought photography was a waste of money.\n- Task: I had to show them I was serious.\n- Action: I proved my skills before asking for a camera. When I missed a shot, I relearned, practised and tried again.\n- Result: In 2021 National Geographic featured one of my photos on social media, chosen from 114,000+ entries. I was the first from my district.\n\n### Lost the contest, came back and won\n- Situation: I waited a whole night for one photo, got scolded by my dad, and lost.\n- Task: I had to decide whether to try again.\n- Action: I cried, then entered again the next year.\n- Result: I won.\n\n### Seven days alone in Tamil Nadu\n- Situation: Before Altera, I had only travelled solo inside Andhra Pradesh.\n- Task: I challenged myself to a week alone in a state where I didn’t know the language.\n- Action: I went from place to place along the coast, connecting with locals and learning their stories.\n- Result: I covered several places in seven days.\n\n### Tough follow-ups\n1. What makes a photo good? Show me with one of yours.\n2. Phone cameras and AI can make great images now. Is photography still a skill?\n3. Whose work do you follow, and what have you learned from them?\n4. When did you last go out and shoot? What did you get?\n5. Do you ask people before photographing them?\n6. How is a week of travel useful to me in a sales or marketing job?\n7. If you love this so much, why not do it full time?","## The Iris Club\n\nShows: Building Altera’s brand through real student life\n\nI’m one of 6 founding members of the Iris Club, our content club at Altera.\n\n### Starting the Iris Club\n- Situation: I was one of 6 founding members chosen to build Altera’s brand through real student life.\n- Task: We work on digital storytelling and social media content.\n\n### Tough follow-ups\n1. What did you do that the other five founding members didn’t?\n2. Who is the club’s content for, and how do you know it works?"],"questions":[["Introduction","Tell me about yourself"],["Strengths and weaknesses","What are your strengths?"],["Teamwork and ownership","Give me an example of taking accountability and driving something"],["Teamwork and ownership","How do you handle multiple projects and priorities at once?"],["Strengths and weaknesses","What do you struggle with, and what are you doing about it?"],["Strengths and weaknesses","Tell me about another weakness"],["Strengths and weaknesses","What disrupts you or throws you off?"],["Introduction","Who is Satya, in one sentence?"],["Failure","Tell me about a failure and what you learned"],["Failure","Do you have another failure story?"],["Failure","One more failure story, if they keep pushing"],["Achievement and values","What are you most proud of?"],["Achievement and values","What are your non-negotiable values?"],["Introduction","What’s not on your CV?"],["Motivation","How has Altera shaped you?"],["Motivation","Why Altera and not another business school?"],["Motivation","This job leaves little time for photography. Will you still be happy?"],["For role interviews later","Tell me about pitching an idea to senior management"],["For role interviews later","How do you build relationships with customers?"],["For role interviews later","How do you use numbers to make a decision?"],["For role interviews later","Tell me about yourself (sales version)"],["Family and personal","How has your upbringing shaped you?"],["Family and personal","Tell me about a disagreement with someone close to you"],["Family and personal","What would you do differently if you went back to college?"]],"mentor":["4 out of 10: good points, weak delivery: You rated yourself five to six. He gave four, which he called a little generous, purely for structure and articulation. He said your points are good and more practice will do a lot.","Open with travel photography: Make them curious in the first line. Your new draft opens on who you are and brings photography in later, so ask him if that’s hook enough. Name, college and CGPA first is a bland way to start.","Add your family background and a stronger ending: Personal background was entirely missing from your introduction, and the ending didn’t leave him excited.","Paint a picture: Don’t just name a strength. Describe the hours or days of waiting for one shot.","Use work examples, not group projects: College deadlines push everyone, so they don’t prove accountability. Pick something from your internship.","Fix perfectionism by shipping at 90%: Prioritise, set an acceptable standard, and send it once it’s met. Setting calendar limits isn’t the right answer.","Show that you thrive at a fast pace: Admitting that pace threatens you can make them doubt your fit. Link it to planning time, then prove you’ve adapted.","Tighten the failure story and keep a backup: Lead with the headline, not the full narration. One story might not be enough. You now have three: PVR INOX, the five-minute delay and the contest.","Give National Geographic its full weight: Tier-three city and expectations first, then passion, then recognition. He called it an award, so correct that gently: it was a social media feature, and you were the first from your district.","Bring in photography freely, but put the job first: Mentioning it several times isn’t an issue. Never say you’d leave everything if you can’t do photography.","Add keep-learning and more Altera takeaways: You left the keep-learning mindset out of your values. Add one or two more points on what Altera gave you.","Keep what already works: Learning from the process, showing up, and choosing Altera for the transformation of yourself. He would not change these.","Cut the fillers and say “deadline”: You noticed the filler words yourself. He corrected “borderline” to “deadline”.","My rule: answer the four real questions: Skill: can you do that job? Fit: will you fit there? Want: do you actually want this role? Memory: will they remember you after 20 candidates? For a mentor session, memory matters most. Cross out anything everyone in the room could say.","My rule: build the bridge: What I did, what it taught me, why it matters here. Use all three steps, or the photography story stays a hobby.","My rule: match the hook to the role: Sales and marketing: travel photographer. Customer relationships: one-year internship. Digital: Instagram channel. Research: 150+ consumer interviews. Brand: content that connects with people, not just eyeballs."]}</script>
+<script>// Website only: gives the interviewer page the same three helpers it has inside Claude,
+// using the visitor's own AI key (kept in this browser) and the browser's own voice and microphone.
+(()=>{
+const KEY='mock-ai-key',$=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const load=()=>{try{return localStorage.getItem(KEY)||''}catch{return ''}};
+let key=load();const isClaude=k=>/^sk-ant-/.test(k);
+const oops=(text,code)=>Object.assign(new Error(text),{text,code});
+const BUSY='The free limit is used up for now. Wait a minute and try again. If it keeps happening, it resets tomorrow.';
+const explain=async(r,who)=>{let m='';try{m=(await r.json())?.error?.message||''}catch{}
+ if(r.status===401||r.status===403||/api key/i.test(m))return oops(`${who} didn’t accept your key. Remove it on the start screen and add it again.`,'key');
+ if(r.status===429)return oops(who==='Google'?BUSY:'Your Claude account has reached its limit for now. Wait a little, then try again.','rate_limited');
+ if(/credit balance/i.test(m))return oops('Your Claude API account has no credit left.','key');
+ return oops(`${who} had a problem (${r.status}). Your answers are safe. Try again.`,r.status>=500?'down':r.status===404?'gone':'')};
+const post=async(url,headers,body,who)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),90000);let r;
+ try{r=await fetch(url,{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify(body),signal:c.signal})}catch{clearTimeout(t);throw oops('No connection to the AI. Check your internet and try again.')}
+ if(!r.ok){clearTimeout(t);throw await explain(r,who)}return{r,done:()=>clearTimeout(t)}};
+// server-sent events: calls each(json) for every data line
+const read=async({r,done},each)=>{const rd=r.body.getReader(),d=new TextDecoder();let b='';const line=l=>{if(l.startsWith('data:')){const x=l.slice(5).trim();if(x&&x!=='[DONE]')each(JSON.parse(x))}};
+ try{for(;;){const{value,done:end}=await rd.read();b+=d.decode(value||new Uint8Array(),{stream:!end});const a=b.split(/\r?\n/);b=a.pop();a.forEach(line);if(end){line(b);break}}}catch(e){throw e.text?e:oops('The connection dropped. Try again.')}finally{done()}};
+
+const GEMINI=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite'];
+async function gemini(msgs,json,onText){let last;
+ for(const m of GEMINI){try{let text='',stop='';
+  const level=json?'medium':'low';
+  await read(await post(`https://generativelanguage.googleapis.com/v1beta/models/${m}:streamGenerateContent?alt=sse`,{'x-goog-api-key':key},{contents:msgs.map(x=>({role:x.role==='assistant'?'model':'user',parts:[{text:x.content}]})),generationConfig:{thinkingConfig:{thinkingLevel:level},...(json&&{responseMimeType:'application/json'})}},'Google'),j=>{
+   const c=j.candidates?.[0];for(const p of c?.content?.parts||[])if(p.text&&!p.thought){text+=p.text;onText?.({text,delta:p.text})}stop=c?.finishReason||stop||(j.promptFeedback?.blockReason?'SAFETY':'')});
+  if(!text.trim())throw oops('The AI sent back an empty reply. Try again.','down');if(stop&&stop!=='STOP')throw oops('The AI’s reply was cut short. Try again.');return text}
+  catch(e){last=e;if(!['rate_limited','gone','down'].includes(e.code))throw e}}
+ throw last}
+const CH=k=>({'x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'});
+const str={type:'string'},SHAPE={type:'object',additionalProperties:false,required:['overall','answers','next'],properties:{overall:str,next:str,answers:{type:'array',items:{type:'object',additionalProperties:false,required:['verdict','quote','worked','fix'],properties:{verdict:{type:'string',enum:['Strong','Nearly there','Needs work']},quote:str,worked:str,fix:str}}}}};
+async function claude(msgs,json,onText){let text='',stop='';
+ await read(await post('https://api.anthropic.com/v1/messages',{...CH(key),'anthropic-beta':'server-side-fallback-2026-07-01'},{model:'claude-opus-5-6',max_tokens:16000,stream:true,fallbacks:'default',messages:msgs,output_config:{effort:json?'medium':'low',...(json&&{format:{type:'json_schema',schema:SHAPE}})}},'Claude'),j=>{
+  if(j.type==='content_block_delta'&&j.delta.type==='text_delta'){text+=j.delta.text;onText?.({text,delta:j.delta.text})}else if(j.type==='message_delta')stop=j.delta.stop_reason||stop;else if(j.type==='error')throw oops('Claude had a problem. Try again.')});
+ if(stop!=='end_turn'||!text.trim())throw oops('Claude couldn’t finish that reply. Try again.');return text}
+const run=(m,json,onText)=>(isClaude(key)?claude:gemini)(typeof m==='string'?[{role:'user',content:m}]:m,json,onText);
+const sample=async(m,o={})=>({text:await run(m,false,o.onText)});
+sample.json=async p=>{const t=await run(p,true);try{return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch{throw oops('The feedback came back garbled. Try again.')}};
+
+// voice
+const syn=window.speechSynthesis,VK='mock-voice';let cut=null,picked='';try{picked=localStorage.getItem(VK)||''}catch{}
+const score=v=>(/natural|neural|online|premium|enhanced/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/en[-_]IN/i.test(v.lang)?3:/en[-_]GB/i.test(v.lang)?1:0);
+const voices=()=>syn?syn.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>score(b)-score(a)):[];
+const voice=()=>{const a=voices();return a.find(v=>v.voiceURI===picked)||a[0]};
+const tts=syn&&window.SpeechSynthesisUtterance?{async speak(text){tts.stop();let live=true;const stop=new Promise(r=>cut=()=>{live=false;r()});
+  // one sentence at a time, since some browsers cut off long speech
+  for(const s of text.match(/[^.?!]+[.?!]*["'”’]*\s*/g)||[text]){if(!live)return;if(!s.trim())continue;const u=tts.now=new SpeechSynthesisUtterance(s.trim()),v=voice();if(v)u.voice=v;u.lang=v?.lang||'en-IN';u.rate=.98;
+   await Promise.race([stop,wait(4000+s.length*140),new Promise(r=>{u.onend=u.onerror=r;syn.speak(u)})])}},
+ stop(){cut?.();cut=null;syn.cancel()}}:null;
+addEventListener('pagehide',()=>syn?.cancel());
+
+// microphone
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,phone=/Android/i.test(navigator.userAgent);let P=()=>{},F=()=>{},T=()=>{};
+const dic=SR?(()=>{let rec=null,want=false,pend='',ended=null;
+ const flush=()=>{if(pend.trim())F({text:pend});pend=''};
+ const open=(ok,no)=>{const r=rec=new SR();r.lang='en-IN';r.interimResults=true;r.continuous=!phone;let dead=false,got=false;
+  r.onstart=()=>{got=true;ok?.()};
+  r.onresult=e=>{let now='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){pend='';if(x[0].transcript.trim())F({text:x[0].transcript})}else now+=x[0].transcript}pend=now;P({text:now})};
+  r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;dead=true;want=false;const off=/not-allowed|service-not-allowed/.test(e.error);const x=oops(off?'The microphone is blocked. Allow it from the icon beside the address, then press the button again. You can also type.':e.error==='audio-capture'?'No microphone was found. You can type your answers.':'The browser couldn’t turn your speech into text. Press the button to try again, or type.');got&&!off?0:no?.(x);note(x.text)};
+  r.onend=()=>{flush();if(want&&!dead){setTimeout(()=>{if(want)try{open()}catch{want=false;T({state:'idle'})}},120);return}rec=null;T({state:'idle'});ended?.();ended=null};
+  r.start()};
+ const note=t=>setTimeout(()=>{$('live').textContent=t},0);
+ return{start:()=>new Promise((ok,no)=>{pend='';want=true;try{open(ok,no)}catch{want=false;no(oops('The microphone didn’t start.'))}}),
+  stop(){want=false;if(!rec)return Promise.resolve();return Promise.race([new Promise(r=>{ended=r;try{rec.stop()}catch{r()}}),wait(2500)]).then(flush)},
+  onPartial(f){P=f},onFinal(f){F=f},onState(f){T=f}}})():null;
+
+window.SITE={
+ async blocks(){const r=await fetch(new URL('../blocks.md',location.href),{cache:'no-cache'});if(!r.ok)throw 0;return r.text()},
+ ready(){const box=$('ai'),on=!!key;$('ai-on').hidden=!on;$('ai-off').hidden=on;$('start').hidden=!on;$('ai-who').textContent=isClaude(key)?'Connected to Claude with your key.':'Connected to Gemini with your key.';
+  const v=$('voice'),fill=()=>{const a=voices();$('voice-box').hidden=!on||a.length<2;v.textContent='';for(const x of a){const o=new Option(x.name.replace(/^Microsoft |\s*\(.*?\)$|\s*-\s*English.*$/g,'')+' ('+x.lang.replace('_','-')+')',x.voiceURI);v.append(o)}if(voice())v.value=voice().voiceURI};
+  if(syn){fill();syn.onvoiceschanged=fill;v.onchange=()=>{picked=v.value;try{localStorage.setItem(VK,picked)}catch{}tts.speak('Hello, shall we begin?')}}
+  $('start').addEventListener('click',()=>{if(tts)syn.speak(new SpeechSynthesisUtterance(' '))},true); // phones only allow speech that begins with a tap
+  $('ai-drop').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}location.reload()};
+  $('ai-form').onsubmit=async e=>{e.preventDefault();const k=$('ai-key').value.trim().replace(/^["']|["']$/g,''),m=$('ai-msg'),b=$('ai-save');if(!k){m.textContent='Paste your key first.';return}
+   b.disabled=true;m.textContent='Checking your key…';
+   try{const r=isClaude(k)?await fetch('https://api.anthropic.com/v1/models?limit=1',{headers:CH(k)}):await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:{'x-goog-api-key':k}});
+    if(!r.ok)throw await explain(r,isClaude(k)?'Claude':'Google')}
+   catch(x){b.disabled=false;m.textContent=x.code==='key'?'That key wasn’t accepted. Copy the whole key and paste it again.':x.text||'I couldn’t check the key. Check your internet and try again.';return}
+   try{localStorage.setItem(KEY,k)}catch{b.disabled=false;m.textContent='This browser won’t save the key. Try a normal window, not a private one.';return}location.reload()}}};
+window.claude={use:async n=>({sample:key?sample:null,tts,dictation:dic})[n]||null};
+const h=document.querySelector('header'),fit=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');fit();new ResizeObserver(fit).observe(h);
+})();
+</script><script>{
+const $=i=>document.getElementById(i),C=JSON.parse($('ctx').textContent),KEY='mock-interviewer';
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const FOCUS=()=>['Full mix','Introduction',...C.blocks.map(b=>b.t),'Weaknesses and failures'],LEN=[['4','Short, 4 answers'],['7','Medium, 7 answers'],['10','Long, 10 answers']],MOOD=['Friendly','Tough'];
+const radios=(id,a)=>{$(id).innerHTML='';a.forEach((o,i)=>{const[v,t]=Array.isArray(o)?o:[o,o],l=el('label'),n=el('input');n.type='radio';n.name=id;n.value=v;n.id=id+i;n.checked=!i;l.append(n,el('span',t));$(id).append(l)})};
+radios('focus',FOCUS());radios('len',LEN);radios('mood',MOOD);
+const val=n=>document.querySelector(`[name=${n}]:checked`).value;
+// turns: [{q, a, s}] where s is seconds spoken
+let S=null,sample=null,tts=null,dic=null,ready=false,listening=false,muted=false,busy=false,t0=0,spoke=0,retry=null,speakId=0;
+const keep=()=>{if(S)S.draft=$('ans').value;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const LOOK={idle:'Ready when you are',thinking:'Thinking',speaking:'Speaking',listening:'Listening',done:'Interview finished'};
+const look=s=>{$('scene').className=s;$('state').textContent=LOOK[s]};
+const fail=(m,f)=>{$('errt').textContent=m;$('err').hidden=false;retry=f};
+const why=e=>e?.text||(e?.code==='rate_limited'?'Claude is busy or you have reached a usage limit. Wait a little, then try again.':e?.code==='not_granted'?'This page needs your permission to ask Claude. Reload it and allow that when asked.':'That didn’t go through. Your answers are safe.');
+function rules(){const f=S.focus,b=C.blocks.find(x=>x.t===f);
+ return `You are interviewing Manidhar, an MBA student at Altera Institute, in a spoken mock behavioural interview. You are a ${S.mood==='Tough'?'tough, sceptical but fair interviewer who pushes on vague claims':'warm, curious interviewer who still wants specifics'}.
+Focus: ${f==='Full mix'?'a mix across all the topics below':f}. ${S.role?`Role or company given by the candidate: """${S.role}"""`:'No particular role: keep it behavioural.'}
+
+How to speak: plain spoken English, one question at a time, under 45 words, no lists, no markdown, no stage directions. React briefly to what was actually said before asking.
+How to choose the next question: if the last answer was vague, skipped the result, or raised something interesting, follow up on it using their own words. After at most two follow-ups on one topic, move to a new one. Never repeat a question. Do not coach, praise at length, or give feedback during the interview.
+Limits: the facts in the background are true and already verified, so ask how and why, not whether they really happened. Never invent facts about the candidate or claim outside facts about a company. The National Geographic feature was a social media feature, not an award. Answers come from speech recognition, so ignore odd spellings and misheard names.
+
+BACKGROUND (only you can see it. Ask about it, don't recite it)
+${b?C.md[C.blocks.indexOf(b)]:C.md.join('\n\n')}
+
+QUESTIONS OFTEN ASKED
+${C.questions.filter(q=>f==='Full mix'||b||(f==='Introduction'?/^(Introduction|Family)/:/^(Strengths|Failure)/).test(q[0])).map(q=>'- '+q[1]).join('\n')}`}
+const chat=()=>{const m=[{role:'user',content:rules()+`\n\nBegin now: greet Manidhar in one short sentence and ask your first question. The interview has ${S.n} answers in total.`}];
+ S.turns.forEach((t,i)=>{m.push({role:'assistant',content:t.q});if(t.a!=null){const k=i+1;m.push({role:'user',content:`${t.a}\n\n[Interview note, not spoken: that was answer ${k} of ${S.n}. ${k>=S.n?'The interview is over. Thank them in one sentence and ask nothing.':'Ask the next question.'}]`})}});return m};
+async function say(text){const id=++speakId;if(!tts||muted){look('idle');return}look('speaking');try{await tts.speak(text,{language:'en'})}catch(e){if(e?.code==='not_granted'){tts=null;$('mute').hidden=$('again').hidden=true}}if(id===speakId&&!listening&&!busy)look(S?.done?'done':'idle')}
+const hush=()=>{speakId++;try{Promise.resolve(tts?.stop()).catch(()=>{})}catch{}};
+function screen(){const on=S&&!S.done;$('setup').hidden=!!S;$('setup').style.display=S?'none':'grid';$('talk').hidden=!on;$('talk').style.display=on?'grid':'none';$('rep').hidden=!S?.done;
+ if(on){const k=S.turns.length;$('count').textContent=`Question ${Math.max(1,k)} of ${S.n}`;$('q').textContent=S.turns[k-1]?.a==null?S.turns[k-1]?.q||'':'';}
+ lock()}
+const lock=()=>{const open=S&&!S.done&&S.turns.at(-1)&&S.turns.at(-1).a==null;$('mic').hidden=!dic;$('mic').disabled=busy||!open;$('mic').textContent=listening?'Stop':$('ans').value.trim()?'Keep talking':'Start answering';$('send').disabled=busy||!open||!$('ans').value.trim();$('end').disabled=busy;$('end').textContent=S?.turns.some(t=>t.a)||$('ans').value.trim()?'End and get feedback':'Leave';$('again').disabled=busy||!open;$('mute').hidden=$('again').hidden=!tts};
+async function ask(){$('err').hidden=true;busy=true;look('thinking');screen();const cur=S;
+ try{const r=await sample(chat(),{modelTier:'default',cache:false,onText:({text})=>{if(S===cur)$('q').textContent=text}});if(S!==cur)return;const q=r.text.trim();if(!q)throw 0;S.turns.push({q,a:null,s:0});busy=false;spoke=0;$('ans').value='';keep();screen();say(q)}
+ catch(e){if(S!==cur)return;busy=false;look('idle');screen();fail(why(e),ask)}}
+async function sendA(){if(busy||!$('ans').value.trim())return;busy=true;lock();await stopMic();const t=S.turns.at(-1);t.a=$('ans').value.trim();t.s=Math.round(spoke);$('ans').value='';keep();hush();
+ if(S.turns.length>=S.n)return review();ask()}
+async function stopMic(){if(!listening)return;try{await dic.stop()}catch{}if(listening)idle()}
+function idle(){if(!listening)return;listening=false;spoke+=(performance.now()-t0)/1000;$('live').textContent='';if(!busy)look('idle');keep();lock()}
+$('mic').onclick=()=>{if(listening)return void stopMic();hush();const p=dic.start();listening=true;t0=performance.now();look('listening');lock();
+ p.catch(e=>{listening=false;look('idle');if(e?.code==='not_granted'){dic=null;$('live').textContent='The microphone is off for this page. You can type your answers.'}else $('live').textContent='The microphone didn’t start. Press the button to try again, or type.';lock()})};
+$('ans').oninput=()=>{lock();keep()};$('send').onclick=sendA;
+$('again').onclick=()=>{hush();say(S.turns.at(-1).q)};
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Unmute voice':'Mute voice';$('mute').setAttribute('aria-pressed',muted);if(muted){hush();if(!listening&&!busy)look('idle')}};
+$('end').onclick=async()=>{busy=true;lock();await stopMic();hush();const t=S.turns.at(-1);if(t.a==null){if($('ans').value.trim()){t.a=$('ans').value.trim();t.s=Math.round(spoke)}else S.turns.pop()}$('ans').value='';if(!S.turns.length){S=null;busy=false;keep();$('resume').hidden=true;look('idle');return screen()}keep();review()};
+async function review(){$('err').hidden=true;busy=true;look('thinking');screen();$('q').textContent='Reading back through your answers…';$('count').textContent='Writing your feedback';const cur=S,T=S.turns.filter(t=>t.a);
+ const p=`You are an honest, kind interview coach. Below is a mock interview Manidhar just gave. Write feedback as JSON only.
+
+What good looks like: a clear answer first, then Situation and Task in a line each, a meaty Action that says what "I" did, and one concrete Result. Full answers run about 60 to 90 seconds. Plain words, no corporate jargon, no unproven traits such as "hardworking".
+Rules: judge only what was said. Quote their own words. Never invent a fact, number or outcome for them: if something is missing, name the detail they should add. The background is verified, so never doubt it, but do point out a strong fact they forgot to use. For "tell me about yourself", give direction only and never write the lines for them. Speech recognition made this text, so ignore spelling, punctuation and misheard names, and do not comment on tone of voice, which you cannot hear. Be direct when an answer is weak. Write to them as "you", in short plain sentences.
+
+BACKGROUND
+${C.md.join('\n\n')}
+
+ADVICE THEIR MENTOR GAVE BEFORE
+${C.mentor.map(m=>'- '+m).join('\n')}
+
+INTERVIEW
+${T.map((t,i)=>`Q${i+1}: ${t.q}\nA${i+1}: ${t.a}`).join('\n\n')}
+
+Return {"overall": "two or three sentences", "answers": [{"verdict": "Strong" | "Nearly there" | "Needs work", "quote": "a short exact quote from the answer that shows your point", "worked": "one or two sentences", "fix": "one or two sentences"}], "next": "the one thing to practise next"} with exactly ${T.length} items in answers, in order.`;
+ try{const r=await sample.json(p,{modelTier:'default',cache:false});if(S!==cur)return;if(!r||!Array.isArray(r.answers)||r.answers.length!==T.length)throw 0;S.turns=T;S.rep=r;S.done=true;busy=false;keep();report();look('done')}
+ catch(e){if(S!==cur)return;busy=false;look('idle');lock();fail(why(e),review)}}
+const pace=t=>{const w=t.a.split(/\s+/).filter(Boolean).length;return `${w} words`+(t.s>=5?`, ${Math.floor(t.s/60)}:${String(t.s%60).padStart(2,'0')} spoken`:'')};
+function report(){screen();const R=$('rep'),r=S.rep;R.textContent='';const s=x=>typeof x==='string'?x:'';R.append(el('h1','Your feedback'),el('p',s(r.overall)));const n=el('div',null,'next');n.append(el('h3','Practise this next'),el('p',s(r.next)));R.append(n);
+ S.turns.forEach((t,i)=>{const a=r.answers[i]||{},c=el('article',null,'card'),line=(k,v)=>{if(!s(v))return;const p=el('p');p.append(el('b',k+' '),v);c.append(p)};c.append(el('h3',t.q));const m=el('div',null,'row');m.append(el('span',s(a.verdict),'tag'),el('span',pace(t),'soft'));c.append(m);if(s(a.quote))c.append(el('blockquote','“'+a.quote.replace(/^["“]|["”]$/g,'')+'”'));line('What worked:',a.worked);line('What to fix:',a.fix);const d=el('details');d.append(el('summary','Read my full answer'),el('p',t.a));c.append(d);R.append(c)});
+ const w=el('div',null,'row'),cp=el('button','Copy everything','btn'),nw=el('button','New interview','btn go');cp.onclick=async()=>{const x=`${s(r.overall)}\n\nPractise next: ${s(r.next)}\n\n`+S.turns.map((t,i)=>`Q: ${t.q}\nA: ${t.a}\n${s(r.answers[i].verdict)}. Worked: ${s(r.answers[i].worked)} Fix: ${s(r.answers[i].fix)}`).join('\n\n');try{await navigator.clipboard.writeText(x);cp.textContent='Copied'}catch{cp.textContent='Copy was blocked'}};nw.onclick=()=>{S=null;keep();$('resume').hidden=true;look('idle');screen();scrollTo(0,0)};w.append(nw,cp);R.append(w);scrollTo(0,0)}
+$('start').onclick=()=>{S={focus:val('focus'),n:+val('len'),mood:val('mood'),role:$('role').value.trim().slice(0,3000),turns:[],done:false};scrollTo(0,0);ask()};
+$('retry').onclick=()=>{$('err').hidden=true;retry?.()};
+const put=o=>{S=o;if(S.done&&S.rep){report();look('done');return}const l=S.turns.at(-1);screen();$('ans').value=S.draft||'';lock();if(!l)ask();else if(l.a!=null)S.turns.length>=S.n?review():ask()};
+let old=null;$('resume').onclick=()=>put(old);
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&S&&!S.done&&dic&&!$('mic').disabled&&!e.target.closest('button,textarea,input,summary')){e.preventDefault();$('mic').click()}});
+const SITE=window.SITE;
+const boot=async d=>{if(SITE)try{const md=(await SITE.blocks()).split(/^(?=## )/m).slice(1).map(x=>x.replace(/^Toy:.*\n/m,'').trim());if(md.length&&!S){C.md=md;C.blocks=md.map(x=>({t:x.match(/^## (.+)/)[1].trim()}));radios('focus',FOCUS())}}catch{}
+ try{old=JSON.parse(localStorage.getItem(KEY))}catch{}if(d?.S)old=d.S;$('resume').hidden=!old?.turns?.length;if(old?.done)$('resume').textContent='See my last feedback';
+ $('start').disabled=$('resume').disabled=true;$('cap').textContent=SITE?'':'Connecting to Claude…';SITE?.ready();const use=n=>Promise.resolve(window.claude?.use?.(n)).catch(()=>null);
+ const got=await Promise.all([use('sample').then(x=>{sample=x;if(x){$('start').disabled=$('resume').disabled=false;$('cap').textContent=''}}),use('tts').then(x=>tts=x),use('dictation').then(x=>{dic=x;if(!x)return;
+  x.onPartial(({text})=>{if(listening)$('live').textContent=text});x.onFinal(({text})=>{const a=$('ans');a.value=(a.value.trimEnd()+' '+text.trim()).trim();a.scrollTop=9e9;$('live').textContent='';lock();keep()});x.onState(({state})=>{if(state==='idle')idle()})})]);
+ $('cap').textContent=SITE&&!sample?'':!sample?'This page can only run an interview when you open it on claude.ai or in the Claude app, signed in to your account.':[!dic&&'The microphone isn’t available here, so you’ll type your answers. To speak them, use '+(SITE?'Chrome, Edge or Safari.':'Chrome, Edge or the Claude desktop app.'),!tts&&'The voice isn’t available here, so you’ll read the questions.'].filter(Boolean).join(' ');lock()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>{if(S)S.draft=$('ans').value;return{S}});hot?.ready?hot.ready(boot):boot(hot?.data)
+}</script></body></html>
