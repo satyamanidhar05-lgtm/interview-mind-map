@@ -47,7 +47,7 @@ header>div{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-
 #ai-off{background:var(--wash);border-radius:16px;padding:18px 20px;display:grid;gap:12px}#ai-off ol{margin:0;padding-inline-start:22px;display:grid;gap:6px}#ai a{color:var(--sea);font-weight:600}#ai-form{display:flex;flex-wrap:wrap;gap:10px}
 #ai input,#ai select{min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px}#ai input{flex:1 1 220px}#ai select{max-width:100%}#ai-on{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}#ai-msg:empty{display:none}
 #ai-drop{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;cursor:pointer;font-weight:600}#setup:has(#ai-off:not([hidden]))>div:first-child{order:-2}#setup:has(#ai-off:not([hidden]))>#ai{order:-1}#ai select{font:inherit}#cap:empty{display:none}#voice-box{margin-bottom:8px}
-#face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}#vid-tag{position:absolute;right:16px;bottom:14px;background:#10262bcc;color:#fff;border-radius:14px;padding:3px 12px;font-size:14px}@media(max-width:860px){#vid-tag{right:12px;bottom:auto;top:10px}}#vid{display:grid;gap:8px}#vid-msg:empty{display:none}</style></head><body><header><div><p>Interview mind map</p><nav class="nav" aria-label="Pages"><a href="../">Journey</a><a href="../map/">Map</a><a href="../blocks/">Blocks</a><a href="../questions/">Questions</a><a href="./" aria-current="page">Mock</a></nav></div></header>
+#face3d{position:absolute;inset:0;width:100%;height:100%;display:block}#voice-box .row{flex-wrap:nowrap}#voice{flex:1}#voice-try{flex:none}#voice-msg:empty{display:none}</style></head><body><header><div><p>Interview mind map</p><nav class="nav" aria-label="Pages"><a href="../">Journey</a><a href="../map/">Map</a><a href="../blocks/">Blocks</a><a href="../questions/">Questions</a><a href="./" aria-current="page">Mock</a></nav></div></header>
 <div id="app">
 <div id="scene"><svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <rect x="-600" y="-400" width="1800" height="1100" fill="#0c4a56"/><path d="M-600 520h1800v180H-600z" fill="#083740"/>
@@ -60,19 +60,19 @@ header>div{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-
 <path id="mouth-s" d="M280 354q20 15 40 0" fill="none" stroke="#7a2f2a" stroke-width="5" stroke-linecap="round"/><g id="mouth-o"><ellipse cx="300" cy="358" rx="12" ry="12" fill="#7a2f2a"/><ellipse cx="300" cy="364" rx="7" ry="4" fill="#e8747c"/></g><path id="mouth-w" d="M279 354h42q-5 14-21 14t-21-14z" fill="#7a2f2a"/></g></g>
 <path d="M-600 586h1800v140H-600z" fill="#c98548"/><path d="M-600 586h1800v14H-600z" fill="#e0a566"/>
 <g transform="rotate(-5 300 620)"><rect x="236" y="604" width="128" height="76" rx="5" fill="#fffaf2"/><path d="M252 624h78M252 640h90M252 656h54" stroke="#b7c6c9" stroke-width="4" stroke-linecap="round"/></g><g id="pen"><path d="M352 652l46-54" stroke="#f2694b" stroke-width="9" stroke-linecap="round"/><path d="M352 652l7-8" stroke="#22303f" stroke-width="6" stroke-linecap="round"/><ellipse cx="398" cy="604" rx="26" ry="19" fill="#d59a6c"/><path d="M404 588q34-22 40 10l-6 28q-26 4-38-8z" fill="#22303f"/></g>
-<g><path d="M132 600h52l-6 48q-1 8-9 8h-22q-8 0-9-8z" fill="#ffc83d"/><path d="M184 612q22-2 19 15-3 14-23 13" fill="none" stroke="#ffc83d" stroke-width="7"/></g></svg><video id="face" muted playsinline hidden aria-hidden="true"></video><span id="vid-tag" hidden>Practice video, AI voice</span><span id="state" role="status">Ready when you are</span></div>
+<g><path d="M132 600h52l-6 48q-1 8-9 8h-22q-8 0-9-8z" fill="#ffc83d"/><path d="M184 612q22-2 19 15-3 14-23 13" fill="none" stroke="#ffc83d" stroke-width="7"/></g></svg><script defer src="face.js"></script><span id="state" role="status">Ready when you are</span></div>
 <main id="side">
 <section id="setup" style="display:grid;gap:17px"><div><h1>Mock interviewer</h1><p class="soft" style="margin-top:8px">It asks out loud, listens, and follows up on what you say. You get feedback at the end.</p></div>
 <fieldset><legend>What should it focus on?</legend><div class="pick" id="focus"></div></fieldset>
 <fieldset><legend>How long?</legend><div class="pick" id="len"></div></fieldset>
 <fieldset><legend>What kind of interviewer?</legend><div class="pick" id="mood"></div></fieldset>
 <div><label class="lab" for="role">Role or company <span class="soft">(optional)</span></label><textarea id="role" rows="1" placeholder="For example, Area Sales Manager"></textarea></div>
-<div class="row"><button class="btn go" id="start">Start interview</button><button class="btn" id="resume" hidden>Continue my last one</button></div><p class="soft" id="cap"></p><div id="ai"><div id="voice-box" hidden><label class="lab" for="voice">Voice</label><select id="voice"></select></div>
+<div class="row"><button class="btn go" id="start">Start interview</button><button class="btn" id="resume" hidden>Continue my last one</button></div><p class="soft" id="cap"></p><div id="ai"><div id="voice-box" hidden><label class="lab" for="voice">Voice</label><div class="row"><select id="voice"></select><button class="btn" id="voice-try">Hear it</button></div></div><p class="soft" id="voice-msg" role="status"></p>
 <div id="ai-on" class="soft" hidden><span id="ai-who"></span><button id="ai-drop">Remove key</button></div>
 <div id="ai-off"><h3>One quick step first</h3><p>The interviewer needs an AI to think with. Google gives you one free.</p>
 <ol><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> and sign in.</li><li>Create an API key and copy it.</li><li>Paste it here. You only do this once.</li></ol>
 <form id="ai-form"><input id="ai-key" type="password" autocomplete="off" spellcheck="false" aria-label="Your API key" placeholder="Paste your key"><button class="btn go" id="ai-save">Save key</button></form><p id="ai-msg" role="status"></p>
-<p class="soft">The key is saved only in this browser, never on the website. On Google’s free plan, Google may use what you say to improve its products. A paid Claude API key works here too.</p></div></div><div id="vid"><span class="lab" style="margin:0">Interviewer video <span class="soft">(optional)</span></span><div class="row"><button class="btn" id="vid-pick">Choose a video</button><button class="btn" id="vid-drop" hidden>Use the drawing</button><input type="file" id="vid-file" accept="video/*" aria-label="Interviewer video" hidden></div><p class="soft" id="vid-msg" role="status"></p><p class="soft">Plays silently in place of the drawing. It stays in this browser and is never uploaded.</p></div></section>
+<p class="soft">The key is saved only in this browser, never on the website. On Google’s free plan, Google may use what you say to improve its products. A paid Claude API key works here too.</p></div></div></section>
 <section id="talk" hidden style="display:grid;gap:18px"><div class="row sp soft"><span id="count"></span><span class="row"><button class="btn" id="mute" aria-pressed="false">Mute voice</button><button class="btn" id="again">Repeat</button></span></div>
 <p id="q" aria-live="polite"></p><div><label class="lab" for="ans">Your answer</label><textarea id="ans" placeholder="Press Start answering and speak, or type here"></textarea><p id="live"></p></div>
 <div class="row"><button class="btn mic" id="mic">Start answering</button><button class="btn go" id="send">Send answer</button><button class="btn" id="end">End and get feedback</button></div></section>
@@ -101,13 +101,14 @@ const read=async({r,done},each)=>{const rd=r.body.getReader(),d=new TextDecoder(
  try{for(;;){const{value,done:end}=await rd.read();b+=d.decode(value||new Uint8Array(),{stream:!end});const a=b.split(/\r?\n/);b=a.pop();a.forEach(line);if(end){line(b);break}}}catch(e){throw e.text?e:oops('The connection dropped. Try again.')}finally{done()}};
 
 const GEMINI=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite'];
-async function gemini(msgs,json,onText){let last;
- for(const m of GEMINI){try{let text='',stop='';
+const resting={};// a model that hit its limit is skipped for ten minutes, not asked again on every question
+async function gemini(msgs,json,onText){let last;const now=Date.now(),open=GEMINI.filter(m=>!(resting[m]>now));
+ for(const m of open.length?open:GEMINI){try{let text='',stop='';
   const level=json?'medium':'low';
   await read(await post(`https://generativelanguage.googleapis.com/v1beta/models/${m}:streamGenerateContent?alt=sse`,{'x-goog-api-key':key},{contents:msgs.map(x=>({role:x.role==='assistant'?'model':'user',parts:[{text:x.content}]})),generationConfig:{thinkingConfig:{thinkingLevel:level},...(json&&{responseMimeType:'application/json'})}},'Google'),j=>{
    const c=j.candidates?.[0];for(const p of c?.content?.parts||[])if(p.text&&!p.thought){text+=p.text;onText?.({text,delta:p.text})}stop=c?.finishReason||stop||(j.promptFeedback?.blockReason?'SAFETY':'')});
   if(!text.trim())throw oops('The AI sent back an empty reply. Try again.','down');if(stop&&stop!=='STOP')throw oops('The AI’s reply was cut short. Try again.');return text}
-  catch(e){last=e;if(!['rate_limited','gone','down'].includes(e.code))throw e}}
+  catch(e){last=e;if(e.code==='rate_limited')resting[m]=Date.now()+6e5;if(!['rate_limited','gone','down'].includes(e.code))throw e}}
  throw last}
 const CH=k=>({'x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'});
 const str={type:'string'},SHAPE={type:'object',additionalProperties:false,required:['overall','answers','next'],properties:{overall:str,next:str,answers:{type:'array',items:{type:'object',additionalProperties:false,required:['verdict','quote','worked','fix'],properties:{verdict:{type:'string',enum:['Strong','Nearly there','Needs work']},quote:str,worked:str,fix:str}}}}};
@@ -116,20 +117,85 @@ async function claude(msgs,json,onText){let text='',stop='';
   if(j.type==='content_block_delta'&&j.delta.type==='text_delta'){text+=j.delta.text;onText?.({text,delta:j.delta.text})}else if(j.type==='message_delta')stop=j.delta.stop_reason||stop;else if(j.type==='error')throw oops('Claude had a problem. Try again.')});
  if(stop!=='end_turn'||!text.trim())throw oops('Claude couldn’t finish that reply. Try again.');return text}
 const run=(m,json,onText)=>(isClaude(key)?claude:gemini)(typeof m==='string'?[{role:'user',content:m}]:m,json,onText);
-const sample=async(m,o={})=>({text:await run(m,false,o.onText)});
+const sample=async(m,o={})=>{
+ if(live.ok()){try{return await live.turn(m,o)}catch(e){console.warn('Live voice failed, using text',e);if(e.code==='key')throw e;live.rest()}}
+ // no live voice: speak each sentence as soon as it is written
+ const q=tts?.queue(o.onVoice);try{const text=await run(m,false,x=>{o.onText?.(x);q?.push(x.text)});q?.end(text);return{text,played:q?.played}}catch(e){q?.stop();throw e}};
 sample.json=async p=>{const t=await run(p,true);try{return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch{throw oops('The feedback came back garbled. Try again.')}};
 
-// voice
-const syn=window.speechSynthesis,VK='mock-voice';let cut=null,picked='';try{picked=localStorage.getItem(VK)||''}catch{}
-const score=v=>(/natural|neural|online|premium|enhanced/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/en[-_]IN/i.test(v.lang)?3:/en[-_]GB/i.test(v.lang)?1:0);
-const voices=()=>syn?syn.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>score(b)-score(a)):[];
-const voice=()=>{const a=voices();return a.find(v=>v.voiceURI===picked)||a[0]};
-const tts=syn&&window.SpeechSynthesisUtterance?{async speak(text){tts.stop();let live=true;const stop=new Promise(r=>cut=()=>{live=false;r()});
-  // one sentence at a time, since some browsers cut off long speech
-  for(const s of text.match(/[^.?!]+[.?!]*["'”’]*\s*/g)||[text]){if(!live)return;if(!s.trim())continue;const u=tts.now=new SpeechSynthesisUtterance(s.trim()),v=voice();if(v)u.voice=v;u.lang=v?.lang||'en-IN';u.rate=.98;
-   await Promise.race([stop,wait(4000+s.length*140),new Promise(r=>{u.onend=u.onerror=r;syn.speak(u)})])}},
- stop(){cut?.();cut=null;syn.cancel()}}:null;
-addEventListener('pagehide',()=>syn?.cancel());
+// Live voice: Gemini Live sends natural speech as it thinks, over one open line, so nothing waits for a full reply.
+// The line closes after two quiet minutes. It reopens by itself and the conversation so far is sent again.
+const B='https://generativelanguage.googleapis.com/v1beta/',WS='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent',VK='mock-live-voice';
+const BASIC=[{id:'Sulafat',name:'Sulafat, warm',woman:true,plain:true},{id:'Kore',name:'Kore, firm',woman:true,plain:true},{id:'Charon',name:'Charon, calm',woman:false,plain:true},{id:'Achird',name:'Achird, friendly',woman:false,plain:true}];
+let mine=BASIC[0],list=BASIC;try{mine=JSON.parse(localStorage.getItem(VK))||mine}catch{}
+const STYLE='You are an interviewer from India on a voice call. Always speak English with a natural, educated Indian English accent, the way a hiring manager in Bengaluru or Mumbai speaks: warm, unhurried, with real pauses and expression, never like an announcer. Speak once per turn, then stop and wait. Never read notes, labels or instructions aloud.';
+// sound: pieces are lined up back to back on the audio clock, so a busy page can't make them stutter
+const snd=(()=>{let cx=null,out=null,an=null,buf=null,next=0,live=new Set(),kept=[],text='',muted=false,end=null;
+ const wake=()=>{if(!cx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;cx=new A();out=cx.createGain();an=cx.createAnalyser();an.fftSize=512;buf=new Float32Array(512);out.connect(an);an.connect(cx.destination)}if(cx.state!=='running')cx.resume().catch(()=>{});return true};
+ const put=f=>{if(!cx||muted)return;const b=cx.createBuffer(1,f.length,24000);b.copyToChannel(f,0);const n=cx.createBufferSource();n.buffer=b;n.connect(out);const at=Math.max(cx.currentTime+(live.size?0:.05),next);n.start(at);next=at+b.duration;live.add(n);n.onended=()=>{live.delete(n);if(!live.size)end?.()}};
+ return{wake,add(b64){const s=atob(b64),n=s.length>>1,f=new Float32Array(n);for(let i=0;i<n;i++){const v=s.charCodeAt(i*2)|s.charCodeAt(i*2+1)<<8;f[i]=(v>32767?v-65536:v)/32768}kept.push(f);put(f)},
+  fresh(){this.stop();kept=[];text=''},name(t){text=t},has:t=>!!t&&t===text&&kept.length>0,
+  again(){this.stop();wake();kept.forEach(put);return this.done()},
+  done:()=>new Promise(r=>{if(!live.size)return r();end=()=>{end=null;r()};setTimeout(r,Math.max(0,(next-cx.currentTime)*1000)+3000)}),
+  stop(){for(const n of live){n.onended=null;try{n.stop()}catch{}}live.clear();next=0;const e=end;end=null;e?.()},
+  mute(m){muted=m;if(m)this.stop()},
+  playing:()=>live.size>0,
+  level(){if(!live.size||!an)return 0;an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;return Math.min(1,Math.max(0,Math.sqrt(s/buf.length)*5.5-.04))}}})();
+const live=(()=>{let ws=null,ready=null,job=null,sent=0,off=0,used=0,gen=0;
+ // best first. If Google turns one down, the next is tried and remembered.
+ const ways=()=>[...(mine.plain?[]:[['gemini-4-live',{voiceConfig:{voice:mine.id},languageCode:'en-IN'}]]),...['gemini-4-live','gemini-3.8-live'].flatMap(m=>[{languageCode:'en-IN'},{}].map(l=>[m,{voiceConfig:{prebuiltVoiceConfig:{voiceName:mine.plain?mine.id:mine.woman?'Sulafat':'Charon'}},...l}]))];
+ let way=0;
+ const close=()=>{gen++;const w=ws;ws=null;ready=null;sent=0;if(w){w.onclose=w.onmessage=w.onerror=null;try{w.close()}catch{}}};
+ const dial=i=>new Promise((ok,no)=>{const[m,speechConfig]=ways()[i],w=new WebSocket(WS+'?key='+encodeURIComponent(key));let up=false;const t=setTimeout(()=>{w.onclose=null;w.close();no(oops('slow','slow'))},7000);
+  w.onopen=()=>w.send(JSON.stringify({setup:{model:'models/'+m,generationConfig:{responseModalities:['AUDIO'],speechConfig},systemInstruction:{parts:[{text:STYLE}]},outputAudioTranscription:{}}}));
+  w.binaryType='arraybuffer'; // arrives in order and is read at once
+  w.onmessage=e=>{let j;try{j=JSON.parse(typeof e.data==='string'?e.data:new TextDecoder().decode(e.data))}catch{return}
+   if(j.setupComplete&&!up){up=true;clearTimeout(t);ok(w);return}if(w===ws)hear(j)};
+  w.onclose=e=>{clearTimeout(t);if(!up){no(/api key/i.test(e.reason)?oops('Google didn’t accept your key. Remove it on the start screen and add it again.','key'):oops(e.reason||'closed',/quota|limit|billing/i.test(e.reason)?'rate_limited':e.code===1006?'net':'setup'));return}
+   if(w!==ws)return;ws=null;ready=null;sent=0;if(job)job.no(oops(e.reason||'closed'));else if(Date.now()-used<6e5&&!document.hidden)warm()}});
+ const warm=()=>ready||=(async()=>{const g=gen;for(const n=ways().length;;way++){if(way>=n){way=0;throw oops('No live voice','setup')}try{const w=await dial(way);if(g!==gen){w.onclose=null;w.close();throw oops('closed','stale')}return ws=w}catch(e){if(!['setup','rate_limited'].includes(e.code))throw e}}})().catch(e=>{if(e.code!=='stale')ready=null;throw e});
+ const hear=j=>{const c=j.serverContent;if(j.goAway&&!job)return close();if(!c)return;
+  const au=(c.modelTurn?.parts||[]).filter(p=>p.inlineData?.data&&!p.thought);
+  if(!job){if(au.length)close();return} // a stray second reply: drop it and start a clean line next time
+  for(const p of au){if(!job.heard){job.heard=true;if(!hushed)job.onVoice?.()}snd.add(p.inlineData.data);job.beat()}
+  if(c.outputTranscription?.text){job.text+=c.outputTranscription.text;job.beat();job.onText?.({text:job.text.trimStart(),delta:c.outputTranscription.text})}
+  if(c.turnComplete){if(!job.text.trim()&&!job.heard)return job.no(oops('empty'));job.ok()}};
+ const talk=async(turns,total,o)=>{const t0=performance.now(),w=await warm();used=Date.now();snd.fresh();let clock;
+  try{return await new Promise((ok,no)=>{job={text:'',heard:false,...o,ok,no,beat(){clearTimeout(clock);clock=setTimeout(()=>no(oops('quiet','slow')),9000)}};job.beat();
+   w.send(JSON.stringify({clientContent:{turns:turns.map(x=>({role:x.role==='assistant'?'model':'user',parts:[{text:x.content}]})),turnComplete:true}}))}).then(()=>{sent=total;const text=job.text.replace(/\s+/g,' ').trim();if(!text)throw oops('empty');snd.name(text);return{text,played:snd.done()}})}
+  catch(e){const text=job?.text.replace(/\s+/g,' ').trim();if(job?.heard&&/[?.!]$/.test(text||'')&&e.code!=='key'){close();snd.name(text);return{text,played:snd.done()}}snd.fresh();close();throw e}
+  finally{clearTimeout(clock);job=null;console.debug('live turn',Math.round(performance.now()-t0)+'ms')}};
+ return{ok:()=>!!key&&!isClaude(key)&&'WebSocket'in window&&!!window.AudioContext&&Date.now()>off,
+  rest(){off=Date.now()+12e4;close();$('live').textContent='The live voice isn’t answering, so your browser’s voice is filling in for now.'},
+  warm(){if(this.ok()&&!job){used=Date.now();warm().catch(()=>{})}},
+  // the open line already knows what was said, so only the newest answer is sent
+  turn(m,o){const known=ws&&sent&&sent===m.length-2;return talk(known?m.slice(-1):m,m.length,o)},
+  async sample(){this.reset();const r=await talk([{role:'user',content:'Say exactly this and nothing else: "Hello Manidhar, good to meet you. Shall we begin?"'}],0,{});await r.played;this.reset()},
+  reset(){if(!job){close();way=0}},close}})();
+const pick=v=>{mine=v;try{localStorage.setItem(VK,JSON.stringify(v))}catch{}window.Face?.cast(v.woman)};
+// Google's own Indian English voices, if this key can see them
+const indian=async()=>{const g=async q=>{const r=await fetch(B+'voices?type=prebuilt&page_size=200&'+q,{headers:{'x-goog-api-key':key}});return r.ok?(await r.json()).voices||[]:[]};
+ let a=await g('region_code=IN');if(!a.length)a=await g('language_code=en-IN');const f=(v,k,c)=>v[k]??v[c]??v.prompted?.[k]??v.prompted?.[c]??'';
+ return a.filter(v=>v.id&&(/^en/i.test(f(v,'language_code','languageCode'))||/^en-in/i.test(v.id))).map(v=>{const ab=[f(v,'persona','persona'),f(v,'context','context'),f(v,'description','description')].join(' '),woman=/^f|woman/i.test(f(v,'gender','gender'));
+  return{id:v.id,woman,name:(f(v,'display_name','displayName')||v.id)+(f(v,'gender','gender')?woman?', woman':', man':''),s:/interview|professional|corporate|business|advisor|consult/i.test(ab+v.id)*2+/warm|friendly|calm|conversation|natural/i.test(ab)*1}}).sort((x,y)=>y.s-x.s)};
+
+// the browser's own voice: for Claude keys, and when the live voice is unavailable
+const syn=window.speechSynthesis;let cut=null;
+const score=v=>(/natural|neural|online|premium|enhanced|siri/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/en[-_]IN/i.test(v.lang)?3:/en[-_]GB/i.test(v.lang)?1:0);
+const voice=()=>syn?.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>score(b)-score(a))[0];
+const canSay=syn&&window.SpeechSynthesisUtterance;let hushed=false;
+const tts=canSay||window.AudioContext?{
+ // speaks sentences as they arrive; played settles when the last one ends
+ queue(onVoice){tts.stop();if(!canSay||hushed)return null;let all='',at=0,over=false,on=true,kick=null,gone=null,first=true;const halt=()=>{on=false;syn.cancel();kick?.();gone?.()};cut=halt;
+  const played=(async()=>{while(on){const rest=all.slice(at),m=over?rest.match(/^[^.?!]+[.?!]*["'”’]*\s*/)||(rest&&[rest]):rest.match(/^[^.?!]+[.?!]+["'”’]*\s+/);
+    if(!m){if(over)return;await new Promise(r=>kick=r);continue}at+=m[0].length;if(!m[0].trim())continue;if(first){first=false;onVoice?.()}
+    const u=tts.now=new SpeechSynthesisUtterance(m[0].trim()),v=voice();if(v)u.voice=v;u.lang=v?.lang||'en-IN';u.rate=1;
+    await Promise.race([new Promise(r=>gone=r),wait(4000+m[0].length*140),new Promise(r=>{u.onend=u.onerror=r;syn.speak(u)})])}})();
+  return{push(t){all=t;kick?.()},end(t){all=t;over=true;kick?.()},stop:halt,played}},
+ async speak(text){if(snd.has(text))return snd.again();const q=tts.queue();q?.end(text);await q?.played},
+ stop(){snd.stop();cut?.();cut=null;syn?.cancel()},
+ mute(m){hushed=m;snd.mute(m);if(m)tts.stop()}}:null;
+addEventListener('pagehide',()=>{syn?.cancel();live.close()});
 
 // microphone
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,phone=/Android/i.test(navigator.userAgent);let P=()=>{},F=()=>{},T=()=>{};
@@ -143,15 +209,21 @@ const dic=SR?(()=>{let rec=null,want=false,pend='',ended=null;
   r.start()};
  const note=t=>setTimeout(()=>{$('live').textContent=t},0);
  return{start:()=>new Promise((ok,no)=>{pend='';want=true;try{open(ok,no)}catch{want=false;no(oops('The microphone didn’t start.'))}}),
-  stop(){want=false;if(!rec)return Promise.resolve();return Promise.race([new Promise(r=>{ended=r;try{rec.stop()}catch{r()}}),wait(2500)]).then(flush)},
+  stop(){want=false;if(!rec)return Promise.resolve();const r=rec;return Promise.race([new Promise(k=>{ended=k;try{r.stop()}catch{k()}}),wait(900)]).then(()=>{flush();if(rec===r){r.onresult=r.onend=r.onerror=null;try{r.abort?.()}catch{}rec=null;ended=null;T({state:'idle'})}})},
   onPartial(f){P=f},onFinal(f){F=f},onState(f){T=f}}})():null;
 
 window.SITE={
+ woman:()=>mine.woman,level:()=>snd.playing()?snd.level():-1,note(t){$('voice-msg').textContent=t},
  async blocks(){const r=await fetch(new URL('../blocks.md',location.href),{cache:'no-cache'});if(!r.ok)throw 0;return r.text()},
  ready(){const box=$('ai'),on=!!key;$('ai-on').hidden=!on;$('ai-off').hidden=on;$('start').hidden=!on;$('ai-who').textContent=isClaude(key)?'Connected to Claude with your key.':'Connected to Gemini with your key.';
-  const v=$('voice'),fill=()=>{const a=voices();$('voice-box').hidden=!on||a.length<2;v.textContent='';for(const x of a){const o=new Option(x.name.replace(/^Microsoft |\s*\(.*?\)$|\s*-\s*English.*$/g,'')+' ('+x.lang.replace('_','-')+')',x.voiceURI);v.append(o)}if(voice())v.value=voice().voiceURI};
-  if(syn){fill();syn.onvoiceschanged=fill;v.onchange=()=>{picked=v.value;try{localStorage.setItem(VK,picked)}catch{}tts.speak('Hello, shall we begin?')}}
-  $('start').addEventListener('click',()=>{if(tts)syn.speak(new SpeechSynthesisUtterance(' '))},true); // phones only allow speech that begins with a tap
+  const v=$('voice'),g=on&&!isClaude(key)&&!!window.AudioContext,show=()=>{v.textContent='';for(const x of list)v.append(new Option(x.name,x.id));v.value=mine.id};$('voice-box').hidden=!g;
+  if(g){if(!list.some(x=>x.id===mine.id))list=[mine,...list];show();
+   indian().then(a=>{if(!a.length)return;list=[...a.slice(0,14),...BASIC];if(mine.plain&&!localStorage.getItem(VK)){mine=a[0];window.Face?.cast(mine.woman)}if(!list.some(x=>x.id===mine.id))list.unshift(mine);show();live.reset()}).catch(()=>{});
+   v.onchange=()=>{pick(list.find(x=>x.id===v.value));live.reset()};
+   const h=$('voice-try');h.onclick=async()=>{h.disabled=true;snd.wake();SITE.note('Connecting…');try{const p=live.sample();await Promise.race([p,(async()=>{while(!snd.playing())await wait(50);SITE.note('')})().then(()=>p)]);SITE.note('')}catch(e){SITE.note(e.code==='key'?e.text:'The live voice didn’t answer. Try again in a minute, or pick another voice.')}h.disabled=false};
+   $('start').addEventListener('pointerenter',()=>live.warm());$('start').addEventListener('focus',()=>live.warm());$('resume').addEventListener('pointerenter',()=>live.warm())}
+  for(const i of['start','resume'])$(i).addEventListener('click',()=>{snd.wake();if(canSay)syn.speak(new SpeechSynthesisUtterance(' '))},true); // browsers only allow sound that begins with a click
+  for(const i of['mic','send'])$(i).addEventListener('click',()=>{snd.wake();live.warm()});
   $('ai-drop').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}location.reload()};
   $('ai-form').onsubmit=async e=>{e.preventDefault();const k=$('ai-key').value.trim().replace(/^["']|["']$/g,''),m=$('ai-msg'),b=$('ai-save');if(!k){m.textContent='Paste your key first.';return}
    b.disabled=true;m.textContent='Checking your key…';
@@ -159,23 +231,7 @@ window.SITE={
     if(!r.ok)throw await explain(r,isClaude(k)?'Claude':'Google')}
    catch(x){b.disabled=false;m.textContent=x.code==='key'?'That key wasn’t accepted. Copy the whole key and paste it again.':x.text||'I couldn’t check the key. Check your internet and try again.';return}
    try{localStorage.setItem(KEY,k)}catch{b.disabled=false;m.textContent='This browser won’t save the key. Try a normal window, not a private one.';return}location.reload()}}};
-// The visitor's own interviewer video. It is kept in this browser (IndexedDB) and never uploaded.
-// A name with "talk-8.5s" means: the first 8.5 seconds are talking, the rest is quiet listening.
-const idb=(mode,f)=>new Promise((ok,no)=>{const o=indexedDB.open('mock-interviewer',1);o.onupgradeneeded=()=>o.result.createObjectStore('v');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('v',mode),r=f(t.objectStore('v'));t.oncomplete=()=>{o.result.close();ok(r.result)};t.onerror=t.onabort=()=>{o.result.close();no(t.error)}}});
-const film=()=>{const v=$('face'),box=$('scene'),msg=$('vid-msg'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let talk=0,was='',src='';
- const range=()=>!talk?[0,v.duration]:box.className==='speaking'?[0,talk]:[talk,v.duration];
- const go=()=>{if(!still)v.play().catch(()=>{})};
- const put=on=>{v.hidden=!on;box.querySelector('svg').style.display=on?'none':'';$('vid-tag').hidden=!on;$('vid-drop').hidden=!on;$('vid-pick').textContent=on?'Change video':'Choose a video'};
- const show=(file,name)=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),m=/talk-(\d+(?:\.\d+)?)s/.exec(name);v.onloadeddata=()=>{if(src)URL.revokeObjectURL(src);src=u;talk=m&&+m[1]<v.duration-.3?+m[1]:0;v.loop=!talk;v.currentTime=range()[0];put(true);go();ok()};v.onerror=()=>{URL.revokeObjectURL(u);no()};v.src=u});
- new MutationObserver(()=>{const k=box.className==='speaking';if(k===was)return;was=k;if(!v.hidden&&talk){v.currentTime=range()[0];go()}}).observe(box,{attributes:true,attributeFilter:['class']});
- const tick=()=>{if(!v.hidden&&talk&&!v.seeking){const[a,b]=range();if(v.ended||v.currentTime>=b-.05||v.currentTime<a-.1){v.currentTime=a;go()}}requestAnimationFrame(tick)};tick();
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!v.hidden)go()});
- $('vid-pick').onclick=()=>$('vid-file').click();
- $('vid-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const had=!v.hidden;try{await show(f,f.name)}catch{put(false);if(had)load();msg.textContent='This browser can’t play that file. Try an MP4.';return}
-  try{await idb('readwrite',s=>s.put({file:f,name:f.name},'face'));msg.textContent='Saved in this browser.'}catch{msg.textContent='It works for now, but this browser couldn’t save it for next time.'}};
- $('vid-drop').onclick=async()=>{put(false);v.pause();msg.textContent='';try{await idb('readwrite',s=>s.delete('face'))}catch{}};
- const load=async()=>{try{const x=await idb('readonly',s=>s.get('face'));if(x)await show(x.file,x.name)}catch{}};load()};
-film();
+try{indexedDB.deleteDatabase('mock-interviewer')}catch{} // the old interviewer video, no longer used
 window.claude={use:async n=>({sample:key?sample:null,tts,dictation:dic})[n]||null};
 const h=document.querySelector('header'),fit=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');fit();new ResizeObserver(fit).observe(h);
 })();
@@ -186,6 +242,7 @@ const FOCUS=()=>['Full mix','Introduction',...C.blocks.map(b=>b.t),'Weaknesses a
 const radios=(id,a)=>{$(id).innerHTML='';a.forEach((o,i)=>{const[v,t]=Array.isArray(o)?o:[o,o],l=el('label'),n=el('input');n.type='radio';n.name=id;n.value=v;n.id=id+i;n.checked=!i;l.append(n,el('span',t));$(id).append(l)})};
 radios('focus',FOCUS());radios('len',LEN);radios('mood',MOOD);
 const val=n=>document.querySelector(`[name=${n}]:checked`).value;
+const SITE=window.SITE;
 // turns: [{q, a, s}] where s is seconds spoken
 let S=null,sample=null,tts=null,dic=null,ready=false,listening=false,muted=false,busy=false,t0=0,spoke=0,retry=null,speakId=0;
 const keep=()=>{if(S)S.draft=$('ans').value;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -209,13 +266,14 @@ ${C.questions.filter(q=>f==='Full mix'||b||(f==='Introduction'?/^(Introduction|F
 const chat=()=>{const m=[{role:'user',content:rules()+`\n\nBegin now: greet Manidhar in one short sentence and ask your first question. The interview has ${S.n} answers in total.`}];
  S.turns.forEach((t,i)=>{m.push({role:'assistant',content:t.q});if(t.a!=null){const k=i+1;m.push({role:'user',content:`${t.a}\n\n[Interview note, not spoken: that was answer ${k} of ${S.n}. ${k>=S.n?'The interview is over. Thank them in one sentence and ask nothing.':'Ask the next question.'}]`})}});return m};
 async function say(text){const id=++speakId;if(!tts||muted){look('idle');return}look('speaking');try{await tts.speak(text,{language:'en'})}catch(e){if(e?.code==='not_granted'){tts=null;$('mute').hidden=$('again').hidden=true}}if(id===speakId&&!listening&&!busy)look(S?.done?'done':'idle')}
+async function follow(p){const id=++speakId;look('speaking');await p;if(id===speakId&&!listening&&!busy)look(S?.done?'done':'idle')}
 const hush=()=>{speakId++;try{Promise.resolve(tts?.stop()).catch(()=>{})}catch{}};
 function screen(){const on=S&&!S.done;$('setup').hidden=!!S;$('setup').style.display=S?'none':'grid';$('talk').hidden=!on;$('talk').style.display=on?'grid':'none';$('rep').hidden=!S?.done;
  if(on){const k=S.turns.length;$('count').textContent=`Question ${Math.max(1,k)} of ${S.n}`;$('q').textContent=S.turns[k-1]?.a==null?S.turns[k-1]?.q||'':'';}
  lock()}
 const lock=()=>{const open=S&&!S.done&&S.turns.at(-1)&&S.turns.at(-1).a==null;$('mic').hidden=!dic;$('mic').disabled=busy||!open;$('mic').textContent=listening?'Stop':$('ans').value.trim()?'Keep talking':'Start answering';$('send').disabled=busy||!open||!$('ans').value.trim();$('end').disabled=busy;$('end').textContent=S?.turns.some(t=>t.a)||$('ans').value.trim()?'End and get feedback':'Leave';$('again').disabled=busy||!open;$('mute').hidden=$('again').hidden=!tts};
 async function ask(){$('err').hidden=true;busy=true;look('thinking');screen();const cur=S;
- try{const r=await sample(chat(),{modelTier:'default',cache:false,onText:({text})=>{if(S===cur)$('q').textContent=text}});if(S!==cur)return;const q=r.text.trim();if(!q)throw 0;S.turns.push({q,a:null,s:0});busy=false;spoke=0;$('ans').value='';keep();screen();say(q)}
+ try{const r=await sample(chat(),{modelTier:'default',cache:false,onText:({text})=>{if(S===cur)$('q').textContent=text},...(SITE&&{onVoice:()=>{if(S===cur)look('speaking')}})});if(S!==cur)return;const q=r.text.trim();if(!q)throw 0;S.turns.push({q,a:null,s:0});busy=false;spoke=0;$('ans').value='';keep();screen();r.played?follow(r.played):say(q)}
  catch(e){if(S!==cur)return;busy=false;look('idle');screen();fail(why(e),ask)}}
 async function sendA(){if(busy||!$('ans').value.trim())return;busy=true;lock();await stopMic();const t=S.turns.at(-1);t.a=$('ans').value.trim();t.s=Math.round(spoke);$('ans').value='';keep();hush();
  if(S.turns.length>=S.n)return review();ask()}
@@ -225,7 +283,7 @@ $('mic').onclick=()=>{if(listening)return void stopMic();hush();const p=dic.star
  p.catch(e=>{listening=false;look('idle');if(e?.code==='not_granted'){dic=null;$('live').textContent='The microphone is off for this page. You can type your answers.'}else $('live').textContent='The microphone didn’t start. Press the button to try again, or type.';lock()})};
 $('ans').oninput=()=>{lock();keep()};$('send').onclick=sendA;
 $('again').onclick=()=>{hush();say(S.turns.at(-1).q)};
-$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Unmute voice':'Mute voice';$('mute').setAttribute('aria-pressed',muted);if(muted){hush();if(!listening&&!busy)look('idle')}};
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Unmute voice':'Mute voice';$('mute').setAttribute('aria-pressed',muted);tts?.mute?.(muted);if(muted){hush();if(!listening&&!busy)look('idle')}};
 $('end').onclick=async()=>{busy=true;lock();await stopMic();hush();const t=S.turns.at(-1);if(t.a==null){if($('ans').value.trim()){t.a=$('ans').value.trim();t.s=Math.round(spoke)}else S.turns.pop()}$('ans').value='';if(!S.turns.length){S=null;busy=false;keep();$('resume').hidden=true;look('idle');return screen()}keep();review()};
 async function review(){$('err').hidden=true;busy=true;look('thinking');screen();$('q').textContent='Reading back through your answers…';$('count').textContent='Writing your feedback';const cur=S,T=S.turns.filter(t=>t.a);
  const p=`You are an honest, kind interview coach. Below is a mock interview Manidhar just gave. Write feedback as JSON only.
@@ -254,7 +312,6 @@ $('retry').onclick=()=>{$('err').hidden=true;retry?.()};
 const put=o=>{S=o;if(S.done&&S.rep){report();look('done');return}const l=S.turns.at(-1);screen();$('ans').value=S.draft||'';lock();if(!l)ask();else if(l.a!=null)S.turns.length>=S.n?review():ask()};
 let old=null;$('resume').onclick=()=>put(old);
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&S&&!S.done&&dic&&!$('mic').disabled&&!e.target.closest('button,textarea,input,summary')){e.preventDefault();$('mic').click()}});
-const SITE=window.SITE;
 const boot=async d=>{if(SITE)try{const md=(await SITE.blocks()).split(/^(?=## )/m).slice(1).map(x=>x.replace(/^Toy:.*\n/m,'').trim());if(md.length&&!S){C.md=md;C.blocks=md.map(x=>({t:x.match(/^## (.+)/)[1].trim()}));radios('focus',FOCUS())}}catch{}
  try{old=JSON.parse(localStorage.getItem(KEY))}catch{}if(d?.S)old=d.S;$('resume').hidden=!old?.turns?.length;if(old?.done)$('resume').textContent='See my last feedback';
  $('start').disabled=$('resume').disabled=true;$('cap').textContent=SITE?'':'Connecting to Claude…';SITE?.ready();const use=n=>Promise.resolve(window.claude?.use?.(n)).catch(()=>null);
